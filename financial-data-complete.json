@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:43:49.407390",
+  "updatedAt": "2026-12-10T22:51:22.132581",
   "source": "FinMind API",
   "lastYear": 2025,
   "note": "智能分批更新系統 - 根據優先級和數據源限制分批更新",
@@ -2094,8 +2094,8 @@
         }
       ],
       "note": "待更新",
-      "noDataStreak": 56,
-      "lastAttemptAt": "2026-12-03T17:58:43.208870"
+      "noDataStreak": 57,
+      "lastAttemptAt": "2026-12-10T22:45:07.660287"
     },
     "2474": {
       "name": "可成",
@@ -2576,8 +2576,8 @@
         }
       ],
       "note": "待更新",
-      "noDataStreak": 56,
-      "lastAttemptAt": "2026-12-03T17:58:45.268725"
+      "noDataStreak": 57,
+      "lastAttemptAt": "2026-12-10T22:45:09.556072"
     },
     "2203": {
       "name": "南光",
@@ -2683,8 +2683,8 @@
         }
       ],
       "note": "待更新",
-      "noDataStreak": 56,
-      "lastAttemptAt": "2026-12-03T17:58:47.291999"
+      "noDataStreak": 57,
+      "lastAttemptAt": "2026-12-10T22:45:11.292168"
     },
     "2204": {
       "name": "中華化",
@@ -9601,8 +9601,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:58:49.439922",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:13.137075",
+      "noDataStreak": 50
     },
     "2313": {
       "name": "華通",
@@ -11567,8 +11567,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:58:51.465791",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:14.946847",
+      "noDataStreak": 50
     },
     "6139": {
       "name": "亞翔",
@@ -12417,8 +12417,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:58:53.935549",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:16.709527",
+      "noDataStreak": 50
     },
     "6789": {
       "name": "采鈺",
@@ -14587,8 +14587,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:58:56.064606",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:18.681846",
+      "noDataStreak": 50
     },
     "6196": {
       "name": "帆宣",
@@ -16659,8 +16659,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:58:58.209533",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:20.563329",
+      "noDataStreak": 50
     },
     "2353": {
       "name": "宏碁",
@@ -18705,8 +18705,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:00.636376",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:22.464502",
+      "noDataStreak": 50
     },
     "2441": {
       "name": "超豐",
@@ -19059,8 +19059,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:04.646551",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:24.383729",
+      "noDataStreak": 50
     },
     "3450": {
       "name": "聯鈞",
@@ -20815,7 +20815,7 @@
           "roe": 11.3,
           "netMargin": 13.5,
           "debtRatio": 26.5,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -20834,7 +20834,7 @@
           "roe": 13.0,
           "netMargin": 16.9,
           "debtRatio": 25.8,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -20853,7 +20853,7 @@
           "roe": 14.4,
           "netMargin": 15.8,
           "debtRatio": 36.9,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -20872,7 +20872,7 @@
           "roe": 22.5,
           "netMargin": 21.3,
           "debtRatio": 37.2,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -20891,7 +20891,7 @@
           "roe": 24.4,
           "netMargin": 20.4,
           "debtRatio": 38.7,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -20910,7 +20910,7 @@
           "roe": 13.6,
           "netMargin": 15.3,
           "debtRatio": 24.0,
-          "updatedAt": "2026-12-07T08:39:31.791324",
+          "updatedAt": "2026-12-10T22:49:39.410909",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -20919,7 +20919,7 @@
           "roeActual": 10.2
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:31.791324",
+      "lastAttemptAt": "2026-12-10T22:49:39.410909",
       "noDataStreak": 0
     },
     "2845": {
@@ -21025,8 +21025,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:06.651963",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:26.204113",
+      "noDataStreak": 50
     },
     "3583": {
       "name": "辛耘",
@@ -21045,7 +21045,7 @@
           "roe": 17.8,
           "netMargin": 10.0,
           "debtRatio": 74.4,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21064,7 +21064,7 @@
           "roe": 18.7,
           "netMargin": 9.6,
           "debtRatio": 78.9,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21083,7 +21083,7 @@
           "roe": 16.3,
           "netMargin": 9.4,
           "debtRatio": 78.9,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21102,7 +21102,7 @@
           "roe": 15.9,
           "netMargin": 10.1,
           "debtRatio": 75.5,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21121,7 +21121,7 @@
           "roe": 13.4,
           "netMargin": 9.0,
           "debtRatio": 62.4,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21140,7 +21140,7 @@
           "roe": 14.2,
           "netMargin": 13.1,
           "debtRatio": 66.8,
-          "updatedAt": "2026-12-07T08:39:36.285105",
+          "updatedAt": "2026-12-10T22:49:43.285644",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -21149,7 +21149,7 @@
           "roeActual": 10.7
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:36.285105",
+      "lastAttemptAt": "2026-12-10T22:49:43.285644",
       "noDataStreak": 0
     },
     "2646": {
@@ -21396,7 +21396,7 @@
           "roe": 8.2,
           "netMargin": 23.3,
           "debtRatio": 40.7,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21415,7 +21415,7 @@
           "roe": 11.5,
           "netMargin": 29.6,
           "debtRatio": 42.6,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21434,7 +21434,7 @@
           "roe": 7.3,
           "netMargin": 19.2,
           "debtRatio": 48.8,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21453,7 +21453,7 @@
           "roe": 22.4,
           "netMargin": 42.4,
           "debtRatio": 49.9,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21472,7 +21472,7 @@
           "roe": 23.5,
           "netMargin": 43.0,
           "debtRatio": 57.9,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21491,7 +21491,7 @@
           "roe": 16.7,
           "netMargin": 41.5,
           "debtRatio": 39.5,
-          "updatedAt": "2026-12-07T08:39:38.491021",
+          "updatedAt": "2026-12-10T22:49:45.319105",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -21500,7 +21500,7 @@
           "roeActual": 12.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:38.491021",
+      "lastAttemptAt": "2026-12-10T22:49:45.319105",
       "noDataStreak": 0
     },
     "2455": {
@@ -21520,7 +21520,7 @@
           "roe": 16.6,
           "netMargin": 16.2,
           "debtRatio": 29.6,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21539,7 +21539,7 @@
           "roe": 20.2,
           "netMargin": 20.7,
           "debtRatio": 27.4,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21558,7 +21558,7 @@
           "roe": 14.7,
           "netMargin": 16.7,
           "debtRatio": 33.0,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21577,7 +21577,7 @@
           "roe": 17.7,
           "netMargin": 20.9,
           "debtRatio": 30.1,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21596,7 +21596,7 @@
           "roe": 26.1,
           "netMargin": 23.7,
           "debtRatio": 32.4,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21615,7 +21615,7 @@
           "roe": 23.2,
           "netMargin": 22.9,
           "debtRatio": 25.0,
-          "updatedAt": "2026-12-07T08:39:42.901180",
+          "updatedAt": "2026-12-10T22:49:49.338182",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -21624,7 +21624,7 @@
           "roeActual": 17.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:42.901180",
+      "lastAttemptAt": "2026-12-10T22:49:49.338182",
       "noDataStreak": 0
     },
     "2371": {
@@ -21644,7 +21644,7 @@
           "roe": -20.7,
           "netMargin": -22.2,
           "debtRatio": 62.9,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21663,7 +21663,7 @@
           "roe": 18.7,
           "netMargin": 30.0,
           "debtRatio": 47.4,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21682,7 +21682,7 @@
           "roe": 4.3,
           "netMargin": 5.6,
           "debtRatio": 52.2,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21701,7 +21701,7 @@
           "roe": 11.1,
           "netMargin": 20.9,
           "debtRatio": 51.4,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21720,7 +21720,7 @@
           "roe": 10.1,
           "netMargin": 8.7,
           "debtRatio": 77.2,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21739,7 +21739,7 @@
           "roe": 4.8,
           "netMargin": 5.6,
           "debtRatio": 61.7,
-          "updatedAt": "2026-12-07T08:39:45.188067",
+          "updatedAt": "2026-12-10T22:49:51.281045",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -21748,7 +21748,7 @@
           "roeActual": 3.6
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:45.188067",
+      "lastAttemptAt": "2026-12-10T22:49:51.281045",
       "noDataStreak": 0
     },
     "2634": {
@@ -21768,7 +21768,7 @@
           "roe": 4.1,
           "netMargin": 2.1,
           "debtRatio": 66.9,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21787,7 +21787,7 @@
           "roe": 11.9,
           "netMargin": 5.5,
           "debtRatio": 63.0,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21806,7 +21806,7 @@
           "roe": 13.0,
           "netMargin": 5.7,
           "debtRatio": 61.0,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21825,7 +21825,7 @@
           "roe": 10.3,
           "netMargin": 5.4,
           "debtRatio": 62.9,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21844,7 +21844,7 @@
           "roe": 3.9,
           "netMargin": 2.4,
           "debtRatio": 64.8,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -21863,7 +21863,7 @@
           "roe": 13.0,
           "netMargin": 7.1,
           "debtRatio": 63.6,
-          "updatedAt": "2026-12-07T08:39:47.412160",
+          "updatedAt": "2026-12-10T22:49:53.268587",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -21872,7 +21872,7 @@
           "roeActual": 9.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:47.412160",
+      "lastAttemptAt": "2026-12-10T22:49:53.268587",
       "noDataStreak": 0
     },
     "6949": {
@@ -22007,7 +22007,7 @@
           "roe": 1.3,
           "netMargin": 1.2,
           "debtRatio": 55.7,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22026,7 +22026,7 @@
           "roe": 0.6,
           "netMargin": 0.5,
           "debtRatio": 51.1,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22045,7 +22045,7 @@
           "roe": 4.5,
           "netMargin": 3.9,
           "debtRatio": 43.8,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22064,7 +22064,7 @@
           "roe": 2.2,
           "netMargin": 1.8,
           "debtRatio": 45.8,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22083,7 +22083,7 @@
           "roe": 9.0,
           "netMargin": 6.4,
           "debtRatio": 49.9,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22102,7 +22102,7 @@
           "roe": 7.2,
           "netMargin": 6.1,
           "debtRatio": 59.6,
-          "updatedAt": "2026-12-07T08:39:49.684484",
+          "updatedAt": "2026-12-10T22:49:55.193971",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22111,7 +22111,7 @@
           "roeActual": 5.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:49.684484",
+      "lastAttemptAt": "2026-12-10T22:49:55.193971",
       "noDataStreak": 0
     },
     "2889": {
@@ -22131,7 +22131,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 87.9,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22150,7 +22150,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 87.7,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22169,7 +22169,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 86.6,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22188,7 +22188,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 88.2,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22207,7 +22207,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 87.4,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22226,7 +22226,7 @@
           "roe": null,
           "netMargin": null,
           "debtRatio": 89.2,
-          "updatedAt": "2026-12-07T08:39:51.717561",
+          "updatedAt": "2026-12-10T22:49:56.973875",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22235,7 +22235,7 @@
           "roeActual": null
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:51.717561",
+      "lastAttemptAt": "2026-12-10T22:49:56.973875",
       "noDataStreak": 0
     },
     "8926": {
@@ -22255,7 +22255,7 @@
           "roe": 11.3,
           "netMargin": 23.5,
           "debtRatio": 48.8,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22274,7 +22274,7 @@
           "roe": 8.8,
           "netMargin": 14.7,
           "debtRatio": 43.6,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22293,7 +22293,7 @@
           "roe": 8.0,
           "netMargin": 23.2,
           "debtRatio": 40.4,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22312,7 +22312,7 @@
           "roe": 7.7,
           "netMargin": 19.6,
           "debtRatio": 52.6,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22331,7 +22331,7 @@
           "roe": 7.6,
           "netMargin": 14.1,
           "debtRatio": 50.2,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22350,7 +22350,7 @@
           "roe": 16.3,
           "netMargin": 7.1,
           "debtRatio": 60.5,
-          "updatedAt": "2026-12-07T08:39:53.935871",
+          "updatedAt": "2026-12-10T22:49:58.873456",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22359,7 +22359,7 @@
           "roeActual": 12.2
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:53.935871",
+      "lastAttemptAt": "2026-12-10T22:49:58.873456",
       "noDataStreak": 0
     },
     "6414": {
@@ -22379,7 +22379,7 @@
           "roe": 13.2,
           "netMargin": 5.9,
           "debtRatio": 61.1,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22398,7 +22398,7 @@
           "roe": 11.3,
           "netMargin": 4.2,
           "debtRatio": 63.1,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22417,7 +22417,7 @@
           "roe": 10.9,
           "netMargin": 4.4,
           "debtRatio": 60.8,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22436,7 +22436,7 @@
           "roe": 23.9,
           "netMargin": 9.4,
           "debtRatio": 64.2,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22455,7 +22455,7 @@
           "roe": 10.7,
           "netMargin": 3.5,
           "debtRatio": 68.8,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22474,7 +22474,7 @@
           "roe": 16.0,
           "netMargin": 5.3,
           "debtRatio": 70.0,
-          "updatedAt": "2026-12-07T08:39:56.165089",
+          "updatedAt": "2026-12-10T22:50:01.066066",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22483,7 +22483,7 @@
           "roeActual": 12.0
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:56.165089",
+      "lastAttemptAt": "2026-12-10T22:50:01.066066",
       "noDataStreak": 0
     },
     "2472": {
@@ -22503,7 +22503,7 @@
           "roe": 14.5,
           "netMargin": 17.8,
           "debtRatio": 24.2,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22522,7 +22522,7 @@
           "roe": 13.9,
           "netMargin": 16.3,
           "debtRatio": 26.6,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22541,7 +22541,7 @@
           "roe": 11.9,
           "netMargin": 13.9,
           "debtRatio": 28.9,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22560,7 +22560,7 @@
           "roe": 17.0,
           "netMargin": 16.7,
           "debtRatio": 30.7,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22579,7 +22579,7 @@
           "roe": 16.5,
           "netMargin": 14.8,
           "debtRatio": 31.9,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22598,7 +22598,7 @@
           "roe": 13.9,
           "netMargin": 15.0,
           "debtRatio": 26.5,
-          "updatedAt": "2026-12-07T08:39:58.411141",
+          "updatedAt": "2026-12-10T22:50:03.238843",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22607,7 +22607,7 @@
           "roeActual": 10.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:58.411141",
+      "lastAttemptAt": "2026-12-10T22:50:03.238843",
       "noDataStreak": 0
     },
     "6451": {
@@ -22627,7 +22627,7 @@
           "roe": 0.8,
           "netMargin": 0.8,
           "debtRatio": 59.9,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22646,7 +22646,7 @@
           "roe": 0.5,
           "netMargin": 0.8,
           "debtRatio": 53.6,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22665,7 +22665,7 @@
           "roe": 6.5,
           "netMargin": 9.0,
           "debtRatio": 50.9,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22684,7 +22684,7 @@
           "roe": 2.7,
           "netMargin": 3.4,
           "debtRatio": 59.0,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22703,7 +22703,7 @@
           "roe": 5.8,
           "netMargin": 8.9,
           "debtRatio": 56.4,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22722,7 +22722,7 @@
           "roe": -0.7,
           "netMargin": -0.9,
           "debtRatio": 52.7,
-          "updatedAt": "2026-12-07T08:40:00.717200",
+          "updatedAt": "2026-12-10T22:50:05.222065",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22731,7 +22731,7 @@
           "roeActual": -0.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:00.717200",
+      "lastAttemptAt": "2026-12-10T22:50:05.222065",
       "noDataStreak": 0
     },
     "1477": {
@@ -22751,7 +22751,7 @@
           "roe": 25.9,
           "netMargin": 10.7,
           "debtRatio": 40.7,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22770,7 +22770,7 @@
           "roe": 28.2,
           "netMargin": 11.7,
           "debtRatio": 36.3,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22789,7 +22789,7 @@
           "roe": 25.3,
           "netMargin": 12.4,
           "debtRatio": 36.0,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22808,7 +22808,7 @@
           "roe": 22.9,
           "netMargin": 11.0,
           "debtRatio": 36.8,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22827,7 +22827,7 @@
           "roe": 19.4,
           "netMargin": 9.3,
           "debtRatio": 37.9,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22846,7 +22846,7 @@
           "roe": 28.9,
           "netMargin": 10.9,
           "debtRatio": 42.1,
-          "updatedAt": "2026-12-07T08:40:02.995084",
+          "updatedAt": "2026-12-10T22:50:07.110439",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22855,7 +22855,7 @@
           "roeActual": 21.6
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:02.995084",
+      "lastAttemptAt": "2026-12-10T22:50:07.110439",
       "noDataStreak": 0
     },
     "2915": {
@@ -22875,7 +22875,7 @@
           "roe": 9.4,
           "netMargin": 408.8,
           "debtRatio": 11.2,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22894,7 +22894,7 @@
           "roe": 13.1,
           "netMargin": 474.9,
           "debtRatio": 10.9,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22913,7 +22913,7 @@
           "roe": 7.7,
           "netMargin": 282.6,
           "debtRatio": 15.5,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22932,7 +22932,7 @@
           "roe": 14.7,
           "netMargin": 419.7,
           "debtRatio": 19.4,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22951,7 +22951,7 @@
           "roe": 14.2,
           "netMargin": 580.1,
           "debtRatio": 25.8,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -22970,7 +22970,7 @@
           "roe": 9.0,
           "netMargin": 1016.3,
           "debtRatio": 7.3,
-          "updatedAt": "2026-12-07T08:40:05.490406",
+          "updatedAt": "2026-12-10T22:50:09.167316",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -22979,7 +22979,7 @@
           "roeActual": 6.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:05.490406",
+      "lastAttemptAt": "2026-12-10T22:50:09.167316",
       "noDataStreak": 0
     },
     "2458": {
@@ -22999,7 +22999,7 @@
           "roe": 22.1,
           "netMargin": 18.7,
           "debtRatio": 32.9,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23018,7 +23018,7 @@
           "roe": 25.9,
           "netMargin": 20.4,
           "debtRatio": 33.4,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23037,7 +23037,7 @@
           "roe": 21.5,
           "netMargin": 16.5,
           "debtRatio": 34.2,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23056,7 +23056,7 @@
           "roe": 21.1,
           "netMargin": 15.6,
           "debtRatio": 27.8,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23075,7 +23075,7 @@
           "roe": 45.8,
           "netMargin": 27.4,
           "debtRatio": 35.2,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23094,7 +23094,7 @@
           "roe": 21.1,
           "netMargin": 19.2,
           "debtRatio": 37.2,
-          "updatedAt": "2026-12-07T08:40:07.855304",
+          "updatedAt": "2026-12-10T22:50:11.069858",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23103,7 +23103,7 @@
           "roeActual": 15.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:07.855304",
+      "lastAttemptAt": "2026-12-10T22:50:11.069858",
       "noDataStreak": 0
     },
     "3035": {
@@ -23123,7 +23123,7 @@
           "roe": 5.7,
           "netMargin": 4.3,
           "debtRatio": 28.5,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23142,7 +23142,7 @@
           "roe": 8.0,
           "netMargin": 9.7,
           "debtRatio": 26.5,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23161,7 +23161,7 @@
           "roe": 15.8,
           "netMargin": 13.0,
           "debtRatio": 26.6,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23180,7 +23180,7 @@
           "roe": 28.0,
           "netMargin": 19.2,
           "debtRatio": 33.6,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23199,7 +23199,7 @@
           "roe": 15.8,
           "netMargin": 16.0,
           "debtRatio": 32.2,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23218,7 +23218,7 @@
           "roe": 5.6,
           "netMargin": 8.3,
           "debtRatio": 28.2,
-          "updatedAt": "2026-12-07T08:40:10.117927",
+          "updatedAt": "2026-12-10T22:50:12.988871",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23227,7 +23227,7 @@
           "roeActual": 4.2
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:10.117927",
+      "lastAttemptAt": "2026-12-10T22:50:12.988871",
       "noDataStreak": 0
     },
     "2258": {
@@ -23365,7 +23365,7 @@
           "roe": 14.8,
           "netMargin": 16.8,
           "debtRatio": 58.0,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23384,7 +23384,7 @@
           "roe": 11.9,
           "netMargin": 13.9,
           "debtRatio": 56.9,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23403,7 +23403,7 @@
           "roe": 7.9,
           "netMargin": 9.4,
           "debtRatio": 57.1,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23422,7 +23422,7 @@
           "roe": 10.9,
           "netMargin": 10.4,
           "debtRatio": 65.2,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23441,7 +23441,7 @@
           "roe": 8.6,
           "netMargin": 8.2,
           "debtRatio": 60.2,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23460,7 +23460,7 @@
           "roe": 18.8,
           "netMargin": 21.4,
           "debtRatio": 56.5,
-          "updatedAt": "2026-12-07T08:40:12.339818",
+          "updatedAt": "2026-12-10T22:50:14.961779",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23469,7 +23469,7 @@
           "roeActual": 14.1
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:12.339818",
+      "lastAttemptAt": "2026-12-10T22:50:14.961779",
       "noDataStreak": 0
     },
     "2606": {
@@ -23489,7 +23489,7 @@
           "roe": 9.4,
           "netMargin": 23.4,
           "debtRatio": 55.5,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23508,7 +23508,7 @@
           "roe": 11.5,
           "netMargin": 28.6,
           "debtRatio": 54.1,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23527,7 +23527,7 @@
           "roe": 7.9,
           "netMargin": 18.6,
           "debtRatio": 58.1,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23546,7 +23546,7 @@
           "roe": 13.4,
           "netMargin": 31.1,
           "debtRatio": 57.0,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23565,7 +23565,7 @@
           "roe": 18.9,
           "netMargin": 34.9,
           "debtRatio": 58.5,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23584,7 +23584,7 @@
           "roe": 15.4,
           "netMargin": 34.5,
           "debtRatio": 53.8,
-          "updatedAt": "2026-12-07T08:40:14.676211",
+          "updatedAt": "2026-12-10T22:50:16.904601",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23593,7 +23593,7 @@
           "roeActual": 11.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:14.676211",
+      "lastAttemptAt": "2026-12-10T22:50:16.904601",
       "noDataStreak": 0
     },
     "6472": {
@@ -23613,7 +23613,7 @@
           "roe": 17.4,
           "netMargin": 16.0,
           "debtRatio": 60.9,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23632,7 +23632,7 @@
           "roe": 26.9,
           "netMargin": 21.0,
           "debtRatio": 67.1,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23651,7 +23651,7 @@
           "roe": 26.1,
           "netMargin": 21.6,
           "debtRatio": 53.0,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23670,7 +23670,7 @@
           "roe": 27.3,
           "netMargin": 13.4,
           "debtRatio": 77.4,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23689,7 +23689,7 @@
           "roe": 23.8,
           "netMargin": 15.3,
           "debtRatio": 57.2,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23708,7 +23708,7 @@
           "roe": 9.4,
           "netMargin": 7.9,
           "debtRatio": 66.2,
-          "updatedAt": "2026-12-07T08:40:16.940696",
+          "updatedAt": "2026-12-10T22:50:18.850987",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23717,7 +23717,7 @@
           "roeActual": 7.0
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:16.940696",
+      "lastAttemptAt": "2026-12-10T22:50:18.850987",
       "noDataStreak": 0
     },
     "1773": {
@@ -23737,7 +23737,7 @@
           "roe": 17.9,
           "netMargin": 17.8,
           "debtRatio": 33.2,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23756,7 +23756,7 @@
           "roe": 18.5,
           "netMargin": 16.3,
           "debtRatio": 37.3,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23775,7 +23775,7 @@
           "roe": 18.1,
           "netMargin": 16.0,
           "debtRatio": 39.9,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23794,7 +23794,7 @@
           "roe": 22.7,
           "netMargin": 16.1,
           "debtRatio": 40.6,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23813,7 +23813,7 @@
           "roe": 23.8,
           "netMargin": 14.5,
           "debtRatio": 38.0,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23832,7 +23832,7 @@
           "roe": 22.1,
           "netMargin": 19.2,
           "debtRatio": 36.6,
-          "updatedAt": "2026-12-07T08:40:19.261531",
+          "updatedAt": "2026-12-10T22:50:20.830466",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23841,7 +23841,7 @@
           "roeActual": 16.6
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:19.261531",
+      "lastAttemptAt": "2026-12-10T22:50:20.830466",
       "noDataStreak": 0
     },
     "6278": {
@@ -23861,7 +23861,7 @@
           "roe": 12.0,
           "netMargin": 5.5,
           "debtRatio": 55.5,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23880,7 +23880,7 @@
           "roe": 12.9,
           "netMargin": 6.4,
           "debtRatio": 56.6,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23899,7 +23899,7 @@
           "roe": 12.7,
           "netMargin": 5.4,
           "debtRatio": 59.2,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23918,7 +23918,7 @@
           "roe": 20.6,
           "netMargin": 5.9,
           "debtRatio": 64.4,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23937,7 +23937,7 @@
           "roe": 23.3,
           "netMargin": 5.6,
           "debtRatio": 71.4,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -23956,7 +23956,7 @@
           "roe": 13.2,
           "netMargin": 6.0,
           "debtRatio": 57.5,
-          "updatedAt": "2026-12-07T08:40:21.494192",
+          "updatedAt": "2026-12-10T22:50:22.723497",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -23965,7 +23965,7 @@
           "roeActual": 9.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:21.494192",
+      "lastAttemptAt": "2026-12-10T22:50:22.723497",
       "noDataStreak": 0
     },
     "1795": {
@@ -23985,7 +23985,7 @@
           "roe": 19.8,
           "netMargin": 23.0,
           "debtRatio": 77.6,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24004,7 +24004,7 @@
           "roe": 23.9,
           "netMargin": 27.3,
           "debtRatio": 47.2,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24023,7 +24023,7 @@
           "roe": 23.7,
           "netMargin": 24.2,
           "debtRatio": 47.5,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24042,7 +24042,7 @@
           "roe": 21.8,
           "netMargin": 20.6,
           "debtRatio": 53.0,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24061,7 +24061,7 @@
           "roe": 12.7,
           "netMargin": 11.1,
           "debtRatio": 47.8,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24080,7 +24080,7 @@
           "roe": 5.9,
           "netMargin": 4.4,
           "debtRatio": 77.6,
-          "updatedAt": "2026-12-07T08:40:23.793629",
+          "updatedAt": "2026-12-10T22:50:24.689617",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24089,7 +24089,7 @@
           "roeActual": 4.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:23.793629",
+      "lastAttemptAt": "2026-12-10T22:50:24.689617",
       "noDataStreak": 0
     },
     "2597": {
@@ -24109,7 +24109,7 @@
           "roe": 33.1,
           "netMargin": 11.6,
           "debtRatio": 59.1,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24128,7 +24128,7 @@
           "roe": 27.8,
           "netMargin": 11.4,
           "debtRatio": 56.1,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24147,7 +24147,7 @@
           "roe": 25.2,
           "netMargin": 9.1,
           "debtRatio": 63.2,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24166,7 +24166,7 @@
           "roe": 26.3,
           "netMargin": 8.7,
           "debtRatio": 63.8,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24185,7 +24185,7 @@
           "roe": 21.7,
           "netMargin": 8.4,
           "debtRatio": 52.8,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24204,7 +24204,7 @@
           "roe": 34.8,
           "netMargin": 11.4,
           "debtRatio": 62.4,
-          "updatedAt": "2026-12-07T08:40:26.020334",
+          "updatedAt": "2026-12-10T22:50:26.632835",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24213,7 +24213,7 @@
           "roeActual": 26.1
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:26.020334",
+      "lastAttemptAt": "2026-12-10T22:50:26.632835",
       "noDataStreak": 0
     },
     "2867": {
@@ -24233,7 +24233,7 @@
           "roe": 2.9,
           "netMargin": 1.2,
           "debtRatio": 97.6,
-          "updatedAt": "2026-12-07T08:40:28.099206",
+          "updatedAt": "2026-12-10T22:50:28.471345",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24252,7 +24252,7 @@
           "roe": 5.3,
           "netMargin": 1.6,
           "debtRatio": 97.5,
-          "updatedAt": "2026-12-07T08:40:28.099206",
+          "updatedAt": "2026-12-10T22:50:28.471345",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24271,7 +24271,7 @@
           "roe": -23.8,
           "netMargin": -7.7,
           "debtRatio": 97.4,
-          "updatedAt": "2026-12-07T08:40:28.099206",
+          "updatedAt": "2026-12-10T22:50:28.471345",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24290,7 +24290,7 @@
           "roe": -47.3,
           "netMargin": -12.5,
           "debtRatio": 98.0,
-          "updatedAt": "2026-12-07T08:40:28.099206",
+          "updatedAt": "2026-12-10T22:50:28.471345",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24309,7 +24309,7 @@
           "roe": 2.6,
           "netMargin": 0.8,
           "debtRatio": 97.0,
-          "updatedAt": "2026-12-07T08:40:28.099206",
+          "updatedAt": "2026-12-10T22:50:28.471345",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24334,7 +24334,7 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:28.099206",
+      "lastAttemptAt": "2026-12-10T22:50:28.471345",
       "noDataStreak": 0
     },
     "1210": {
@@ -24354,7 +24354,7 @@
           "roe": 12.1,
           "netMargin": 4.2,
           "debtRatio": 53.4,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24373,7 +24373,7 @@
           "roe": 12.8,
           "netMargin": 4.3,
           "debtRatio": 51.2,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24392,7 +24392,7 @@
           "roe": 15.1,
           "netMargin": 4.3,
           "debtRatio": 50.9,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24411,7 +24411,7 @@
           "roe": 9.9,
           "netMargin": 2.5,
           "debtRatio": 53.6,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24430,7 +24430,7 @@
           "roe": 8.2,
           "netMargin": 2.2,
           "debtRatio": 51.1,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24449,7 +24449,7 @@
           "roe": 9.8,
           "netMargin": 3.2,
           "debtRatio": 55.4,
-          "updatedAt": "2026-12-07T08:40:30.632651",
+          "updatedAt": "2026-12-10T22:50:30.418373",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24458,7 +24458,7 @@
           "roeActual": 7.3
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:30.632651",
+      "lastAttemptAt": "2026-12-10T22:50:30.418373",
       "noDataStreak": 0
     },
     "6488": {
@@ -24478,7 +24478,7 @@
           "roe": 7.8,
           "netMargin": 12.1,
           "debtRatio": 57.3,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24497,7 +24497,7 @@
           "roe": 10.8,
           "netMargin": 15.7,
           "debtRatio": 59.5,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24516,7 +24516,7 @@
           "roe": 29.7,
           "netMargin": 28.0,
           "debtRatio": 64.8,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24535,7 +24535,7 @@
           "roe": 28.3,
           "netMargin": 21.9,
           "debtRatio": 67.9,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24554,7 +24554,7 @@
           "roe": 26.0,
           "netMargin": 19.4,
           "debtRatio": 69.7,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24573,7 +24573,7 @@
           "roe": 6.6,
           "netMargin": 16.3,
           "debtRatio": 51.6,
-          "updatedAt": "2026-12-07T08:40:32.843917",
+          "updatedAt": "2026-12-10T22:50:32.420304",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24582,7 +24582,7 @@
           "roeActual": 4.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:32.843917",
+      "lastAttemptAt": "2026-12-10T22:50:32.420304",
       "noDataStreak": 0
     },
     "5904": {
@@ -24602,7 +24602,7 @@
           "roe": 38.8,
           "netMargin": 12.4,
           "debtRatio": 74.4,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24621,7 +24621,7 @@
           "roe": 39.2,
           "netMargin": 11.9,
           "debtRatio": 75.0,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24640,7 +24640,7 @@
           "roe": 40.0,
           "netMargin": 11.4,
           "debtRatio": 75.4,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24659,7 +24659,7 @@
           "roe": 34.1,
           "netMargin": 10.6,
           "debtRatio": 75.1,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24678,7 +24678,7 @@
           "roe": 36.9,
           "netMargin": 10.5,
           "debtRatio": 80.1,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24697,7 +24697,7 @@
           "roe": 46.3,
           "netMargin": 13.4,
           "debtRatio": 75.2,
-          "updatedAt": "2026-12-07T08:40:35.045942",
+          "updatedAt": "2026-12-10T22:50:34.378085",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24706,7 +24706,7 @@
           "roeActual": 34.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:35.045942",
+      "lastAttemptAt": "2026-12-10T22:50:34.378085",
       "noDataStreak": 0
     },
     "6223": {
@@ -24726,7 +24726,7 @@
           "roe": 21.8,
           "netMargin": 23.7,
           "debtRatio": 39.3,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24745,7 +24745,7 @@
           "roe": 24.7,
           "netMargin": 22.6,
           "debtRatio": 43.5,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24764,7 +24764,7 @@
           "roe": 17.2,
           "netMargin": 16.1,
           "debtRatio": 38.7,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24783,7 +24783,7 @@
           "roe": 17.6,
           "netMargin": 16.3,
           "debtRatio": 36.8,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24802,7 +24802,7 @@
           "roe": 11.5,
           "netMargin": 10.7,
           "debtRatio": 38.6,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24821,7 +24821,7 @@
           "roe": 34.0,
           "netMargin": 30.7,
           "debtRatio": 51.6,
-          "updatedAt": "2026-12-07T08:40:37.260827",
+          "updatedAt": "2026-12-10T22:50:36.371001",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24830,7 +24830,7 @@
           "roeActual": 25.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:37.260827",
+      "lastAttemptAt": "2026-12-10T22:50:36.371001",
       "noDataStreak": 0
     },
     "5274": {
@@ -24850,7 +24850,7 @@
           "roe": 51.9,
           "netMargin": 43.2,
           "debtRatio": 26.7,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24869,7 +24869,7 @@
           "roe": 45.6,
           "netMargin": 39.8,
           "debtRatio": 27.0,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24888,7 +24888,7 @@
           "roe": 26.3,
           "netMargin": 32.2,
           "debtRatio": 15.6,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24907,7 +24907,7 @@
           "roe": 46.9,
           "netMargin": 40.4,
           "debtRatio": 24.3,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24926,7 +24926,7 @@
           "roe": 37.0,
           "netMargin": 36.1,
           "debtRatio": 22.2,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24945,7 +24945,7 @@
           "roe": 70.7,
           "netMargin": 44.6,
           "debtRatio": 32.7,
-          "updatedAt": "2026-12-07T08:40:39.552311",
+          "updatedAt": "2026-12-10T22:50:38.407632",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -24954,7 +24954,7 @@
           "roeActual": 53.0
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:39.552311",
+      "lastAttemptAt": "2026-12-10T22:50:38.407632",
       "noDataStreak": 0
     },
     "8299": {
@@ -24974,7 +24974,7 @@
           "roe": 14.5,
           "netMargin": 12.0,
           "debtRatio": 29.9,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -24993,7 +24993,7 @@
           "roe": 16.2,
           "netMargin": 13.5,
           "debtRatio": 29.2,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25012,7 +25012,7 @@
           "roe": 8.5,
           "netMargin": 7.5,
           "debtRatio": 34.1,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25031,7 +25031,7 @@
           "roe": 14.4,
           "netMargin": 9.0,
           "debtRatio": 37.3,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25050,7 +25050,7 @@
           "roe": 21.8,
           "netMargin": 13.0,
           "debtRatio": 40.8,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25069,7 +25069,7 @@
           "roe": 80.3,
           "netMargin": 36.9,
           "debtRatio": 49.6,
-          "updatedAt": "2026-12-07T08:40:41.774711",
+          "updatedAt": "2026-12-10T22:50:40.373761",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25078,7 +25078,7 @@
           "roeActual": 60.2
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:41.774711",
+      "lastAttemptAt": "2026-12-10T22:50:40.373761",
       "noDataStreak": 0
     },
     "6274": {
@@ -25098,7 +25098,7 @@
           "roe": 18.3,
           "netMargin": 11.2,
           "debtRatio": 53.2,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25117,7 +25117,7 @@
           "roe": 18.2,
           "netMargin": 11.3,
           "debtRatio": 44.6,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25136,7 +25136,7 @@
           "roe": 7.1,
           "netMargin": 5.1,
           "debtRatio": 40.4,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25155,7 +25155,7 @@
           "roe": 10.6,
           "netMargin": 6.8,
           "debtRatio": 40.0,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25174,7 +25174,7 @@
           "roe": 16.0,
           "netMargin": 8.9,
           "debtRatio": 46.5,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25193,7 +25193,7 @@
           "roe": 35.3,
           "netMargin": 17.6,
           "debtRatio": 52.1,
-          "updatedAt": "2026-12-07T08:40:43.991525",
+          "updatedAt": "2026-12-10T22:50:42.295557",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25202,7 +25202,7 @@
           "roeActual": 26.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:43.991525",
+      "lastAttemptAt": "2026-12-10T22:50:42.295557",
       "noDataStreak": 0
     },
     "5347": {
@@ -25222,7 +25222,7 @@
           "roe": 9.3,
           "netMargin": 16.0,
           "debtRatio": 58.3,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25241,7 +25241,7 @@
           "roe": 10.3,
           "netMargin": 16.0,
           "debtRatio": 53.8,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25260,7 +25260,7 @@
           "roe": 16.1,
           "netMargin": 19.3,
           "debtRatio": 55.4,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25279,7 +25279,7 @@
           "roe": 33.7,
           "netMargin": 29.6,
           "debtRatio": 55.1,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25298,7 +25298,7 @@
           "roe": 33.6,
           "netMargin": 26.9,
           "debtRatio": 46.4,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25317,7 +25317,7 @@
           "roe": 10.8,
           "netMargin": 19.0,
           "debtRatio": 55.5,
-          "updatedAt": "2026-12-07T08:40:46.160837",
+          "updatedAt": "2026-12-10T22:50:44.258680",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25326,7 +25326,7 @@
           "roeActual": 8.1
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:46.160837",
+      "lastAttemptAt": "2026-12-10T22:50:44.258680",
       "noDataStreak": 0
     },
     "8069": {
@@ -25470,7 +25470,7 @@
           "roe": 56.9,
           "netMargin": 49.3,
           "debtRatio": 25.2,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25489,7 +25489,7 @@
           "roe": 55.3,
           "netMargin": 48.9,
           "debtRatio": 25.9,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25508,7 +25508,7 @@
           "roe": 52.7,
           "netMargin": 45.3,
           "debtRatio": 25.9,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25527,7 +25527,7 @@
           "roe": 51.4,
           "netMargin": 45.9,
           "debtRatio": 24.8,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25546,7 +25546,7 @@
           "roe": 52.8,
           "netMargin": 42.0,
           "debtRatio": 26.7,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25565,7 +25565,7 @@
           "roe": 70.9,
           "netMargin": 51.1,
           "debtRatio": 23.6,
-          "updatedAt": "2026-12-07T08:40:48.347299",
+          "updatedAt": "2026-12-10T22:50:46.163802",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25574,7 +25574,7 @@
           "roeActual": 53.2
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:48.347299",
+      "lastAttemptAt": "2026-12-10T22:50:46.163802",
       "noDataStreak": 0
     },
     "3529": {
@@ -25594,7 +25594,7 @@
           "roe": 49.6,
           "netMargin": 49.8,
           "debtRatio": 18.7,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25613,7 +25613,7 @@
           "roe": 50.8,
           "netMargin": 50.5,
           "debtRatio": 19.6,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25632,7 +25632,7 @@
           "roe": 47.9,
           "netMargin": 48.0,
           "debtRatio": 18.7,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25651,7 +25651,7 @@
           "roe": 51.9,
           "netMargin": 49.9,
           "debtRatio": 20.6,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25670,7 +25670,7 @@
           "roe": 43.4,
           "netMargin": 46.3,
           "debtRatio": 20.8,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25689,7 +25689,7 @@
           "roe": 59.2,
           "netMargin": 55.2,
           "debtRatio": 16.8,
-          "updatedAt": "2026-12-07T08:40:50.605307",
+          "updatedAt": "2026-12-10T22:50:48.068341",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25698,7 +25698,7 @@
           "roeActual": 44.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:50.605307",
+      "lastAttemptAt": "2026-12-10T22:50:48.068341",
       "noDataStreak": 0
     },
     "3081": {
@@ -25718,7 +25718,7 @@
           "roe": 10.2,
           "netMargin": 19.4,
           "debtRatio": 16.3,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25737,7 +25737,7 @@
           "roe": -1.4,
           "netMargin": -4.5,
           "debtRatio": 12.1,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25756,7 +25756,7 @@
           "roe": -5.5,
           "netMargin": -20.0,
           "debtRatio": 11.9,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25775,7 +25775,7 @@
           "roe": 7.6,
           "netMargin": 13.8,
           "debtRatio": 14.9,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25794,7 +25794,7 @@
           "roe": 7.9,
           "netMargin": 18.0,
           "debtRatio": 14.2,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25813,7 +25813,7 @@
           "roe": 31.8,
           "netMargin": 38.2,
           "debtRatio": 42.8,
-          "updatedAt": "2026-12-07T08:40:52.841010",
+          "updatedAt": "2026-12-10T22:50:50.048980",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25822,7 +25822,7 @@
           "roeActual": 23.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:52.841010",
+      "lastAttemptAt": "2026-12-10T22:50:50.048980",
       "noDataStreak": 0
     },
     "5483": {
@@ -25842,7 +25842,7 @@
           "roe": 7.8,
           "netMargin": 11.9,
           "debtRatio": 55.8,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25861,7 +25861,7 @@
           "roe": 10.0,
           "netMargin": 14.6,
           "debtRatio": 57.4,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25880,7 +25880,7 @@
           "roe": 21.7,
           "netMargin": 21.7,
           "debtRatio": 63.6,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25899,7 +25899,7 @@
           "roe": 23.7,
           "netMargin": 19.7,
           "debtRatio": 65.3,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25918,7 +25918,7 @@
           "roe": 24.2,
           "netMargin": 18.3,
           "debtRatio": 68.8,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25937,7 +25937,7 @@
           "roe": 7.4,
           "netMargin": 15.6,
           "debtRatio": 51.0,
-          "updatedAt": "2026-12-07T08:40:55.119812",
+          "updatedAt": "2026-12-10T22:50:52.018660",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -25946,7 +25946,7 @@
           "roeActual": 5.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:55.119812",
+      "lastAttemptAt": "2026-12-10T22:50:52.018660",
       "noDataStreak": 0
     },
     "3105": {
@@ -25966,7 +25966,7 @@
           "roe": 2.6,
           "netMargin": 6.5,
           "debtRatio": 30.9,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -25985,7 +25985,7 @@
           "roe": 0.9,
           "netMargin": 1.9,
           "debtRatio": 39.1,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26004,7 +26004,7 @@
           "roe": -1.6,
           "netMargin": -3.5,
           "debtRatio": 48.9,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26023,7 +26023,7 @@
           "roe": 4.0,
           "netMargin": 7.7,
           "debtRatio": 49.1,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26042,7 +26042,7 @@
           "roe": 14.0,
           "netMargin": 19.9,
           "debtRatio": 50.4,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26061,7 +26061,7 @@
           "roe": 9.3,
           "netMargin": 20.2,
           "debtRatio": 30.0,
-          "updatedAt": "2026-12-07T08:40:57.391161",
+          "updatedAt": "2026-12-10T22:50:53.893947",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26070,7 +26070,7 @@
           "roeActual": 7.0
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:57.391161",
+      "lastAttemptAt": "2026-12-10T22:50:53.893947",
       "noDataStreak": 0
     },
     "5536": {
@@ -26090,7 +26090,7 @@
           "roe": 23.7,
           "netMargin": 11.1,
           "debtRatio": 53.0,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26109,7 +26109,7 @@
           "roe": 21.5,
           "netMargin": 11.9,
           "debtRatio": 50.9,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26128,7 +26128,7 @@
           "roe": 19.9,
           "netMargin": 10.4,
           "debtRatio": 52.6,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26147,7 +26147,7 @@
           "roe": 23.1,
           "netMargin": 8.8,
           "debtRatio": 60.2,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26166,7 +26166,7 @@
           "roe": 21.3,
           "netMargin": 7.7,
           "debtRatio": 61.0,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26185,7 +26185,7 @@
           "roe": 30.1,
           "netMargin": 14.4,
           "debtRatio": 55.8,
-          "updatedAt": "2026-12-07T08:40:59.994868",
+          "updatedAt": "2026-12-10T22:50:55.837838",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26194,7 +26194,7 @@
           "roeActual": 22.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:40:59.994868",
+      "lastAttemptAt": "2026-12-10T22:50:55.837838",
       "noDataStreak": 0
     },
     "5289": {
@@ -26214,7 +26214,7 @@
           "roe": 22.2,
           "netMargin": 14.2,
           "debtRatio": 37.4,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26233,7 +26233,7 @@
           "roe": 14.4,
           "netMargin": 12.4,
           "debtRatio": 21.3,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26252,7 +26252,7 @@
           "roe": 16.0,
           "netMargin": 13.8,
           "debtRatio": 23.7,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26271,7 +26271,7 @@
           "roe": 26.4,
           "netMargin": 18.3,
           "debtRatio": 23.5,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26290,7 +26290,7 @@
           "roe": 26.2,
           "netMargin": 15.5,
           "debtRatio": 26.7,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26309,7 +26309,7 @@
           "roe": 99.1,
           "netMargin": 40.6,
           "debtRatio": 41.5,
-          "updatedAt": "2026-12-07T08:41:02.224583",
+          "updatedAt": "2026-12-10T22:50:57.729195",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26318,7 +26318,7 @@
           "roeActual": 74.3
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:02.224583",
+      "lastAttemptAt": "2026-12-10T22:50:57.729195",
       "noDataStreak": 0
     },
     "6147": {
@@ -26338,7 +26338,7 @@
           "roe": 5.9,
           "netMargin": 12.9,
           "debtRatio": 12.7,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26357,7 +26357,7 @@
           "roe": 8.8,
           "netMargin": 20.3,
           "debtRatio": 9.4,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26376,7 +26376,7 @@
           "roe": 8.2,
           "netMargin": 19.9,
           "debtRatio": 11.1,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26395,7 +26395,7 @@
           "roe": 15.2,
           "netMargin": 25.9,
           "debtRatio": 19.8,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26414,7 +26414,7 @@
           "roe": 14.7,
           "netMargin": 22.7,
           "debtRatio": 22.5,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26433,7 +26433,7 @@
           "roe": 7.2,
           "netMargin": 16.1,
           "debtRatio": 11.5,
-          "updatedAt": "2026-12-07T08:41:04.461567",
+          "updatedAt": "2026-12-10T22:50:59.706567",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26442,7 +26442,7 @@
           "roeActual": 5.4
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:04.461567",
+      "lastAttemptAt": "2026-12-10T22:50:59.706567",
       "noDataStreak": 0
     },
     "3260": {
@@ -26462,7 +26462,7 @@
           "roe": 29.7,
           "netMargin": 14.4,
           "debtRatio": 62.8,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26481,7 +26481,7 @@
           "roe": 16.0,
           "netMargin": 7.1,
           "debtRatio": 64.2,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26500,7 +26500,7 @@
           "roe": 9.6,
           "netMargin": 4.4,
           "debtRatio": 65.2,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26519,7 +26519,7 @@
           "roe": 7.0,
           "netMargin": 2.5,
           "debtRatio": 64.9,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26538,7 +26538,7 @@
           "roe": 18.6,
           "netMargin": 6.0,
           "debtRatio": 61.4,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26557,7 +26557,7 @@
           "roe": 89.2,
           "netMargin": 28.7,
           "debtRatio": 65.5,
-          "updatedAt": "2026-12-07T08:41:06.757358",
+          "updatedAt": "2026-12-10T22:51:01.718466",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26566,7 +26566,7 @@
           "roeActual": 66.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:06.757358",
+      "lastAttemptAt": "2026-12-10T22:51:01.718466",
       "noDataStreak": 0
     },
     "8358": {
@@ -26586,7 +26586,7 @@
           "roe": 14.1,
           "netMargin": 13.5,
           "debtRatio": 20.5,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26605,7 +26605,7 @@
           "roe": 14.1,
           "netMargin": 13.5,
           "debtRatio": 25.6,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26624,7 +26624,7 @@
           "roe": 8.9,
           "netMargin": 8.6,
           "debtRatio": 24.3,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26643,7 +26643,7 @@
           "roe": 15.9,
           "netMargin": 13.1,
           "debtRatio": 20.1,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26662,7 +26662,7 @@
           "roe": 24.7,
           "netMargin": 17.1,
           "debtRatio": 26.3,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26681,7 +26681,7 @@
           "roe": 22.2,
           "netMargin": 19.7,
           "debtRatio": 19.4,
-          "updatedAt": "2026-12-07T08:41:09.017823",
+          "updatedAt": "2026-12-10T22:51:03.845772",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26690,7 +26690,7 @@
           "roeActual": 16.7
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:09.017823",
+      "lastAttemptAt": "2026-12-10T22:51:03.845772",
       "noDataStreak": 0
     },
     "6182": {
@@ -26710,7 +26710,7 @@
           "roe": 1.8,
           "netMargin": 4.7,
           "debtRatio": 34.5,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26729,7 +26729,7 @@
           "roe": 1.1,
           "netMargin": 3.4,
           "debtRatio": 25.5,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26748,7 +26748,7 @@
           "roe": 6.1,
           "netMargin": 11.0,
           "debtRatio": 31.3,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26767,7 +26767,7 @@
           "roe": 16.0,
           "netMargin": 23.7,
           "debtRatio": 34.9,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26786,7 +26786,7 @@
           "roe": 9.2,
           "netMargin": 14.9,
           "debtRatio": 39.0,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26805,7 +26805,7 @@
           "roe": 1.0,
           "netMargin": 2.7,
           "debtRatio": 39.4,
-          "updatedAt": "2026-12-07T08:41:11.312880",
+          "updatedAt": "2026-12-10T22:51:05.821667",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26814,7 +26814,7 @@
           "roeActual": 0.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:11.312880",
+      "lastAttemptAt": "2026-12-10T22:51:05.821667",
       "noDataStreak": 0
     },
     "3264": {
@@ -26834,7 +26834,7 @@
           "roe": 14.8,
           "netMargin": 20.2,
           "debtRatio": 44.7,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26853,7 +26853,7 @@
           "roe": 11.5,
           "netMargin": 16.1,
           "debtRatio": 45.7,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26872,7 +26872,7 @@
           "roe": 15.6,
           "netMargin": 19.5,
           "debtRatio": 46.6,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26891,7 +26891,7 @@
           "roe": 21.4,
           "netMargin": 24.5,
           "debtRatio": 46.7,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26910,7 +26910,7 @@
           "roe": 18.4,
           "netMargin": 21.6,
           "debtRatio": 46.8,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26929,7 +26929,7 @@
           "roe": 19.5,
           "netMargin": 25.7,
           "debtRatio": 49.8,
-          "updatedAt": "2026-12-07T08:41:13.525929",
+          "updatedAt": "2026-12-10T22:51:07.804235",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -26938,7 +26938,7 @@
           "roeActual": 14.6
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:13.525929",
+      "lastAttemptAt": "2026-12-10T22:51:07.804235",
       "noDataStreak": 0
     },
     "3374": {
@@ -26958,7 +26958,7 @@
           "roe": 13.9,
           "netMargin": 18.7,
           "debtRatio": 35.8,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26977,7 +26977,7 @@
           "roe": 18.4,
           "netMargin": 23.7,
           "debtRatio": 29.1,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -26996,7 +26996,7 @@
           "roe": 17.3,
           "netMargin": 21.5,
           "debtRatio": 20.5,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27015,7 +27015,7 @@
           "roe": 26.8,
           "netMargin": 25.7,
           "debtRatio": 22.0,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27034,7 +27034,7 @@
           "roe": 30.2,
           "netMargin": 24.5,
           "debtRatio": 23.9,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27053,7 +27053,7 @@
           "roe": 17.7,
           "netMargin": 20.4,
           "debtRatio": 41.8,
-          "updatedAt": "2026-12-07T08:41:15.772448",
+          "updatedAt": "2026-12-10T22:51:09.737335",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27062,7 +27062,7 @@
           "roeActual": 13.3
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:15.772448",
+      "lastAttemptAt": "2026-12-10T22:51:09.737335",
       "noDataStreak": 0
     },
     "6187": {
@@ -27082,7 +27082,7 @@
           "roe": 20.0,
           "netMargin": 27.9,
           "debtRatio": 22.1,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27101,7 +27101,7 @@
           "roe": 20.1,
           "netMargin": 23.7,
           "debtRatio": 25.9,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27120,7 +27120,7 @@
           "roe": 5.6,
           "netMargin": 11.5,
           "debtRatio": 44.7,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27139,7 +27139,7 @@
           "roe": 20.5,
           "netMargin": 22.2,
           "debtRatio": 41.6,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27158,7 +27158,7 @@
           "roe": 23.5,
           "netMargin": 20.8,
           "debtRatio": 35.7,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27177,7 +27177,7 @@
           "roe": 23.5,
           "netMargin": 27.5,
           "debtRatio": 36.7,
-          "updatedAt": "2026-12-07T08:41:18.109302",
+          "updatedAt": "2026-12-10T22:51:11.678920",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27186,7 +27186,7 @@
           "roeActual": 17.6
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:18.109302",
+      "lastAttemptAt": "2026-12-10T22:51:11.678920",
       "noDataStreak": 0
     },
     "3131": {
@@ -27206,7 +27206,7 @@
           "roe": 27.8,
           "netMargin": 20.3,
           "debtRatio": 63.1,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27225,7 +27225,7 @@
           "roe": 18.5,
           "netMargin": 20.8,
           "debtRatio": 55.8,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27244,7 +27244,7 @@
           "roe": 16.6,
           "netMargin": 17.4,
           "debtRatio": 51.7,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27263,7 +27263,7 @@
           "roe": 21.3,
           "netMargin": 19.5,
           "debtRatio": 50.7,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27282,7 +27282,7 @@
           "roe": 21.2,
           "netMargin": 18.3,
           "debtRatio": 48.6,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27301,7 +27301,7 @@
           "roe": 34.4,
           "netMargin": 21.1,
           "debtRatio": 71.9,
-          "updatedAt": "2026-12-07T08:41:20.380700",
+          "updatedAt": "2026-12-10T22:51:13.570802",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27310,7 +27310,7 @@
           "roeActual": 25.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:20.380700",
+      "lastAttemptAt": "2026-12-10T22:51:13.570802",
       "noDataStreak": 0
     },
     "6510": {
@@ -27330,7 +27330,7 @@
           "roe": 11.2,
           "netMargin": 20.5,
           "debtRatio": 11.8,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27349,7 +27349,7 @@
           "roe": 6.0,
           "netMargin": 13.5,
           "debtRatio": 12.0,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27368,7 +27368,7 @@
           "roe": 0.0,
           "netMargin": 0.1,
           "debtRatio": 8.4,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27387,7 +27387,7 @@
           "roe": 9.5,
           "netMargin": 17.2,
           "debtRatio": 11.9,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27406,7 +27406,7 @@
           "roe": 11.8,
           "netMargin": 21.0,
           "debtRatio": 13.5,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27425,7 +27425,7 @@
           "roe": 17.3,
           "netMargin": 28.2,
           "debtRatio": 24.8,
-          "updatedAt": "2026-12-07T08:41:22.586350",
+          "updatedAt": "2026-12-10T22:51:15.548059",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27434,7 +27434,7 @@
           "roeActual": 13.0
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:22.586350",
+      "lastAttemptAt": "2026-12-10T22:51:15.548059",
       "noDataStreak": 0
     },
     "3491": {
@@ -27454,7 +27454,7 @@
           "roe": 14.3,
           "netMargin": 21.2,
           "debtRatio": 30.4,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27473,7 +27473,7 @@
           "roe": 23.4,
           "netMargin": 25.1,
           "debtRatio": 41.3,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27492,7 +27492,7 @@
           "roe": 9.8,
           "netMargin": 15.2,
           "debtRatio": 27.6,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27511,7 +27511,7 @@
           "roe": 13.6,
           "netMargin": 17.7,
           "debtRatio": 30.8,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27530,7 +27530,7 @@
           "roe": 11.9,
           "netMargin": 16.1,
           "debtRatio": 32.6,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27549,7 +27549,7 @@
           "roe": 19.3,
           "netMargin": 30.1,
           "debtRatio": 39.5,
-          "updatedAt": "2026-12-07T08:41:24.893760",
+          "updatedAt": "2026-12-10T22:51:17.597274",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27558,7 +27558,7 @@
           "roeActual": 14.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:24.893760",
+      "lastAttemptAt": "2026-12-10T22:51:17.597274",
       "noDataStreak": 0
     },
     "7828": {
@@ -27687,7 +27687,7 @@
           "roe": 23.5,
           "netMargin": 11.6,
           "debtRatio": 56.0,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27706,7 +27706,7 @@
           "roe": 20.8,
           "netMargin": 12.2,
           "debtRatio": 45.1,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27725,7 +27725,7 @@
           "roe": 18.0,
           "netMargin": 9.7,
           "debtRatio": 45.6,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27744,7 +27744,7 @@
           "roe": 22.1,
           "netMargin": 9.3,
           "debtRatio": 50.5,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27763,7 +27763,7 @@
           "roe": 23.5,
           "netMargin": 8.1,
           "debtRatio": 58.7,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27782,7 +27782,7 @@
           "roe": 29.1,
           "netMargin": 12.6,
           "debtRatio": 59.3,
-          "updatedAt": "2026-12-07T08:41:27.161163",
+          "updatedAt": "2026-12-10T22:51:19.696830",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -27791,7 +27791,7 @@
           "roeActual": 21.8
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:27.161163",
+      "lastAttemptAt": "2026-12-10T22:51:19.696830",
       "noDataStreak": 0
     },
     "7734": {
@@ -27923,7 +27923,7 @@
           "roe": 13.5,
           "netMargin": 11.5,
           "debtRatio": 49.8,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27942,7 +27942,7 @@
           "roe": 16.5,
           "netMargin": 16.1,
           "debtRatio": 45.8,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27961,7 +27961,7 @@
           "roe": 15.5,
           "netMargin": 13.8,
           "debtRatio": 48.2,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27980,7 +27980,7 @@
           "roe": 28.0,
           "netMargin": 19.7,
           "debtRatio": 46.0,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -27999,7 +27999,7 @@
           "roe": 20.7,
           "netMargin": 13.6,
           "debtRatio": 43.3,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -28018,7 +28018,7 @@
           "roe": 18.0,
           "netMargin": 14.9,
           "debtRatio": 47.0,
-          "updatedAt": "2026-12-07T08:41:29.397748",
+          "updatedAt": "2026-12-10T22:51:21.732046",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -28027,7 +28027,7 @@
           "roeActual": 13.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:41:29.397748",
+      "lastAttemptAt": "2026-12-10T22:51:21.732046",
       "noDataStreak": 0
     },
     "4749": {
@@ -38710,8 +38710,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:08.907723",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:28.308624",
+      "noDataStreak": 50
     },
     "1514": {
       "name": "亞力",
@@ -40897,8 +40897,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:12.569824",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:30.120337",
+      "noDataStreak": 50
     },
     "6166": {
       "name": "凌華",
@@ -41499,8 +41499,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:14.572088",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:32.029747",
+      "noDataStreak": 50
     },
     "6491": {
       "name": "晶碩",
@@ -48970,8 +48970,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:16.615823",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:33.797696",
+      "noDataStreak": 50
     },
     "2707": {
       "name": "晶華",
@@ -49805,8 +49805,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:18.619988",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:35.642691",
+      "noDataStreak": 50
     },
     "3265": {
       "name": "台星科",
@@ -57666,8 +57666,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:20.825752",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:37.685840",
+      "noDataStreak": 50
     },
     "3305": {
       "name": "昇貿",
@@ -61078,8 +61078,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:22.972536",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:39.660151",
+      "noDataStreak": 50
     },
     "9925": {
       "name": "新保",
@@ -61801,8 +61801,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:25.148805",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:41.641508",
+      "noDataStreak": 50
     },
     "2231": {
       "name": "為升",
@@ -75262,8 +75262,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:27.336470",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:43.605080",
+      "noDataStreak": 50
     },
     "3078": {
       "name": "僑威",
@@ -106299,8 +106299,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:29.510274",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:45.584527",
+      "noDataStreak": 50
     },
     "6958": {
       "name": "日盛台駿",
@@ -109147,7 +109147,7 @@
           "roe": 14.5,
           "netMargin": 25.4,
           "debtRatio": 34.8,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -109166,7 +109166,7 @@
           "roe": 13.7,
           "netMargin": 23.4,
           "debtRatio": 16.5,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -109185,7 +109185,7 @@
           "roe": 12.6,
           "netMargin": 21.9,
           "debtRatio": 15.2,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -109204,7 +109204,7 @@
           "roe": 15.9,
           "netMargin": 24.1,
           "debtRatio": 16.6,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -109223,7 +109223,7 @@
           "roe": 12.9,
           "netMargin": 21.4,
           "debtRatio": 16.6,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -109242,7 +109242,7 @@
           "roe": 15.8,
           "netMargin": 36.1,
           "debtRatio": 23.0,
-          "updatedAt": "2026-12-07T08:39:29.523288",
+          "updatedAt": "2026-12-10T22:49:37.246572",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -109251,7 +109251,7 @@
           "roeActual": 11.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:29.523288",
+      "lastAttemptAt": "2026-12-10T22:49:37.246572",
       "noDataStreak": 0
     },
     "2029": {
@@ -115244,8 +115244,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:32.160826",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:47.567828",
+      "noDataStreak": 50
     },
     "2601": {
       "name": "益航",
@@ -120174,8 +120174,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:34.330885",
-      "noDataStreak": 49
+      "lastAttemptAt": "2026-12-10T22:45:49.481087",
+      "noDataStreak": 50
     },
     "1310": {
       "name": "台苯",
@@ -128503,7 +128503,7 @@
           "roe": 19.8,
           "netMargin": 48.5,
           "debtRatio": 9.6,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128522,7 +128522,7 @@
           "roe": 27.0,
           "netMargin": 52.5,
           "debtRatio": 15.7,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128541,7 +128541,7 @@
           "roe": 14.3,
           "netMargin": 23.2,
           "debtRatio": 17.5,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128560,7 +128560,7 @@
           "roe": 6.1,
           "netMargin": 8.7,
           "debtRatio": 15.9,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128579,7 +128579,7 @@
           "roe": 9.8,
           "netMargin": 14.4,
           "debtRatio": 32.0,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128598,7 +128598,7 @@
           "roe": 35.3,
           "netMargin": 85.9,
           "debtRatio": 23.5,
-          "updatedAt": "2026-12-07T08:39:34.065379",
+          "updatedAt": "2026-12-10T22:49:41.362398",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -128607,7 +128607,7 @@
           "roeActual": 26.5
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:34.065379",
+      "lastAttemptAt": "2026-12-10T22:49:41.362398",
       "noDataStreak": 0
     },
     "3054": {
@@ -128627,7 +128627,7 @@
           "roe": 15.0,
           "netMargin": 126.0,
           "debtRatio": 7.5,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128646,7 +128646,7 @@
           "roe": -4.3,
           "netMargin": -32.3,
           "debtRatio": 5.0,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128665,7 +128665,7 @@
           "roe": 0.7,
           "netMargin": 13.1,
           "debtRatio": 6.1,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128684,7 +128684,7 @@
           "roe": -15.8,
           "netMargin": -355.7,
           "debtRatio": 5.0,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128703,7 +128703,7 @@
           "roe": 5.1,
           "netMargin": 95.3,
           "debtRatio": 5.3,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -128722,7 +128722,7 @@
           "roe": 45.3,
           "netMargin": 138.7,
           "debtRatio": 9.2,
-          "updatedAt": "2026-12-07T08:39:40.675490",
+          "updatedAt": "2026-12-10T22:49:47.290849",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -128731,7 +128731,7 @@
           "roeActual": 33.9
         }
       ],
-      "lastAttemptAt": "2026-12-07T08:39:40.675490",
+      "lastAttemptAt": "2026-12-10T22:49:47.290849",
       "noDataStreak": 0
     },
     "3501": {
@@ -179294,7 +179294,7 @@
           "roe": 1.8,
           "netMargin": 3.0,
           "debtRatio": 55.9,
-          "updatedAt": "2026-12-03T18:01:25.244290",
+          "updatedAt": "2026-12-10T22:47:26.873783",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -179383,8 +179383,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:25.244290"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:26.873783"
     },
     "4414": {
       "name": "如興",
@@ -182054,7 +182054,7 @@
           "roe": -59.9,
           "netMargin": -461.7,
           "debtRatio": 14.5,
-          "updatedAt": "2026-12-03T18:01:27.239854",
+          "updatedAt": "2026-12-10T22:47:28.623738",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -182143,8 +182143,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:27.239854"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:28.623738"
     },
     "2949": {
       "name": "欣新網",
@@ -182281,7 +182281,7 @@
           "roe": -9.6,
           "netMargin": -22.7,
           "debtRatio": 13.9,
-          "updatedAt": "2026-12-03T18:01:29.210784",
+          "updatedAt": "2026-12-10T22:47:30.386413",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -182370,8 +182370,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:29.210784"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:30.386413"
     },
     "3171": {
       "name": "炎洲流通",
@@ -183745,7 +183745,7 @@
           "roe": 12.8,
           "netMargin": 48.1,
           "debtRatio": 8.0,
-          "updatedAt": "2026-12-03T18:01:31.187825",
+          "updatedAt": "2026-12-10T22:47:32.719413",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -183834,8 +183834,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:31.187825"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:32.719413"
     },
     "1587": {
       "name": "吉茂",
@@ -184719,7 +184719,7 @@
           "roe": 10.1,
           "netMargin": 8.7,
           "debtRatio": 59.6,
-          "updatedAt": "2026-12-03T18:01:33.368697",
+          "updatedAt": "2026-12-10T22:47:34.694417",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -184808,8 +184808,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:33.368697"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:34.694417"
     },
     "6151": {
       "name": "晉倫",
@@ -204228,7 +204228,7 @@
           "roe": 9.1,
           "netMargin": 1.9,
           "debtRatio": 33.2,
-          "updatedAt": "2026-12-03T18:01:35.495812",
+          "updatedAt": "2026-12-10T22:47:36.670852",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -204317,8 +204317,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:35.495812"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:36.670852"
     },
     "3164": {
       "name": "景岳",
@@ -207038,7 +207038,7 @@
           "roe": -20.0,
           "netMargin": -19.4,
           "debtRatio": 55.2,
-          "updatedAt": "2026-12-03T18:01:37.641999",
+          "updatedAt": "2026-12-10T22:47:38.599265",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -207127,8 +207127,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:37.641999"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:38.599265"
     },
     "5543": {
       "name": "桓鼎-KY",
@@ -207519,7 +207519,7 @@
           "roe": -5.3,
           "netMargin": -2.2,
           "debtRatio": 49.2,
-          "updatedAt": "2026-12-03T18:03:02.319909",
+          "updatedAt": "2026-12-10T22:48:57.263502",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -207608,8 +207608,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:02.319909"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:48:57.263502"
     },
     "4173": {
       "name": "久裕",
@@ -211549,7 +211549,7 @@
           "roe": 0.8,
           "netMargin": 3.6,
           "debtRatio": 4.3,
-          "updatedAt": "2026-12-03T18:03:04.258380",
+          "updatedAt": "2026-12-10T22:48:59.115597",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -211638,8 +211638,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:04.258380"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:48:59.115597"
     },
     "6856": {
       "name": "鑫傳",
@@ -214598,7 +214598,7 @@
           "roe": 66.6,
           "netMargin": 29.4,
           "debtRatio": 58.7,
-          "updatedAt": "2026-12-03T18:03:07.958586",
+          "updatedAt": "2026-12-10T22:49:00.889377",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -214687,8 +214687,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:07.958586"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:00.889377"
     },
     "6560": {
       "name": "欣普羅",
@@ -224177,7 +224177,7 @@
           "roe": 0.1,
           "netMargin": 0.1,
           "debtRatio": 18.5,
-          "updatedAt": "2026-12-03T18:03:10.000131",
+          "updatedAt": "2026-12-10T22:49:02.660075",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -224266,8 +224266,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:10.000131"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:02.660075"
     },
     "2736": {
       "name": "富野",
@@ -227843,7 +227843,7 @@
           "roe": 15.6,
           "netMargin": 5.6,
           "debtRatio": 64.5,
-          "updatedAt": "2026-12-03T18:03:11.994160",
+          "updatedAt": "2026-12-10T22:49:04.433103",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -227932,8 +227932,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:11.994160"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:04.433103"
     },
     "3085": {
       "name": "新零售",
@@ -231598,8 +231598,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 56,
-      "lastAttemptAt": "2026-12-03T17:59:36.330827"
+      "noDataStreak": 57,
+      "lastAttemptAt": "2026-12-10T22:45:51.232163"
     },
     "8423": {
       "name": "保綠-KY",
@@ -234077,7 +234077,7 @@
           "roe": 29.0,
           "netMargin": 42.0,
           "debtRatio": 33.5,
-          "updatedAt": "2026-12-03T18:03:13.936128",
+          "updatedAt": "2026-12-10T22:49:06.397955",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -234166,8 +234166,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:13.936128"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:06.397955"
     },
     "5211": {
       "name": "蒙恬",
@@ -234310,7 +234310,7 @@
           "roe": 12.9,
           "netMargin": 17.5,
           "debtRatio": 14.5,
-          "updatedAt": "2026-12-03T18:03:15.890331",
+          "updatedAt": "2026-12-10T22:49:08.192400",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -234399,8 +234399,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:15.890331"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:08.192400"
     },
     "3623": {
       "name": "富晶通",
@@ -235039,7 +235039,7 @@
           "roe": 33.1,
           "netMargin": 5.3,
           "debtRatio": 50.2,
-          "updatedAt": "2026-12-03T18:01:41.736864",
+          "updatedAt": "2026-12-10T22:47:43.872985",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -235128,8 +235128,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:01:41.736864",
-      "noDataStreak": 40
+      "lastAttemptAt": "2026-12-10T22:47:43.872985",
+      "noDataStreak": 41
     },
     "7842": {
       "name": "天能綠電",
@@ -235148,7 +235148,7 @@
           "roe": 15.6,
           "netMargin": 3.5,
           "debtRatio": 43.8,
-          "updatedAt": "2026-12-03T18:03:17.898820",
+          "updatedAt": "2026-12-10T22:49:09.931859",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -235237,8 +235237,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:17.898820"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:09.931859"
     },
     "5212": {
       "name": "凌網",
@@ -239005,7 +239005,7 @@
           "roe": 107.6,
           "netMargin": 43.2,
           "debtRatio": 20.4,
-          "updatedAt": "2026-12-03T18:01:59.654286",
+          "updatedAt": "2026-12-10T22:48:00.165225",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -239094,8 +239094,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:01:59.654286"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:00.165225"
     },
     "2941": {
       "name": "米斯特",
@@ -241731,7 +241731,7 @@
           "roe": 23.3,
           "netMargin": 11.1,
           "debtRatio": 54.0,
-          "updatedAt": "2026-12-03T18:03:19.879375",
+          "updatedAt": "2026-12-10T22:49:11.690551",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -241820,8 +241820,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:19.879375"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:11.690551"
     },
     "4924": {
       "name": "欣厚-KY",
@@ -242088,7 +242088,7 @@
           "roe": 80.7,
           "netMargin": 37.6,
           "debtRatio": 22.9,
-          "updatedAt": "2026-12-03T18:02:01.648261",
+          "updatedAt": "2026-12-10T22:48:01.934627",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -242177,8 +242177,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:02:01.648261"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:01.934627"
     },
     "3067": {
       "name": "全域",
@@ -242321,7 +242321,7 @@
           "roe": 36.2,
           "netMargin": 19.1,
           "debtRatio": 63.4,
-          "updatedAt": "2026-12-03T18:03:21.867933",
+          "updatedAt": "2026-12-10T22:49:13.474870",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -242410,8 +242410,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:21.867933"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:13.474870"
     },
     "4529": {
       "name": "淳紳",
@@ -244433,7 +244433,7 @@
           "roe": 67.1,
           "netMargin": 16.3,
           "debtRatio": 55.7,
-          "updatedAt": "2026-12-03T18:01:45.741324",
+          "updatedAt": "2026-12-10T22:47:47.419268",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -244522,8 +244522,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T18:01:45.741324"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:47:47.419268"
     },
     "5348": {
       "name": "正能量智能",
@@ -244666,7 +244666,7 @@
           "roe": 29.2,
           "netMargin": 7.1,
           "debtRatio": 69.4,
-          "updatedAt": "2026-12-03T18:03:23.878798",
+          "updatedAt": "2026-12-10T22:49:15.227796",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -244755,8 +244755,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:23.878798"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:15.227796"
     },
     "4609": {
       "name": "唐鋒",
@@ -245218,8 +245218,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 55,
-      "lastAttemptAt": "2026-12-03T17:59:38.346843"
+      "noDataStreak": 56,
+      "lastAttemptAt": "2026-12-10T22:45:52.990138"
     },
     "7907": {
       "name": "錸恩帕斯",
@@ -245347,7 +245347,7 @@
           "roe": 21.2,
           "netMargin": 10.4,
           "debtRatio": 59.2,
-          "updatedAt": "2026-12-03T18:03:25.806853",
+          "updatedAt": "2026-12-10T22:49:17.010182",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -245436,8 +245436,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:25.806853"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:17.010182"
     },
     "6977": {
       "name": "聯純",
@@ -245456,7 +245456,7 @@
           "roe": 26.4,
           "netMargin": 6.1,
           "debtRatio": 61.4,
-          "updatedAt": "2026-12-03T18:02:03.651973",
+          "updatedAt": "2026-12-10T22:48:03.825573",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -245545,8 +245545,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:02:03.651973"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:03.825573"
     },
     "7896": {
       "name": "喬越",
@@ -246001,7 +246001,7 @@
           "roe": 27.1,
           "netMargin": 30.7,
           "debtRatio": 7.3,
-          "updatedAt": "2026-12-03T18:01:43.715357",
+          "updatedAt": "2026-12-10T22:47:45.630249",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -246090,8 +246090,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:01:43.715357"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:47:45.630249"
     },
     "6990": {
       "name": "華鉬",
@@ -246328,7 +246328,7 @@
           "roe": 17.2,
           "netMargin": 10.5,
           "debtRatio": 65.3,
-          "updatedAt": "2026-12-03T18:03:27.990230",
+          "updatedAt": "2026-12-10T22:49:18.958151",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -246417,8 +246417,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:27.990230"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:18.958151"
     },
     "7858": {
       "name": "芝普",
@@ -247091,7 +247091,7 @@
           "roe": 17.4,
           "netMargin": 19.7,
           "debtRatio": 21.6,
-          "updatedAt": "2026-12-03T18:03:29.952971",
+          "updatedAt": "2026-12-10T22:49:20.825728",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -247180,8 +247180,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:29.952971"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:20.825728"
     },
     "7931": {
       "name": "續升綠能",
@@ -247745,7 +247745,7 @@
           "roe": 30.1,
           "netMargin": 33.8,
           "debtRatio": 43.0,
-          "updatedAt": "2026-12-03T18:03:32.124504",
+          "updatedAt": "2026-12-10T22:49:22.766451",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -247834,8 +247834,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:32.124504"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:22.766451"
     },
     "7813": {
       "name": "宇辰系統",
@@ -248181,7 +248181,7 @@
           "roe": 33.6,
           "netMargin": 1.9,
           "debtRatio": 79.2,
-          "updatedAt": "2026-12-03T18:01:51.749442",
+          "updatedAt": "2026-12-10T22:47:52.742432",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -248270,8 +248270,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 50,
-      "lastAttemptAt": "2026-12-03T18:01:51.749442"
+      "noDataStreak": 51,
+      "lastAttemptAt": "2026-12-10T22:47:52.742432"
     },
     "6959": {
       "name": "兆捷科技",
@@ -248290,7 +248290,7 @@
           "roe": -10.8,
           "netMargin": -20.9,
           "debtRatio": 33.3,
-          "updatedAt": "2026-12-03T18:03:34.132937",
+          "updatedAt": "2026-12-10T22:49:24.590188",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -248379,8 +248379,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:34.132937"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:24.590188"
     },
     "7707": {
       "name": "益芯科",
@@ -248399,7 +248399,7 @@
           "roe": 9.2,
           "netMargin": 3.1,
           "debtRatio": 41.1,
-          "updatedAt": "2026-12-03T18:00:16.044166",
+          "updatedAt": "2026-12-10T22:46:23.654832",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -248434,7 +248434,7 @@
           "roe": 26.1,
           "netMargin": 25.6,
           "debtRatio": 31.9,
-          "updatedAt": "2026-12-03T18:00:16.044166",
+          "updatedAt": "2026-12-10T22:46:23.654832",
           "source": "FinMind",
           "isEstimate": false,
           "dataType": "真實",
@@ -248491,8 +248491,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:00:16.044166"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:46:23.654832"
     },
     "7911": {
       "name": "阿波羅電力",
@@ -248620,7 +248620,7 @@
           "roe": -69.2,
           "netMargin": -50.1,
           "debtRatio": 35.0,
-          "updatedAt": "2026-12-03T18:01:55.676442",
+          "updatedAt": "2026-12-10T22:47:56.569864",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -248709,8 +248709,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 51,
-      "lastAttemptAt": "2026-12-03T18:01:55.676442"
+      "noDataStreak": 52,
+      "lastAttemptAt": "2026-12-10T22:47:56.569864"
     },
     "6467": {
       "name": "泰合",
@@ -248729,7 +248729,7 @@
           "roe": -70.4,
           "netMargin": -2626.5,
           "debtRatio": 6.3,
-          "updatedAt": "2026-12-03T18:03:36.076788",
+          "updatedAt": "2026-12-10T22:49:26.434736",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -248818,8 +248818,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 43,
-      "lastAttemptAt": "2026-12-03T18:03:36.076788"
+      "noDataStreak": 44,
+      "lastAttemptAt": "2026-12-10T22:49:26.434736"
     },
     "7890": {
       "name": "明曜科技",
@@ -250037,7 +250037,7 @@
           "roe": -22.5,
           "netMargin": -28.5,
           "debtRatio": 17.3,
-          "updatedAt": "2026-12-03T18:01:57.671876",
+          "updatedAt": "2026-12-10T22:47:58.383451",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -250126,8 +250126,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 51,
-      "lastAttemptAt": "2026-12-03T18:01:57.671876"
+      "noDataStreak": 52,
+      "lastAttemptAt": "2026-12-10T22:47:58.383451"
     },
     "5246": {
       "name": "勵威",
@@ -250255,7 +250255,7 @@
           "roe": -59.6,
           "netMargin": -54.1,
           "debtRatio": 45.3,
-          "updatedAt": "2026-12-03T18:02:23.813899",
+          "updatedAt": "2026-12-10T22:48:22.967937",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -250344,8 +250344,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:02:23.813899"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:22.967937"
     },
     "6705": {
       "name": "振躍精密",
@@ -250909,7 +250909,7 @@
           "roe": 6.4,
           "netMargin": 0.7,
           "debtRatio": 86.8,
-          "updatedAt": "2026-12-03T18:02:25.806026",
+          "updatedAt": "2026-12-10T22:48:24.742293",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -250998,8 +250998,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:02:25.806026"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:24.742293"
     },
     "7860": {
       "name": "得生製藥",
@@ -251018,7 +251018,7 @@
           "roe": 7.7,
           "netMargin": 5.8,
           "debtRatio": 23.3,
-          "updatedAt": "2026-12-03T18:02:27.808643",
+          "updatedAt": "2026-12-10T22:48:26.535940",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -251107,8 +251107,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T18:02:27.808643"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:48:26.535940"
     },
     "7871": {
       "name": "安立璽榮-KY",
@@ -251890,7 +251890,7 @@
           "roe": 1.3,
           "netMargin": 2.9,
           "debtRatio": 43.8,
-          "updatedAt": "2026-12-03T18:01:39.626597",
+          "updatedAt": "2026-12-10T22:47:40.365117",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -251979,8 +251979,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 42,
-      "lastAttemptAt": "2026-12-03T18:01:39.626597"
+      "noDataStreak": 43,
+      "lastAttemptAt": "2026-12-10T22:47:40.365117"
     },
     "6927": {
       "name": "聯合聚晶",
@@ -252848,8 +252848,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T17:59:40.326484"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:45:54.802607"
     },
     "7901": {
       "name": "大大寬頻",
@@ -253195,7 +253195,7 @@
           "roe": 67.4,
           "netMargin": 23.0,
           "debtRatio": 46.2,
-          "updatedAt": "2026-12-03T18:02:29.775946",
+          "updatedAt": "2026-12-10T22:48:28.311487",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -253284,8 +253284,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 51,
-      "lastAttemptAt": "2026-12-03T18:02:29.775946"
+      "noDataStreak": 52,
+      "lastAttemptAt": "2026-12-10T22:48:28.311487"
     },
     "7427": {
       "name": "華上生醫",
@@ -253717,8 +253717,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 53,
-      "lastAttemptAt": "2026-12-03T17:59:42.306221"
+      "noDataStreak": 54,
+      "lastAttemptAt": "2026-12-10T22:45:56.557595"
     },
     "6738": {
       "name": "鼎恒",
@@ -253846,7 +253846,7 @@
           "roe": -58.7,
           "netMargin": -563.0,
           "debtRatio": 6.9,
-          "updatedAt": "2026-12-03T18:02:31.884454",
+          "updatedAt": "2026-12-10T22:48:30.087884",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -253935,8 +253935,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 48,
-      "lastAttemptAt": "2026-12-03T18:02:31.884454"
+      "noDataStreak": 49,
+      "lastAttemptAt": "2026-12-10T22:48:30.087884"
     },
     "7562": {
       "name": "博來科技",
@@ -253955,7 +253955,7 @@
           "roe": 17.5,
           "netMargin": 8.1,
           "debtRatio": 48.3,
-          "updatedAt": "2026-12-03T18:03:00.119897",
+          "updatedAt": "2026-12-10T22:48:55.312167",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -254044,8 +254044,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:03:00.119897"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:48:55.312167"
     },
     "6812": {
       "name": "梭特",
@@ -254064,7 +254064,7 @@
           "roe": -28.7,
           "netMargin": -40.5,
           "debtRatio": 33.7,
-          "updatedAt": "2026-12-03T18:02:05.641431",
+          "updatedAt": "2026-12-10T22:48:06.286777",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -254153,8 +254153,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 48,
-      "lastAttemptAt": "2026-12-03T18:02:05.641431"
+      "noDataStreak": 49,
+      "lastAttemptAt": "2026-12-10T22:48:06.286777"
     },
     "7806": {
       "name": "精華生醫",
@@ -255154,7 +255154,7 @@
           "roe": -10.2,
           "netMargin": -10.9,
           "debtRatio": 15.8,
-          "updatedAt": "2026-12-03T18:02:07.672967",
+          "updatedAt": "2026-12-10T22:48:08.056182",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -255243,8 +255243,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:07.672967"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:08.056182"
     },
     "7754": {
       "name": "安基生技",
@@ -256571,7 +256571,7 @@
           "roe": 0.7,
           "netMargin": 1.4,
           "debtRatio": 8.4,
-          "updatedAt": "2026-12-03T18:02:33.948563",
+          "updatedAt": "2026-12-10T22:48:31.878404",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -256660,8 +256660,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:33.948563"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:31.878404"
     },
     "7872": {
       "name": "登豐",
@@ -256680,7 +256680,7 @@
           "roe": 12.7,
           "netMargin": 9.6,
           "debtRatio": 17.1,
-          "updatedAt": "2026-12-03T18:01:47.763718",
+          "updatedAt": "2026-12-10T22:47:49.210695",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -256769,8 +256769,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:01:47.763718"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:47:49.210695"
     },
     "7719": {
       "name": "碳基",
@@ -258315,7 +258315,7 @@
           "roe": 1.1,
           "netMargin": 2.2,
           "debtRatio": 8.3,
-          "updatedAt": "2026-12-03T18:02:09.701529",
+          "updatedAt": "2026-12-10T22:48:09.927695",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -258404,8 +258404,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:09.701529"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:09.927695"
     },
     "7863": {
       "name": "中科物流",
@@ -258424,7 +258424,7 @@
           "roe": 26.6,
           "netMargin": 54.8,
           "debtRatio": 30.4,
-          "updatedAt": "2026-12-03T18:02:11.727736",
+          "updatedAt": "2026-12-10T22:48:12.263749",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -258513,8 +258513,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:11.727736"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:12.263749"
     },
     "7824": {
       "name": "智寶",
@@ -260392,7 +260392,7 @@
           "roe": 9.0,
           "netMargin": 2.7,
           "debtRatio": 32.3,
-          "updatedAt": "2026-12-03T18:01:49.765609",
+          "updatedAt": "2026-12-10T22:47:50.988628",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -260481,8 +260481,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:01:49.765609"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:47:50.988628"
     },
     "5248": {
       "name": "景傳",
@@ -260719,7 +260719,7 @@
           "roe": 22.8,
           "netMargin": 14.7,
           "debtRatio": 22.5,
-          "updatedAt": "2026-12-03T18:02:35.999009",
+          "updatedAt": "2026-12-10T22:48:33.695654",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -260808,8 +260808,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:35.999009"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:33.695654"
     },
     "7829": {
       "name": "思捷優達-KY",
@@ -260914,8 +260914,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T17:59:46.105880"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:45:58.364014"
     },
     "7583": {
       "name": "國際海洋",
@@ -262133,7 +262133,7 @@
           "roe": 24.3,
           "netMargin": 10.2,
           "debtRatio": 45.0,
-          "updatedAt": "2026-12-03T18:02:37.975838",
+          "updatedAt": "2026-12-10T22:48:35.458190",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -262222,8 +262222,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:37.975838"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:35.458190"
     },
     "6917": {
       "name": "竟天",
@@ -262351,7 +262351,7 @@
           "roe": 5.7,
           "netMargin": 11.1,
           "debtRatio": 10.8,
-          "updatedAt": "2026-12-03T18:02:39.919071",
+          "updatedAt": "2026-12-10T22:48:37.244551",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -262440,8 +262440,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:39.919071"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:37.244551"
     },
     "6604": {
       "name": "儒億",
@@ -262655,8 +262655,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T17:59:48.112048"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:46:00.152071"
     },
     "6973": {
       "name": "永立榮",
@@ -262784,7 +262784,7 @@
           "roe": 12.6,
           "netMargin": 13.7,
           "debtRatio": 24.1,
-          "updatedAt": "2026-12-03T18:02:13.760242",
+          "updatedAt": "2026-12-10T22:48:14.061835",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -262873,8 +262873,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:13.760242"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:14.061835"
     },
     "7726": {
       "name": "暄達",
@@ -263111,7 +263111,7 @@
           "roe": 25.3,
           "netMargin": 9.1,
           "debtRatio": 38.3,
-          "updatedAt": "2026-12-03T18:02:53.804402",
+          "updatedAt": "2026-12-10T22:48:49.734700",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -263200,8 +263200,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:53.804402"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:49.734700"
     },
     "7759": {
       "name": "視航生醫",
@@ -263306,8 +263306,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T17:59:50.065188"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:46:01.933800"
     },
     "6707": {
       "name": "富基電通",
@@ -264938,8 +264938,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T17:59:52.040183"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:46:03.739168"
     },
     "3117": {
       "name": "年程",
@@ -266266,7 +266266,7 @@
           "roe": 26.9,
           "netMargin": 4.9,
           "debtRatio": 53.5,
-          "updatedAt": "2026-12-03T18:00:20.121171",
+          "updatedAt": "2026-12-10T22:46:28.898870",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -266355,8 +266355,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:00:20.121171"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:46:28.898870"
     },
     "7851": {
       "name": "慧康生技*-KY",
@@ -267138,7 +267138,7 @@
           "roe": -73.0,
           "netMargin": -3221.1,
           "debtRatio": 29.8,
-          "updatedAt": "2026-12-03T18:00:22.085372",
+          "updatedAt": "2026-12-10T22:46:30.721764",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -267227,8 +267227,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:00:22.085372"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:46:30.721764"
     },
     "1260": {
       "name": "富味鄉",
@@ -267465,7 +267465,7 @@
           "roe": -102.3,
           "netMargin": -62.4,
           "debtRatio": 59.7,
-          "updatedAt": "2026-12-03T18:00:24.072998",
+          "updatedAt": "2026-12-10T22:46:32.521181",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -267554,8 +267554,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:00:24.072998"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:46:32.521181"
     },
     "7882": {
       "name": "倍利創投",
@@ -267769,8 +267769,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 49,
-      "lastAttemptAt": "2026-12-03T17:59:54.033930"
+      "noDataStreak": 50,
+      "lastAttemptAt": "2026-12-10T22:46:05.529025"
     },
     "6972": {
       "name": "博瑞達應材",
@@ -267789,7 +267789,7 @@
           "roe": 13.0,
           "netMargin": 0.6,
           "debtRatio": 75.9,
-          "updatedAt": "2026-12-03T18:02:41.915088",
+          "updatedAt": "2026-12-10T22:48:39.028287",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -267878,8 +267878,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:41.915088"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:39.028287"
     },
     "6833": {
       "name": "太康精密",
@@ -268007,7 +268007,7 @@
           "roe": 7.7,
           "netMargin": 5.1,
           "debtRatio": 57.7,
-          "updatedAt": "2026-12-03T18:02:43.899564",
+          "updatedAt": "2026-12-10T22:48:40.835454",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -268096,8 +268096,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:02:43.899564"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:48:40.835454"
     },
     "6940": {
       "name": "格斯科技*",
@@ -268334,7 +268334,7 @@
           "roe": -20.4,
           "netMargin": -6.6,
           "debtRatio": 47.9,
-          "updatedAt": "2026-12-03T18:00:50.248686",
+          "updatedAt": "2026-12-10T22:46:56.027267",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -268423,8 +268423,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 47,
-      "lastAttemptAt": "2026-12-03T18:00:50.248686"
+      "noDataStreak": 48,
+      "lastAttemptAt": "2026-12-10T22:46:56.027267"
     },
     "7558": {
       "name": "群利科技",
@@ -268988,7 +268988,7 @@
           "roe": -2.8,
           "netMargin": -1.2,
           "debtRatio": 52.8,
-          "updatedAt": "2026-12-03T18:01:53.695300",
+          "updatedAt": "2026-12-10T22:47:54.550655",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -269077,8 +269077,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:01:53.695300"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:47:54.550655"
     },
     "6618": {
       "name": "永虹先進",
@@ -269860,7 +269860,7 @@
           "roe": -35.1,
           "netMargin": -854.9,
           "debtRatio": 32.8,
-          "updatedAt": "2026-12-03T18:00:26.199560",
+          "updatedAt": "2026-12-10T22:46:34.322659",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -269949,8 +269949,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:00:26.199560",
-      "noDataStreak": 43
+      "lastAttemptAt": "2026-12-10T22:46:34.322659",
+      "noDataStreak": 44
     },
     "6704": {
       "name": "國璽幹細胞",
@@ -270078,7 +270078,7 @@
           "roe": 8.3,
           "netMargin": 5.3,
           "debtRatio": 19.3,
-          "updatedAt": "2026-12-03T18:02:55.941294",
+          "updatedAt": "2026-12-10T22:48:51.513932",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -270167,8 +270167,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:02:55.941294"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:48:51.513932"
     },
     "6543": {
       "name": "普惠醫工",
@@ -270187,7 +270187,7 @@
           "roe": 4.3,
           "netMargin": 2.0,
           "debtRatio": 42.0,
-          "updatedAt": "2026-12-03T18:00:52.196586",
+          "updatedAt": "2026-12-10T22:46:57.806310",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -270276,8 +270276,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:52.196586"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:57.806310"
     },
     "7847": {
       "name": "豊漁",
@@ -270732,7 +270732,7 @@
           "roe": 54.8,
           "netMargin": 12.8,
           "debtRatio": 46.5,
-          "updatedAt": "2026-12-03T18:00:54.206912",
+          "updatedAt": "2026-12-10T22:46:59.747546",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -270821,8 +270821,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:54.206912"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:59.747546"
     },
     "7590": {
       "name": "怡和國際",
@@ -270950,7 +270950,7 @@
           "roe": 1.8,
           "netMargin": 0.2,
           "debtRatio": 53.5,
-          "updatedAt": "2026-12-03T18:00:28.238452",
+          "updatedAt": "2026-12-10T22:46:36.160106",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -271039,8 +271039,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:28.238452"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:36.160106"
     },
     "4732": {
       "name": "彥臣",
@@ -271277,7 +271277,7 @@
           "roe": 10.0,
           "netMargin": 12.5,
           "debtRatio": 11.7,
-          "updatedAt": "2026-12-03T18:02:45.901749",
+          "updatedAt": "2026-12-10T22:48:42.595234",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -271366,8 +271366,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:45.901749"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:42.595234"
     },
     "4553": {
       "name": "盛復",
@@ -271386,7 +271386,7 @@
           "roe": 8.7,
           "netMargin": 2.2,
           "debtRatio": 66.0,
-          "updatedAt": "2026-12-03T18:02:47.961845",
+          "updatedAt": "2026-12-10T22:48:44.385059",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -271475,8 +271475,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:47.961845"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:44.385059"
     },
     "7724": {
       "name": "諾亞克",
@@ -271604,7 +271604,7 @@
           "roe": -22.9,
           "netMargin": -3.9,
           "debtRatio": 66.5,
-          "updatedAt": "2026-12-03T18:00:57.179405",
+          "updatedAt": "2026-12-10T22:47:01.529584",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -271693,8 +271693,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:57.179405"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:01.529584"
     },
     "6677": {
       "name": "瑩碩生技",
@@ -271713,7 +271713,7 @@
           "roe": -3.0,
           "netMargin": -1.9,
           "debtRatio": 47.1,
-          "updatedAt": "2026-12-03T18:00:59.201998",
+          "updatedAt": "2026-12-10T22:47:03.279082",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -271802,8 +271802,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:59.201998"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:03.279082"
     },
     "7798": {
       "name": "將捷",
@@ -271931,7 +271931,7 @@
           "roe": -195.3,
           "netMargin": -175.7,
           "debtRatio": 74.9,
-          "updatedAt": "2026-12-03T18:01:01.196139",
+          "updatedAt": "2026-12-10T22:47:05.114632",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -272020,8 +272020,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:01:01.196139"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:05.114632"
     },
     "6744": {
       "name": "豐技生技",
@@ -272040,7 +272040,7 @@
           "roe": 7.4,
           "netMargin": 5.6,
           "debtRatio": 18.4,
-          "updatedAt": "2026-12-03T18:01:03.195884",
+          "updatedAt": "2026-12-10T22:47:06.892303",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -272129,8 +272129,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:01:03.195884"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:06.892303"
     },
     "6876": {
       "name": "朗齊生醫*",
@@ -272476,7 +272476,7 @@
           "roe": -21.4,
           "netMargin": -19.2,
           "debtRatio": 46.6,
-          "updatedAt": "2026-12-03T18:00:30.292351",
+          "updatedAt": "2026-12-10T22:46:37.936417",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -272565,8 +272565,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:30.292351"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:37.936417"
     },
     "2761": {
       "name": "橘焱胡同",
@@ -272803,7 +272803,7 @@
           "roe": -29.7,
           "netMargin": -88.1,
           "debtRatio": 42.6,
-          "updatedAt": "2026-12-03T18:00:32.279483",
+          "updatedAt": "2026-12-10T22:46:39.674650",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -272892,8 +272892,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:32.279483"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:39.674650"
     },
     "6755": {
       "name": "連鋐科技",
@@ -272912,7 +272912,7 @@
           "roe": -22.7,
           "netMargin": -3.7,
           "debtRatio": 71.7,
-          "updatedAt": "2026-12-03T18:01:05.152030",
+          "updatedAt": "2026-12-10T22:47:08.637629",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -273001,8 +273001,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:01:05.152030"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:08.637629"
     },
     "8458": {
       "name": "影一",
@@ -273130,7 +273130,7 @@
           "roe": 61.8,
           "netMargin": 10.6,
           "debtRatio": 52.2,
-          "updatedAt": "2026-12-03T18:02:15.774572",
+          "updatedAt": "2026-12-10T22:48:15.862227",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -273219,8 +273219,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:15.774572"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:15.862227"
     },
     "3184": {
       "name": "微邦",
@@ -273239,7 +273239,7 @@
           "roe": 19.8,
           "netMargin": 28.9,
           "debtRatio": 18.1,
-          "updatedAt": "2026-12-03T18:02:49.903654",
+          "updatedAt": "2026-12-10T22:48:46.154573",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -273328,8 +273328,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:49.903654"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:46.154573"
     },
     "4544": {
       "name": "春日",
@@ -273348,7 +273348,7 @@
           "roe": -8.9,
           "netMargin": -3.7,
           "debtRatio": 49.5,
-          "updatedAt": "2026-12-03T18:02:17.771814",
+          "updatedAt": "2026-12-10T22:48:17.695951",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -273437,8 +273437,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:17.771814"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:17.695951"
     },
     "7745": {
       "name": "紅陽",
@@ -273566,7 +273566,7 @@
           "roe": 1.1,
           "netMargin": 0.9,
           "debtRatio": 33.0,
-          "updatedAt": "2026-12-03T18:00:34.264223",
+          "updatedAt": "2026-12-10T22:46:41.473214",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -273655,8 +273655,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:34.264223"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:41.473214"
     },
     "5859": {
       "name": "遠壽",
@@ -273761,8 +273761,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:56.056240",
-      "noDataStreak": 45
+      "lastAttemptAt": "2026-12-10T22:46:07.353460",
+      "noDataStreak": 46
     },
     "6676": {
       "name": "祥翊",
@@ -273999,7 +273999,7 @@
           "roe": -42.3,
           "netMargin": -5.8,
           "debtRatio": 48.7,
-          "updatedAt": "2026-12-03T18:01:07.187386",
+          "updatedAt": "2026-12-10T22:47:10.421432",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -274088,8 +274088,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:01:07.187386"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:47:10.421432"
     },
     "6976": {
       "name": "育世博-KY",
@@ -274217,7 +274217,7 @@
           "roe": -93.8,
           "netMargin": -946.2,
           "debtRatio": 7.4,
-          "updatedAt": "2026-12-03T18:02:19.781729",
+          "updatedAt": "2026-12-10T22:48:19.467364",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -274306,8 +274306,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:02:19.781729"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:48:19.467364"
     },
     "2760": {
       "name": "巨宇翔",
@@ -274762,7 +274762,7 @@
           "roe": -28.7,
           "netMargin": null,
           "debtRatio": 6.0,
-          "updatedAt": "2026-12-03T18:00:36.230689",
+          "updatedAt": "2026-12-10T22:46:43.280424",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -274851,8 +274851,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:00:36.230689"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:46:43.280424"
     },
     "4172": {
       "name": "因華",
@@ -275089,7 +275089,7 @@
           "roe": -180.9,
           "netMargin": -2643.2,
           "debtRatio": 52.6,
-          "updatedAt": "2026-12-03T18:00:38.261177",
+          "updatedAt": "2026-12-10T22:46:45.086964",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -275178,8 +275178,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:00:38.261177"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:46:45.086964"
     },
     "6583": {
       "name": "友松",
@@ -275307,7 +275307,7 @@
           "roe": 4.6,
           "netMargin": 4.7,
           "debtRatio": 40.5,
-          "updatedAt": "2026-12-03T18:01:09.150724",
+          "updatedAt": "2026-12-10T22:47:12.223629",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -275396,8 +275396,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:01:09.150724"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:47:12.223629"
     },
     "7566": {
       "name": "亞果遊艇",
@@ -275416,7 +275416,7 @@
           "roe": -11.4,
           "netMargin": -38.2,
           "debtRatio": 55.2,
-          "updatedAt": "2026-12-03T18:00:40.237067",
+          "updatedAt": "2026-12-10T22:46:46.873670",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -275505,8 +275505,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 45,
-      "lastAttemptAt": "2026-12-03T18:00:40.237067"
+      "noDataStreak": 46,
+      "lastAttemptAt": "2026-12-10T22:46:46.873670"
     },
     "6027": {
       "name": "德信",
@@ -275611,8 +275611,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:58.015709",
-      "noDataStreak": 44
+      "lastAttemptAt": "2026-12-10T22:46:09.301178",
+      "noDataStreak": 45
     },
     "6621": {
       "name": "華宇藥",
@@ -275935,8 +275935,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T17:59:59.980921",
-      "noDataStreak": 43
+      "lastAttemptAt": "2026-12-10T22:46:11.105646",
+      "noDataStreak": 44
     },
     "7575": {
       "name": "安美得",
@@ -276150,8 +276150,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:02.034820"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:12.888296"
     },
     "6946": {
       "name": "三地能源",
@@ -276365,8 +276365,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:04.067319"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:14.701841"
     },
     "4117": {
       "name": "普生",
@@ -276580,8 +276580,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:06.061764"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:16.468503"
     },
     "4186": {
       "name": "尖端醫",
@@ -277036,7 +277036,7 @@
           "roe": -0.6,
           "netMargin": -0.2,
           "debtRatio": 66.9,
-          "updatedAt": "2026-12-03T18:00:42.215433",
+          "updatedAt": "2026-12-10T22:46:48.741722",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277125,8 +277125,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:00:42.215433"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:46:48.741722"
     },
     "4197": {
       "name": "暐世",
@@ -277145,7 +277145,7 @@
           "roe": -13.9,
           "netMargin": -8.2,
           "debtRatio": 40.4,
-          "updatedAt": "2026-12-03T18:01:11.118905",
+          "updatedAt": "2026-12-10T22:47:14.015336",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277234,8 +277234,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:01:11.118905"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:47:14.015336"
     },
     "6572": {
       "name": "博錸",
@@ -277363,7 +277363,7 @@
           "roe": -31.7,
           "netMargin": -30.0,
           "debtRatio": 71.7,
-          "updatedAt": "2026-12-03T18:01:13.230203",
+          "updatedAt": "2026-12-10T22:47:15.798890",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277452,8 +277452,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:01:13.230203"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:47:15.798890"
     },
     "7516": {
       "name": "清淨海",
@@ -277472,7 +277472,7 @@
           "roe": 10.5,
           "netMargin": 1.5,
           "debtRatio": 66.7,
-          "updatedAt": "2026-12-03T18:01:15.234807",
+          "updatedAt": "2026-12-10T22:47:17.592623",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277561,8 +277561,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:01:15.234807"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:47:17.592623"
     },
     "1480": {
       "name": "東盟開發",
@@ -277581,7 +277581,7 @@
           "roe": 6.4,
           "netMargin": 0.8,
           "debtRatio": 47.5,
-          "updatedAt": "2026-12-03T18:00:44.240165",
+          "updatedAt": "2026-12-10T22:46:50.739814",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277670,8 +277670,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:00:44.240165"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:46:50.739814"
     },
     "1594": {
       "name": "日高",
@@ -277690,7 +277690,7 @@
           "roe": -5.0,
           "netMargin": -2.0,
           "debtRatio": 42.1,
-          "updatedAt": "2026-12-03T18:01:17.190915",
+          "updatedAt": "2026-12-10T22:47:19.574237",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -277779,8 +277779,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:01:17.190915"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:47:19.574237"
     },
     "7834": {
       "name": "來毅數位",
@@ -278235,7 +278235,7 @@
           "roe": 17.1,
           "netMargin": 52.8,
           "debtRatio": 38.8,
-          "updatedAt": "2026-12-03T18:02:21.766825",
+          "updatedAt": "2026-12-10T22:48:21.204429",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -278324,8 +278324,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:02:21.766825"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:48:21.204429"
     },
     "6549": {
       "name": "景凱",
@@ -278344,7 +278344,7 @@
           "roe": -41.8,
           "netMargin": null,
           "debtRatio": 7.7,
-          "updatedAt": "2026-12-03T18:01:19.223781",
+          "updatedAt": "2026-12-10T22:47:21.341408",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -278433,8 +278433,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:01:19.223781"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:47:21.341408"
     },
     "6734": {
       "name": "安盛生",
@@ -278648,8 +278648,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:08.045203"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:18.334665"
     },
     "4738": {
       "name": "大同精化",
@@ -279190,8 +279190,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 46,
-      "lastAttemptAt": "2026-12-03T18:00:10.020497"
+      "noDataStreak": 47,
+      "lastAttemptAt": "2026-12-10T22:46:20.107255"
     },
     "7731": {
       "name": "火星生技*",
@@ -279319,7 +279319,7 @@
           "roe": -146.5,
           "netMargin": -51.8,
           "debtRatio": 63.2,
-          "updatedAt": "2026-12-03T18:00:46.288516",
+          "updatedAt": "2026-12-10T22:46:52.549655",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -279408,8 +279408,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:00:46.288516"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:46:52.549655"
     },
     "6883": {
       "name": "微電能源",
@@ -280917,7 +280917,7 @@
           "roe": -56.1,
           "netMargin": -21.0,
           "debtRatio": 75.5,
-          "updatedAt": "2026-12-03T18:00:48.302269",
+          "updatedAt": "2026-12-10T22:46:54.292101",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -281006,8 +281006,8 @@
           "dataType": "無資料"
         }
       ],
-      "noDataStreak": 44,
-      "lastAttemptAt": "2026-12-03T18:00:48.302269"
+      "noDataStreak": 45,
+      "lastAttemptAt": "2026-12-10T22:46:54.292101"
     },
     "7936": {
       "name": "寰聖",
@@ -281695,7 +281695,7 @@
           "roe": 2.2,
           "netMargin": 12.4,
           "debtRatio": 5.0,
-          "updatedAt": "2026-12-03T18:02:51.852433",
+          "updatedAt": "2026-12-10T22:48:47.930344",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -281784,8 +281784,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:02:51.852433",
-      "noDataStreak": 41
+      "lastAttemptAt": "2026-12-10T22:48:47.930344",
+      "noDataStreak": 42
     },
     "7835": {
       "name": "永悅健康-創",
@@ -281804,7 +281804,7 @@
           "roe": -74.8,
           "netMargin": -51.4,
           "debtRatio": 64.0,
-          "updatedAt": "2026-12-03T18:02:57.969974",
+          "updatedAt": "2026-12-10T22:48:53.413720",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -281893,8 +281893,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:02:57.969974",
-      "noDataStreak": 40
+      "lastAttemptAt": "2026-12-10T22:48:53.413720",
+      "noDataStreak": 41
     },
     "7422": {
       "name": "鴻林堂",
@@ -282022,7 +282022,7 @@
           "roe": 95.6,
           "netMargin": 9.4,
           "debtRatio": 62.9,
-          "updatedAt": "2026-12-03T18:01:21.190612",
+          "updatedAt": "2026-12-10T22:47:23.146935",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -282111,8 +282111,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:01:21.190612",
-      "noDataStreak": 40
+      "lastAttemptAt": "2026-12-10T22:47:23.146935",
+      "noDataStreak": 41
     },
     "7917": {
       "name": "源傑科技",
@@ -282131,7 +282131,7 @@
           "roe": 18.5,
           "netMargin": 6.7,
           "debtRatio": 27.0,
-          "updatedAt": "2026-12-03T18:01:23.236354",
+          "updatedAt": "2026-12-10T22:47:24.923154",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -282220,8 +282220,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:01:23.236354",
-      "noDataStreak": 39
+      "lastAttemptAt": "2026-12-10T22:47:24.923154",
+      "noDataStreak": 40
     },
     "3194": {
       "name": "圓方科技",
@@ -282800,7 +282800,7 @@
           "roe": 58.1,
           "netMargin": 21.3,
           "debtRatio": 24.3,
-          "updatedAt": "2026-12-03T18:03:38.030369",
+          "updatedAt": "2026-12-10T22:49:28.212429",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -282889,8 +282889,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:03:38.030369",
-      "noDataStreak": 20
+      "lastAttemptAt": "2026-12-10T22:49:28.212429",
+      "noDataStreak": 21
     },
     "7944": {
       "name": "睿禾金碳",
@@ -282909,7 +282909,7 @@
           "roe": 7.8,
           "netMargin": 5.0,
           "debtRatio": 82.1,
-          "updatedAt": "2026-12-03T18:03:39.981779",
+          "updatedAt": "2026-12-10T22:49:30.000137",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -282998,8 +282998,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:03:39.981779",
-      "noDataStreak": 20
+      "lastAttemptAt": "2026-12-10T22:49:30.000137",
+      "noDataStreak": 21
     },
     "7914": {
       "name": "碩明綠能",
@@ -283454,7 +283454,7 @@
           "roe": -2.0,
           "netMargin": -0.6,
           "debtRatio": 46.6,
-          "updatedAt": "2026-12-03T18:00:18.058952",
+          "updatedAt": "2026-12-10T22:46:27.165312",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -283543,8 +283543,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:00:18.058952",
-      "noDataStreak": 16
+      "lastAttemptAt": "2026-12-10T22:46:27.165312",
+      "noDataStreak": 17
     },
     "7934": {
       "name": "鋒霈環境科技",
@@ -284653,7 +284653,7 @@
           "roe": 10.1,
           "netMargin": 2.6,
           "debtRatio": 58.6,
-          "updatedAt": "2026-12-03T18:03:42.011456",
+          "updatedAt": "2026-12-10T22:49:31.794464",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -284742,8 +284742,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:03:42.011456",
-      "noDataStreak": 9
+      "lastAttemptAt": "2026-12-10T22:49:31.794464",
+      "noDataStreak": 10
     },
     "7957": {
       "name": "第一傳動",
@@ -286397,7 +286397,7 @@
           "roe": 39.4,
           "netMargin": 21.1,
           "debtRatio": 32.1,
-          "updatedAt": "2026-12-03T18:03:44.009451",
+          "updatedAt": "2026-12-10T22:49:33.568913",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -286486,8 +286486,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:03:44.009451",
-      "noDataStreak": 5
+      "lastAttemptAt": "2026-12-10T22:49:33.568913",
+      "noDataStreak": 6
     },
     "7966": {
       "name": "璦司柏",
@@ -287039,19 +287039,22 @@
       "data": [
         {
           "year": "2026",
-          "eps": null,
-          "revenue": null,
-          "netIncome": null,
-          "operatingIncome": null,
-          "operatingMargin": null,
-          "fcf": null,
-          "roe": null,
-          "netMargin": null,
-          "debtRatio": null,
-          "updatedAt": null,
-          "source": null,
-          "isEstimate": false,
-          "dataType": "無資料"
+          "eps": 47.12,
+          "revenue": 35.2,
+          "netIncome": 7.6,
+          "operatingIncome": 9.2,
+          "operatingMargin": 26.3,
+          "fcf": 13.9,
+          "roe": 104.6,
+          "netMargin": 21.6,
+          "debtRatio": 75.6,
+          "updatedAt": "2026-12-10T22:46:21.894775",
+          "source": "FinMind",
+          "isEstimate": true,
+          "dataType": "推估",
+          "partialQuarters": 1,
+          "epsActual": 11.78,
+          "roeActual": 26.2
         },
         {
           "year": "2025",
@@ -287134,8 +287137,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:00:12.033460",
-      "noDataStreak": 3
+      "lastAttemptAt": "2026-12-10T22:46:21.894775",
+      "noDataStreak": 4
     },
     "7974": {
       "name": "數聯資安",
@@ -287154,7 +287157,7 @@
           "roe": 50.6,
           "netMargin": 9.1,
           "debtRatio": 58.3,
-          "updatedAt": "2026-12-03T18:00:14.064791",
+          "updatedAt": "2026-12-10T22:46:25.419490",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -287243,8 +287246,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:00:14.064791",
-      "noDataStreak": 3
+      "lastAttemptAt": "2026-12-10T22:46:25.419490",
+      "noDataStreak": 4
     },
     "6475": {
       "name": "智賦科",
@@ -287263,7 +287266,7 @@
           "roe": 56.5,
           "netMargin": 12.1,
           "debtRatio": 38.4,
-          "updatedAt": "2026-12-03T18:03:46.039919",
+          "updatedAt": "2026-12-10T22:49:35.366260",
           "source": "FinMind",
           "isEstimate": true,
           "dataType": "推估",
@@ -287352,8 +287355,8 @@
           "dataType": "無資料"
         }
       ],
-      "lastAttemptAt": "2026-12-03T18:03:46.039919",
-      "noDataStreak": 3
+      "lastAttemptAt": "2026-12-10T22:49:35.366260",
+      "noDataStreak": 4
     },
     "7548": {
       "name": "偉喬生醫",
