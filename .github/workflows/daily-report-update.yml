@@ -74,21 +74,34 @@ jobs:
             exit 1
           fi
 
-          NEW_CONTENT=$(base64 -w 0 daily-report.json)
-
-          RESPONSE=$(curl -s -X PUT \
+          set -o pipefail
+          RESPONSE=$(python3 - "$BRANCH" "$CURRENT_SHA" <<'PY' | curl --silent --show-error --fail-with-body -X PUT \
             -H "Authorization: token $GITHUB_TOKEN" \
             -H "Accept: application/vnd.github.v3+json" \
-            "https://api.github.com/repos/$REPO/contents/daily-report.json" \
-            -d "{
-              \"message\": \"🔄 自動更新: $(date -u +'%Y-%m-%d %H:%M:%S UTC')\",
-              \"content\": \"$NEW_CONTENT\",
-              \"branch\": \"$BRANCH\",
-              \"sha\": \"$CURRENT_SHA\",
-              \"committer\": {
-                \"name\": \"github-actions[bot]\",
-                \"email\": \"github-actions[bot]@users.noreply.github.com\"
-              }
-            }")
+            -H "Content-Type: application/json" \
+            --data-binary @- \
+            "https://api.github.com/repos/$REPO/contents/daily-report.json"
+          import base64
+          import json
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
 
-          echo "$RESPONSE" | python3 -c "import json,sys; r=json.load(sys.stdin); print('✅ 已更新:', r.get('content',{}).get('sha','?')[:8])" 2>/dev/null || echo "$RESPONSE"
+          timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+          json.dump({
+              "message": f"🔄 自動更新: {timestamp}",
+              "content": base64.b64encode(Path("daily-report.json").read_bytes()).decode("ascii"),
+              "branch": sys.argv[1],
+              "sha": sys.argv[2],
+              "committer": {
+                  "name": "github-actions[bot]",
+                  "email": "github-actions[bot]@users.noreply.github.com",
+              },
+          }, sys.stdout)
+          PY
+          ) || {
+            printf '%s\n' "$RESPONSE" >&2
+            exit 1
+          }
+
+          python3 -c "import json,sys; print('✅ 已更新:', json.load(sys.stdin)['content']['sha'][:8])" <<< "$RESPONSE"
