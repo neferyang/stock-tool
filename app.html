@@ -26952,7 +26952,7 @@ async function go(){
     const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult] = await Promise.all([
       (!isOTC && isTW) ? twseFetch() : Promise.resolve(null),  // 上市 TWSE
       isOTC ? tpexFetch(code) : Promise.resolve(null),          // 上櫃：FinMind TaiwanStockPER（TPEX官方API目前502）
-      yfSummary(ticker),                                        // 所有股票都試（美股直連，台股走proxy）
+      !isTW ? yfSummary(ticker) : Promise.resolve(null),        // 美股才用；台股FinMind+TWSE/TPEX+本地52週高低已覆蓋，不用再賭proxy race
       isTW ? newsAnnouncementsFetch(code) : Promise.resolve(null),  // P1：公開資訊觀測站公告
       !isTW ? finnhubFetch(ticker) : Promise.resolve(null),     // v4.18：美股 Finnhub 基本面數據（優化版）
       isTW ? getFinancialData(code, isTW) : Promise.resolve(null),  // v4.22：歷年財報數據
