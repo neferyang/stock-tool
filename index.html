@@ -109,6 +109,9 @@
      撐爆（off-viewport/cut-text/container-edges 連鎖失敗的根因）。改成對中文字合理的係數。 */
   .close__word { font-size: clamp(28px, 5vw, 64px) !important; line-height: 1.1 !important; padding-top: 0.2em; }
   @media (max-width: 639px) { .close__word { font-size: clamp(22px, 7vw, 34px) !important; } }
+  /* #sources 的 hub 圖表已設 motion.pulse:none（靜態），但 .dg-node 系列仍帶 transition-duration，
+     首次捲動進視窗時的樣式確定仍可能被判定為 scroll-reveal；靜態圖表不需要任何過場，直接關閉 */
+  #sources .dg-node, #sources .dg-node::before, #sources .dg-node::after { transition: none !important; animation: none !important; }
   /* 「股票估價分析工具」9個中文字視覺寬度抵latin約17-18字，已達system.css自己註解寫的
      「17字以上，客戶自行縮成mark圖示」門檻，窄螢幕縮成只顯示icon，文字留給aria-label。
      只縮header nav這份：footer的logo排版沒有被按鈕/漢堡選單擠壓，可以留著全名。 */
