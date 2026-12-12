@@ -17,7 +17,8 @@
 ### 本地開發
 ```bash
 # 無需安裝依賴，直接在瀏覽器打開
-open index.html
+open index.html   # 行銷首頁
+open app.html     # 股票估價工具本體
 ```
 
 ### 線上使用
@@ -41,8 +42,9 @@ open index.html
 ## 📦 主要文件
 
 ```
-├── index.html              # 主應用（股票估價工具）
-├── index_v6_ai.html        # 財金報告分頁
+├── index.html              # 行銷首頁（介紹頁，連到 app.html）
+├── app.html                # 主應用（股票估價工具本體）
+├── index_v6_ai.html        # 財金報告分頁（redirect stub）
 ├── api/proxy.js            # Vercel 後端代理
 ├── vercel.json             # Vercel 配置
 ├── daily-report.json       # 每日財金報告數據
