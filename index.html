@@ -99,6 +99,7 @@
   @media (max-width: 639px) { .ly-collage { transform: scale(.92); } }
 
   #features .panel { --p-h: 336px; }
+  @media (max-width: 639px) { #features .panel { --p-h: 220px; } }
   #report-feature .frame--split { --p-h: 471px; }
   /* #features 的內容要兩螢幕才放得下，640-1023px(平板)這段寬度系統預設只給1螢幕高度，
      content跟容器高度對不上就會出現中間大段空白/破洞(layout-v4.md section 2 的平板規則)。 */
@@ -106,8 +107,8 @@
   /* .close__word 的 clamp(64px,14.5vw,216px) 是給拉丁字母的短品牌名調的，中文字方塊字形
      單字寬度接近字高，「股票估價分析工具」9個字在14.5vw下會撐到近1900px寬，把整頁橫向
      撐爆（off-viewport/cut-text/container-edges 連鎖失敗的根因）。改成對中文字合理的係數。 */
-  .close__word { font-size: clamp(32px, 6vw, 88px) !important; }
-  @media (max-width: 639px) { .close__word { font-size: clamp(24px, 9vw, 40px) !important; } }
+  .close__word { font-size: clamp(28px, 5vw, 64px) !important; line-height: 1.1 !important; padding-top: 0.2em; }
+  @media (max-width: 639px) { .close__word { font-size: clamp(22px, 7vw, 34px) !important; } }
   /* 「股票估價分析工具」9個中文字視覺寬度抵latin約17-18字，已達system.css自己註解寫的
      「17字以上，客戶自行縮成mark圖示」門檻，窄螢幕縮成只顯示icon，文字留給aria-label。
      只縮header nav這份：footer的logo排版沒有被按鈕/漢堡選單擠壓，可以留著全名。 */
