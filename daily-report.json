@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-11T23:56:03.867Z",
+  "lastUpdated": "2026-12-12T04:11:15.376Z",
   "date": "2026年12月12日（星期六）",
   "basedOn": "2026年12月11日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -14,29 +14,29 @@
         "那斯達克：23,588（12/11，▲1.09%）",
         "費城半導體指數：9,168（12/11，▲4.24%）"
       ],
-      "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。"
+      "analysis": "美股今日微跌0.31%。市場"
     },
     {
       "name": "🇯🇵 日經225",
       "items": [
         "日經225：57,565（12/11，▼3.76%）"
       ],
-      "analysis": "日股收漲，日圓走弱提振出口類股，避險資金回流，整體市場氣氛偏正向。"
+      "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。"
     },
     {
       "name": "🇰🇷 南韓 KOSPI",
       "items": [
         "KOSPI：5,064（12/11，▼5.36%）"
       ],
-      "analysis": "南韓KOSPI收漲，半導體及科技權值股領漲，外資買盤支撐市場氣氛偏正向。"
+      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。"
     },
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：84,624（12/11，▲0.93%）",
+        "SENSEX：84,605（12/11，▲0.91%）",
         "NIFTY 50：25,922（12/11，▲0.79%）"
       ],
-      "analysis": "印度股市回落，全球資金緊縮預期壓抑新興市場表現。"
+      "analysis": "印度股市上漲，經濟成長動能強勁，外資持續流入新興市場。"
     },
     {
       "name": "🇹🇼 台灣加權指數",
@@ -57,12 +57,12 @@
       "items": [
         "VN-Index：1,660（12/12，▼0.71%）"
       ],
-      "analysis": "VN-Index今日跌0.71%。受ACB等銀行股回檔拖累，儘管新興券商擴張題材支撐，短線獲利了結賣壓仍使指數承壓。"
+      "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。"
     }
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "date": "2026年12月11日",
+    "date": "2026年12月12日",
     "rating": "高度警戒",
     "summary": "🔴×7　🟠×1　🟡×3　🟢×4",
     "layers": [
@@ -91,7 +91,7 @@
           },
           {
             "name": "台股年乖離率",
-            "current": "約-3%（12/10，加權指數 vs 240日均線）",
+            "current": "約-8%（12/11，加權指數 vs 240日均線）",
             "status": "🟢",
             "statusText": "乖離率溫和，未過熱"
           }
@@ -204,55 +204,60 @@
   "news": [
     {
       "title": "Fed 升息預期升溫！如何運用FedWatch 與 10Y 期貨掌握2027利率交易機會？｜新聞快訊｜豐雲學堂 - 永豐金證券",
-      "description": "緊縮預期打亂降息定價，投資人須善用長天期利率工具重塑長期避險佈局。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5jVFZYa1pTcWYyM1YzUjkzWlc3X3NtS3dsR3UtZ0dJcG1vN1JDZTJfT2hPWkhUWlhjcDlyWklwSlVhREJCREVCX2hvNDd2TmdmZEN5SGQ2REgybWkxNV9fT2VUYTF0SHRVLTgzVHRuV3NoTzhTV0E?oc=5"
     },
     {
       "title": "美債多頭要來了？ 華爾街大空頭「1理由」示警：明年恐被迫降息 - 東森電視",
-      "description": "經濟下行風險恐迫使政策轉向，長天期美債價格有望迎來反彈契機。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkaEhWTFByYm1KNmxrbTNnYXhzdXJKYV85TEhwUU1nRjAyLUo3R2p1MGZENUZHdTFEczVLaEc2Nlc2ajFMSm9VUU1XVmFwM0ktcFJWaWln?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
-      "description": "降息與升息看法極端分歧，政策路徑不明將加劇股債市場劇烈震盪。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uVG9iR0VJUTFMUGlJY3BKbnk3aENNd1RUbmtZdVJFV3VNWkFkMlRGMFptU3dRTEhfQzdheDNDMWZJMS00Ym01SFVnVzhKbHM?oc=5"
     },
     {
       "title": "黃金下一步要崩還是噴？2大關鍵價位曝光 突破有望直衝5000美元 - 財訊",
-      "description": "金價面臨方向性抉擇，關鍵突破將決定續創新高或迎來估值修正。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mRk0wa3p6cERhbkpKUHMwNElQdmhSUnNOaW9vZUZLNUlqYTJIQXBGb20zVUNIRDF6ZEp6M2Nqa05ydjJobk5aMHZUemJJRWlGNFl2QTV5M3Jmd0xyWkxqTmUxNnlaYVhxQmxiYVRBQU13bHFFb1FFR3c1SQ?oc=5"
     },
     {
       "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
-      "description": "科技熱潮背後的潛在威脅受官方關注，投資人應提防相關族群估值修正風險。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
-      "title": "股匯雙殺！新台幣一度挫逾1角、跌破33.1元 分析師：恐測33.3元價位 - Yahoo股市",
-      "description": "外資撤離引發股匯同步承壓，進口通膨壓力升溫且台股短期面臨回檔考驗。",
-      "url": "https://news.google.com/rss/articles/CBMingNBVV95cUxQNzVGcEFiYXlhYkZSczd4TC1HalpfemEwT0JxMmFwcDltajBlR3Znam10V05DNjhRTHpBbmU0Vkc4OTQzTENzN2xVUXNWOUZRUjV3a3pFbW85M0M3dDJFeU9YSnRWTXNQM3YxakRpa0ZHMkhMVlFGUzFXOTNuUENrUy0wYXR1RU50djJHbkpENEFyOTZQN2haUXo3aHpGbVNkTll5TW5SZkVaVFVucE5hSzh5U1Rna0trakMyd3d3RzdqcWJYMU04OENiOENPc29tN0xuQThkZU1kZlpCN0g0WTdGM0x2Q01kdnJ1WDF1UGhDN2RmVWRVVVRFWnFha21ydzR2eVczd0RvTWh5U1lfcjBPV254R3Y0N0NneE4xTW81RzA5WDNFMDlaMnFGYzcyMjh5MWdrQnBwQTlRbGxxWThHZ3h6bVVxNW44QlFQa2RnSTFWOFFvN1AwbDI3Z3ZlM2hWNDJ4NjctT2oxcy1GdUpOOUJDb3ZDYTFyelZsQWVPY0RaczBXNWN5dDFrMngzY2U4cnFLOTRSUWhZc1E?oc=5"
+      "title": "台幣本周貶值1.15角 下周估測33.2元關卡 - UDN",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB2U3Z3ZXV2X3F4N2hKc3lOZ001OWdScHVtdVU0LXFKY1VHYVNObTg4Q3lHOW9VQ0xTTk1aLXNKeDNXemUxLUY4QnJEdFVubC1k0gFWQVVfeXFMT1oxQ0ZoYzlKSmNhaXFiMmxSVm9CekV3M0diRXBsWTNIWEZIdHgzQnc3N1dmWmstWTVKa2xCV1RCTktnV3dtMUtfb2pJT21fdHc3Y3dqZVE?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "台美科技背離",
-      "content": "費半大漲逾4%，台股卻重挫5.31%且匯率跌破33.1元。"
+      "title": "美股全面上漲",
+      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
     },
     {
       "emoji": "2️⃣",
-      "title": "央行示警風險",
-      "content": "官方首度將AI列入全球變數，科技狂熱背後恐面臨估值修正。"
+      "title": "亞股跟風美股",
+      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
     },
     {
       "emoji": "3️⃣",
-      "title": "政策預期分歧",
-      "content": "市場既擔憂衰退被迫降息，又有人主張明年升息4次加劇震盪。"
+      "title": "貴金屬波動",
+      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/12 下午12:11:15",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/12 上午7:56:03",
