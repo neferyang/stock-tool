@@ -850,6 +850,65 @@ async function tpexFetch(code) {
   }
 }
 
+// 台股ROE/毛利率/市值/PEG：FinMind財報+資產負債表，取代原本這幾個欄位唯一的來源
+// Yahoo quoteSummary（台股必經CORS proxy race，不穩）。跟tpexFetch同一個FinMind帳號、
+// 免費額度300次/小時。財報dataset是「單季」數字(非累計)，已用2330實際數字核對過
+// (四季加總=全年財報)，所以要加總最近4季湊成TTM；資產負債表欄位是時點數字，
+// 直接拿最新一期。涵蓋率參考financial-data-complete.json的既有統計：96.9%的台股
+// 都抓得到這幾項（2.7%無資料、0.5%金融股/ETF/DR結構性沒有）。
+async function finmindFundamentalsFetch(code) {
+  if (!code) return null;
+  try {
+    const end = new Date();
+    const start = new Date(end.getTime() - 640 * 24 * 60 * 60 * 1000); // 抓到前年同期，確保有8季可算今年+去年TTM
+    const fmt = d => d.toISOString().slice(0, 10);
+    const [isR, bsR] = await Promise.all([
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=${code}&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockBalanceSheet&data_id=${code}&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
+    ]);
+    const isRows = isR?.data || [], bsRows = bsR?.data || [];
+    if (!isRows.length && !bsRows.length) { console.log('[finmindFundamentalsFetch] 無財報資料:', code); return null; }
+
+    // long format(date+type+value)按日期分組，每個date是一個單季報告
+    const byDate = {};
+    for (const row of isRows) (byDate[row.date] ||= {})[row.type] = row.value;
+    const qDates = Object.keys(byDate).sort(); // 舊到新
+
+    function ttm(dates, field) {
+      if (dates.length < 4) return null;
+      const last4 = dates.slice(-4);
+      if (last4.some(d => byDate[d][field] == null)) return null;
+      return last4.reduce((s, d) => s + byDate[d][field], 0);
+    }
+    const ttmRevenue = ttm(qDates, 'Revenue');
+    const ttmGrossProfit = ttm(qDates, 'GrossProfit');
+    const ttmNetIncome = ttm(qDates, 'IncomeAfterTaxes');
+    const ttmEps = ttm(qDates, 'EPS');
+    const priorQDates = qDates.slice(0, -4); // 再往前4季，算PEG要用的去年同期TTM
+    const priorTtmEps = ttm(priorQDates, 'EPS');
+
+    const bsByDate = {};
+    for (const row of bsRows) (bsByDate[row.date] ||= {})[row.type] = row.value;
+    const bsDates = Object.keys(bsByDate).sort();
+    const bsLatest = bsDates.length ? bsByDate[bsDates[bsDates.length - 1]] : {};
+    const equity = bsLatest?.Equity ?? bsLatest?.EquityAttributableToOwnersOfParent ?? null;
+    const capitalStock = bsLatest?.CapitalStock ?? bsLatest?.OrdinaryShare ?? null;
+
+    const out = {};
+    if (ttmRevenue && ttmGrossProfit != null) out.grossMargin = ttmGrossProfit / ttmRevenue * 100;
+    if (ttmNetIncome != null && equity) out.roe = ttmNetIncome / equity * 100;
+    if (capitalStock) out.shares = capitalStock / 10; // 面額NT$10股票的股數慣例近似
+    if (ttmEps != null && priorTtmEps > 0) {
+      const growth = (ttmEps - priorTtmEps) / priorTtmEps * 100;
+      if (growth > 0) out.epsGrowth = growth; // PEG公式對負成長沒意義，不給
+    }
+    return Object.keys(out).length ? out : null;
+  } catch (e) {
+    console.log('[finmindFundamentalsFetch] error:', e.message);
+    return null;
+  }
+}
+
 // 台股即時報價：Fugle 富果行情 API，走自家 /api/fugle-quote serverless 代理
 // （Key 存在 Vercel 環境變數，不能讓前端直接帶 Key 打 Fugle，會被盜刷額度）。
 // 比原本靠 CORS_PROXIES 競速抓 Yahoo Finance 快且穩定，查無資料或額度用盡
@@ -26890,14 +26949,15 @@ async function go(){
     // 永遠顯示不出企業健康診斷卡跟財報歷史表格、產業分類也永遠掉回「其他業」。
     // 改用正則一次處理兩種後綴，不管後綴是 .TW 還是 .TWO 都能正確去掉。
     const code = ticker.replace(/\.TWO?$/, '');
-    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult] = await Promise.all([
+    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult] = await Promise.all([
       (!isOTC && isTW) ? twseFetch() : Promise.resolve(null),  // 上市 TWSE
       isOTC ? tpexFetch(code) : Promise.resolve(null),          // 上櫃：FinMind TaiwanStockPER（TPEX官方API目前502）
       yfSummary(ticker),                                        // 所有股票都試（美股直連，台股走proxy）
       isTW ? newsAnnouncementsFetch(code) : Promise.resolve(null),  // P1：公開資訊觀測站公告
       !isTW ? finnhubFetch(ticker) : Promise.resolve(null),     // v4.18：美股 Finnhub 基本面數據（優化版）
       isTW ? getFinancialData(code, isTW) : Promise.resolve(null),  // v4.22：歷年財報數據
-      isTW ? fugleFetch(code) : Promise.resolve(null)           // 台股即時報價，優先於 Yahoo
+      isTW ? fugleFetch(code) : Promise.resolve(null),          // 台股即時報價，優先於 Yahoo
+      isTW ? finmindFundamentalsFetch(code) : Promise.resolve(null)  // ROE/毛利率/市值/PEG成長率，不用賭yfSummary的proxy race
     ]);
 
     // P2：法人數據（暫時禁用，使用默認值避免超時）
@@ -26928,11 +26988,19 @@ async function go(){
     const AL=idx.map(i=>lows[i]||closes[i]);
     AV=idx.map(i=>vols[i]||0);
 
+    // 52週高低：chartResult本來就有2年K線(AH/AL)，不用再多打一次Yahoo quoteSummary
+    // 去要這兩個數字——之前完全沒接本地資料，台股(走Fugle)永遠拿不到，只能靠
+    // proxy race的yfSummary補（美股才有機會直連成功）。直接從最近252個交易日算。
+    const w52 = Math.min(idx.length, 252);
+    const recentHighs = AH.slice(-w52), recentLows = AL.slice(-w52).filter(x => x > 0);
+    const calc52hi = recentHighs.length ? Math.max(...recentHighs) : null;
+    const calc52lo = recentLows.length ? Math.min(...recentLows) : null;
+
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
     let m = {
-      '52hi': meta.fiftyTwoWeekHigh,
-      '52lo': meta.fiftyTwoWeekLow,
+      '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
+      '52lo': calc52lo ?? meta.fiftyTwoWeekLow,
       pe:null, pb:null, div:null, divYield:null,
       eps:null, roe:null, evEbitda:null, peg:null,
       marketCap:null, grossMargin:null, name:'', sector:'', industry:'', quoteType:''
@@ -26997,6 +27065,16 @@ async function go(){
     if (isTW && !m.name && STOCK_CACHE) {
       const cached = STOCK_CACHE.find(s => s.Code === code);
       if (cached && cached.CHName) m.name = cached.CHName;
+    }
+
+    // FinMind財報/資產負債表算出的ROE/毛利率/市值/PEG成長率：TWSE/TPEX已有的不覆蓋，
+    // 只補缺的欄位，優先序在summary(Yahoo)之前——這幾項原本只有Yahoo quoteSummary
+    // 能給，台股必經CORS proxy race，現在台股可以完全不用賭它。
+    if (finmindFundResult) {
+      if (!m.roe && finmindFundResult.roe != null) m.roe = finmindFundResult.roe;
+      if (!m.grossMargin && finmindFundResult.grossMargin != null) m.grossMargin = finmindFundResult.grossMargin;
+      if (!m.marketCap && finmindFundResult.shares) m.marketCap = price * finmindFundResult.shares;
+      if (!m.peg && finmindFundResult.epsGrowth && m.pe && m.pe > 0) m.peg = m.pe / finmindFundResult.epsGrowth;
     }
 
     // quoteSummary 資料（美股直連，台股上櫃走proxy也可能取到）
