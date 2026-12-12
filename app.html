@@ -129,6 +129,11 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
+#ptr-indicator{position:fixed;top:0;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;z-index:999;transform:translateY(-48px);transition:transform .2s ease,opacity .2s ease;opacity:0;pointer-events:none}
+#ptr-indicator.ptr-dragging{transition:none}
+#ptr-indicator .ptr-arrow{width:14px;height:14px;border:2px solid var(--accent);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transition:transform .15s ease}
+#ptr-indicator.ptr-ready .ptr-arrow{transform:rotate(180deg)}
+#ptr-indicator.ptr-loading .ptr-arrow{border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
 .pt-buy{color:var(--red);font-weight:600}
 .pt-sell{color:var(--green);font-weight:600}
 .pt-sup{color:var(--accent)}
@@ -221,6 +226,63 @@ function switchTab(tab) {
 document.addEventListener('DOMContentLoaded', () => {
   switchTab(location.hash === '#report' ? 'report' : 'valuation');
 });
+
+// 下拉更新：僅在頁面捲到頂、且目前分頁有「可更新的內容」時才接手手勢，否則放行
+// 讓瀏覽器自己處理（避免吃掉一般的下拉彈性捲動）。估值分頁要已經有查詢結果（#res
+// 非hidden）才算有內容可更新；重新查詢用的是 #ti 現有的值，查詢後不會清空。
+function ptrRefreshTarget() {
+  const onReport = !document.getElementById('tab-report').classList.contains('hidden');
+  if (onReport) return loadDailyReport;
+  const onValuation = !document.getElementById('tab-valuation').classList.contains('hidden');
+  if (onValuation && !document.getElementById('res').classList.contains('hidden')) return go;
+  return null;
+}
+(function initPullToRefresh() {
+  const THRESHOLD = 70, MAX = 110;
+  const el = document.createElement('div');
+  el.id = 'ptr-indicator';
+  el.innerHTML = '<span class="ptr-arrow"></span>';
+  document.body.appendChild(el);
+  let startY = 0, pulling = false, ready = false, refreshing = false, target = null;
+  document.addEventListener('touchstart', (ev) => {
+    if (refreshing || window.scrollY > 0) return;
+    target = ptrRefreshTarget();
+    if (!target) return;
+    startY = ev.touches[0].clientY;
+    pulling = true; ready = false;
+    el.classList.add('ptr-dragging');
+  }, { passive: true });
+  document.addEventListener('touchmove', (ev) => {
+    if (!pulling) return;
+    const dy = ev.touches[0].clientY - startY;
+    if (dy <= 0) { el.style.transform = 'translateY(-48px)'; el.style.opacity = '0'; return; }
+    const d = Math.min(dy * 0.5, MAX);
+    ready = d >= THRESHOLD;
+    el.classList.toggle('ptr-ready', ready);
+    el.style.opacity = '1';
+    el.style.transform = `translateY(${d}px)`;
+  }, { passive: true });
+  document.addEventListener('touchend', () => {
+    if (!pulling) return;
+    el.classList.remove('ptr-dragging');
+    if (ready && target) {
+      refreshing = true;
+      el.classList.add('ptr-loading');
+      el.style.transform = `translateY(${THRESHOLD}px)`;
+      Promise.resolve(target()).finally(() => {
+        refreshing = false;
+        el.classList.remove('ptr-loading', 'ptr-ready');
+        el.style.transform = 'translateY(-48px)';
+        el.style.opacity = '0';
+      });
+    } else {
+      el.classList.remove('ptr-ready');
+      el.style.transform = 'translateY(-48px)';
+      el.style.opacity = '0';
+    }
+    pulling = false; ready = false;
+  }, { passive: true });
+})();
 </script>
 
 <div id="tab-valuation" role="tabpanel">
