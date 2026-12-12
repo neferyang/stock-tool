@@ -112,6 +112,14 @@
   /* #sources 的 hub 圖表已設 motion.pulse:none（靜態），但 .dg-node 系列仍帶 transition-duration，
      首次捲動進視窗時的樣式確定仍可能被判定為 scroll-reveal；靜態圖表不需要任何過場，直接關閉 */
   #sources .dg-node, #sources .dg-node::before, #sources .dg-node::after { transition: none !important; animation: none !important; }
+  /* system.css在≤1023px把.footer .footer__col設成span-6、.span-4的logo欄設成滿版，
+     但本頁footer是3個連結欄（非kit預設的2欄）且logo用span-5，兩條規則都接不上，
+     造成820/768寬度下連結那排湊不滿容器右邊線(row-lines)。改成logo欄在此寬度滿版獨立一排，
+     3個連結欄各佔4格剛好湊滿12格一排到底。 */
+  @media (max-width: 1023px) {
+    .closing__links .grid > .stack-4 { grid-column: 1 / -1; }
+    .closing__links .footer__col { grid-column: auto / span 4 !important; }
+  }
   /* 「股票估價分析工具」9個中文字視覺寬度抵latin約17-18字，已達system.css自己註解寫的
      「17字以上，客戶自行縮成mark圖示」門檻，窄螢幕縮成只顯示icon，文字留給aria-label。
      只縮header nav這份：footer的logo排版沒有被按鈕/漢堡選單擠壓，可以留著全名。 */
