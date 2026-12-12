@@ -10,12 +10,23 @@
 # ════════════════════════════════════════════
 # 核心應用文件
 # ════════════════════════════════════════════
-# 主應用（股票估價工具）
+# 行銷首頁（taste-skill 重建，連到 app.html）
 !index.html
+# 主應用本體（股票估價工具，原 index.html 改名）
+!app.html
 # 財金早報分頁
 !index_v6_ai.html
 # 共用 header/分頁列元件
 !shared-header.js
+# 行銷首頁的隱私權/服務條款頁
+!privacy.html
+!terms.html
+# taste-skill 設計系統資源（字型/排版/卡片/動效等靜態 CSS+JS+SVG，無使用者資料）
+!assets/
+!assets/**
+# 行銷首頁的 social share 預覽圖與 favicon
+!share.jpg
+!favicon.svg
 
 # ════════════════════════════════════════════
 # 配置文件
