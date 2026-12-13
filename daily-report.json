@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-13T02:47:28.349Z",
+  "lastUpdated": "2026-12-13T07:51:07.181Z",
   "date": "2026年12月13日（星期日）",
   "basedOn": "2026年12月11日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -14,7 +14,7 @@
         "那斯達克：23,588（12/11，▲1.09%）",
         "費城半導體指數：9,168（12/11，▲4.24%）"
       ],
-      "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。"
+      "analysis": "美股今日跌0.31%。美債殖利率攀升引發科技股拋售，加上市場憂心聯準會降息決策生變，壓抑大盤走勢。"
     },
     {
       "name": "🇯🇵 日經225",
@@ -28,7 +28,7 @@
       "items": [
         "KOSPI：5,064（12/11，▼5.36%）"
       ],
-      "analysis": "KOSPI重挫5.36%，主"
+      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。"
     },
     {
       "name": "🇮🇳 印度",
@@ -50,14 +50,14 @@
       "items": [
         "黃金：3,744（12/11，▼0.06%）"
       ],
-      "analysis": "金價微跌0.06%，主因聯準會利率決策前市場觀望情緒濃厚，且通膨降溫與升息擔憂壓抑短線多頭動能。"
+      "analysis": "受聯準會升息擔憂及通膨數據影響，市場避險情緒升溫，致使金價微跌0.06%，後市聚焦利率決策走向。"
     },
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
         "VN-Index：1,660（12/13，▼0.71%）"
       ],
-      "analysis": "VN-Index今日跌0.71%，主因VCB、VNM等權值股走弱承壓，市場逢高獲利了結，新興券商熱潮難敵權重賣壓。"
+      "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。"
     }
   ],
   "riskDashboard": {
@@ -223,9 +223,9 @@
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mRk0wa3p6cERhbkpKUHMwNElQdmhSUnNOaW9vZUZLNUlqYTJIQXBGb20zVUNIRDF6ZEp6M2Nqa05ydjJobk5aMHZUemJJRWlGNFl2QTV5M3Jmd0xyWkxqTmUxNnlaYVhxQmxiYVRBQU13bHFFb1FFR3c1SQ?oc=5"
     },
     {
-      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
+      "title": "英國央行警告：AI估值面臨劇烈修正風險 恐衝擊全球經濟與主權債市場 - 鉅亨網",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAwYUxqZXppa2VJeTRBVl9uQ3FHODlUSDNBeTFPUGFyNFZtSXJQZHk0TVBvREYzWnZ4TTUtVG1zSDc4THRMZk83Zm5kajYtNGc?oc=5"
     },
     {
       "title": "股匯雙殺！新台幣一度挫逾1角、跌破33.1元 分析師：恐測33.3元價位 - Yahoo股市",
@@ -253,6 +253,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/13 下午3:51:07",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/13 上午10:47:28",
