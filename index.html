@@ -81,6 +81,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sp{font-size:2rem;font-weight:700}.pc{font-size:1rem;font-weight:600}
 .up{color:var(--red)}.dn{color:var(--green)}
 .itag{background:var(--al);color:var(--accent);padding:2px 10px;border-radius:20px;font-size:.8rem;font-weight:600}
+.itag-conf{display:inline-block;margin-left:6px;font-size:.7rem;color:var(--muted)}
 .sec{margin-bottom:28px}
 .st2{font-size:1rem;font-weight:700;border-left:3px solid var(--accent);padding-left:10px;margin-bottom:14px}
 .sec-collapse{margin-bottom:28px}
@@ -112,9 +113,14 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 /* 查詢結果一路滾到底7-8段沒有分段導覽，想直接看買賣價位表的人每次都要滑過
    全部內容。加一排可橫向捲動的錨點連結，跳到對應段落；內容不存在的段落
    (例如美股沒有財務體質卡、ptRows為空時沒有買賣參考價位)直接不渲染對應連結。 */
-.jump-nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.jump-nav-wrap{position:relative;margin-bottom:24px}
+.jump-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .jump-nav a{flex:none;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--al);padding:6px 14px;border-radius:20px;text-decoration:none;white-space:nowrap}
 .jump-nav a:hover{background:var(--accent);color:#fff}
+/* 橫向捲動列表沒有任何「還有更多」的視覺提示，使用者不會知道可以往右滑——
+   用一個貼齊右邊緣的漸層遮罩暗示還有內容，捲到底時用JS拿掉 */
+.jump-nav-wrap::after{content:'';position:absolute;right:0;top:0;bottom:4px;width:28px;background:linear-gradient(to right, transparent, var(--bg));pointer-events:none}
+.jump-nav-wrap.at-end::after{display:none}
 .sec,.sec-collapse{scroll-margin-top:16px}
 .vd.buy{border-color:var(--red);background:#fff1f2}
 .vd.hold{border-color:var(--yel);background:#fffbeb}
@@ -349,7 +355,7 @@ function ptrRefreshTarget() {
   範例：<code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">2330</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">台積電</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">AAPL</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">0050</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">SPY</code>
 </p>
 <div id="st" aria-live="polite"></div>
-<div id="res" class="hidden"></div>
+<div id="res" class="hidden" aria-live="polite"></div>
 </div>
 
 <!-- ═══════════════ 財金報告分頁（合併自 index_v6_ai.html） ═══════════════ -->
@@ -27377,15 +27383,21 @@ async function go(){
     const sc2=(l,v)=>`<div class="card"><div class="cl">${l}</div><div class="cv">${v}</div></div>`;
     const tc2=(l,v,sig,cls)=>`<div class="tc"><div class="tl">${l}</div><div class="tv">${v}</div><div class="ts ${cls}">${sig}</div></div>`;
 
+    // 重度使用者每查一次新代號，財務體質/技術指標這兩個<details>就被整個innerHTML
+    // 取代、重置回預設收合，等於每次都要重新點開——記住使用者上次的展開選擇，
+    // 新結果渲染後套用回去，而不是每次都強制從頭收合。
+    const prevOpenDetails = new Set([...document.querySelectorAll('#res details[id]')].filter(d=>d.open).map(d=>d.id));
+
     document.getElementById('res').innerHTML = `
 <div class="sh">
   <div><div class="sn">${m.name||ticker}</div><div class="sy">${ticker}${meta.exchangeName?' · '+meta.exchangeName:''}</div></div>
   <div><div class="sp">${f(price)}</div><div class="pc ${cc}">${cs}${f(chg)} (${cs}${f(chgPct,2)}%)</div></div>
-  <span class="itag" title="分類方法：${indResult.details.method}｜置信度：${indResult.confidence}">${indName}${indResult.confidence!=='high'?' ⓘ':''}</span>
+  <span class="itag" title="分類方法：${indResult.details.method}｜置信度：${indResult.confidence}">${indName}</span>${indResult.confidence!=='high'?`<span class="itag-conf">分類信心：${indResult.confidence==='low'?'較低':'中等'}</span>`:''}
 </div>
 
 <div class="vd ${vd.t}"><div class="vdtit">${vd.ti}</div><div class="vdbod">${vd.bo}</div></div>
 
+<div class="jump-nav-wrap">
 <nav class="jump-nav" aria-label="跳到分段">
   <a href="#sec-fundamentals">基本面數據</a>
   ${financialTrend.some(ft => ft.eps && ft.eps.val !== null) || (latestFinancial && latestFinancial.roe !== null && latestFinancial.roe !== undefined && indKey!=='etf') ? '<a href="#sec-health">財務體質</a>' : ''}
@@ -27394,6 +27406,7 @@ async function go(){
   <a href="#sec-tech">技術指標</a>
   <a href="#sec-chart">價格走勢圖</a>
 </nav>
+</div>
 
 ${!isTW && !m.pe && !m.eps ? `
 <div class="warning-box" style="background:#fff8e1;border-left:4px solid #ff9800;padding:12px;margin-bottom:12px;border-radius:4px;">
@@ -27559,6 +27572,7 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
 <hr class="divhr">
 <p style="font-size:.75rem;color:var(--muted)">⚠️ 本工具僅供學習參考，不構成投資建議。台股資料：TWSE Open API｜美股/K線：Yahoo Finance｜查詢：${new Date().toLocaleString('zh-TW')}</p>`;
 
+    document.querySelectorAll('#res details[id]').forEach(d => { if (prevOpenDetails.has(d.id)) d.open = true; });
     document.getElementById('res').classList.remove('hidden');
     setSt('',false);
 
@@ -27578,6 +27592,7 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
     }
 
     saveRecentTicker(raw, m.name||ticker);
+    setupJumpNavFade();
 
   } catch(e) {
     // 原本直接把e.message丟給使用者：程式內主動throw的訊息本來就是中文友善文案，
@@ -27615,6 +27630,21 @@ function renderRecentTickers() {
   el.innerHTML = '<span class="recent-label">最近查詢：</span>' + list.map(x =>
     `<button type="button" class="recent-pill" onclick="document.getElementById('ti').value='${x.code.replace(/'/g,"\\'")}';go()">${escapeHtml(x.name)}</button>`
   ).join('');
+}
+
+// jump-nav是橫向捲動列表，沒有任何「還有更多」的提示，使用者容易以為看到的
+// 幾個連結就是全部。用右邊緣漸層遮罩暗示還能往右滑，捲到底或根本不用捲時拿掉。
+function setupJumpNavFade() {
+  const wrap = document.querySelector('.jump-nav-wrap');
+  const nav = wrap && wrap.querySelector('.jump-nav');
+  if (!wrap || !nav) return;
+  const update = () => {
+    const atEnd = nav.scrollWidth - nav.clientWidth <= nav.scrollLeft + 2;
+    wrap.classList.toggle('at-end', atEnd);
+  };
+  update();
+  nav.addEventListener('scroll', update);
+  window.addEventListener('resize', update);
 }
 
 function friendlyErrorMessage(e) {
