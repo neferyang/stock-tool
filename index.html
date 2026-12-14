@@ -26506,16 +26506,14 @@ function calcFinancialTrend(data) {
 // 走勢圖
 // ════════════════════════════════════════════════════════
 let chart=null, chartVol=null, AD=[], AP=[], AV=[];let apb=null;
-let fchart=null, fchart2=null; // 財報圖表（EPS / ROE+淨利率，拆兩張圖避免雙軸）
+let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
 function renderFinancialChart(financialData){
   if (!financialData || financialData.length === 0) return;
 
   const ctx = document.getElementById('fc');
-  const ctx2 = document.getElementById('fc2');
-  if (!ctx || !ctx2) return;
+  if (!ctx) return;
 
   if(fchart) fchart.destroy();
-  if(fchart2) fchart2.destroy();
 
   // 準備數據（從新到舊反轉為舊到新）
   const data = [...financialData].reverse();
@@ -26529,77 +26527,45 @@ function renderFinancialChart(financialData){
   const estimatePointRadius = (c) => (data[c.dataIndex] && data[c.dataIndex].isEstimate) ? 6 : 3;
   const estimateSegmentDash = (c) => (data[c.p1DataIndex] && data[c.p1DataIndex].isEstimate) ? [6, 4] : undefined;
 
-  const commonOpts = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {mode: 'index', intersect: false},
-    plugins: {
-      legend: { labels: { boxWidth: 12, font: {size: 11}, usePointStyle: true }, position: 'top' }
-    },
-    scales: {
-      x: { ticks: {font: {size: 10}}, grid: {display: true, drawBorder: false, color: 'rgba(0,0,0,0.05)'} }
-    }
-  };
-
-  // EPS（絕對值，與下方%指標單位不同，拆成獨立圖表避免雙軸製造假相關）
   fchart = new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [{
-        label: 'EPS',
-        data: eps,
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37,99,235,0.1)',
-        borderWidth: 2,
-        fill: true,
-        tension: 0.4,
-        pointStyle: estimatePointStyle,
-        pointRadius: estimatePointRadius,
-        segment: { borderDash: estimateSegmentDash }
-      }]
-    },
-    options: {
-      ...commonOpts,
-      plugins: {
-        ...commonOpts.plugins,
-        tooltip: { callbacks: { label: (ctx) => {
-          const v = ctx.parsed.y;
-          return 'EPS: ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(2):v));
-        } } }
-      },
-      scales: { ...commonOpts.scales, y: { title: {display:true,text:'EPS',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(37,99,235,0.1)'} } }
-    }
-  });
-
-  // ROE% / 淨利率%：同為百分比單位，共用單一y軸不算雙軸違規
-  fchart2 = new Chart(ctx2.getContext('2d'), {
     type: 'line',
     data: {
       labels: years,
       datasets: [
         {
+          label: 'EPS', data: eps, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)',
+          borderWidth: 2, fill: true, tension: 0.4, yAxisID: 'y',
+          pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
+        },
+        {
           label: 'ROE %', data: roe, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.05)',
-          borderWidth: 2, fill: false, tension: 0.4,
+          borderWidth: 2, fill: false, tension: 0.4, yAxisID: 'y1',
           pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
         },
         {
           label: '淨利率 %', data: margin, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.05)',
-          borderWidth: 2, fill: false, tension: 0.4,
+          borderWidth: 2, fill: false, tension: 0.4, yAxisID: 'y1',
           pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
         }
       ]
     },
     options: {
-      ...commonOpts,
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {mode: 'index', intersect: false},
       plugins: {
-        ...commonOpts.plugins,
+        legend: { labels: { boxWidth: 12, font: {size: 11}, usePointStyle: true }, position: 'top' },
         tooltip: { callbacks: { label: (ctx) => {
           const v = ctx.parsed.y;
-          return (ctx.dataset.label||'') + ': ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(1):v)) + '%';
+          const isPct = ctx.dataset.yAxisID === 'y1';
+          return (ctx.dataset.label||'') + ': ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(isPct?1:2):v)) + (isPct?'%':'');
         } } }
       },
-      scales: { ...commonOpts.scales, y: { title: {display:true,text:'比率 (%)',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(0,0,0,0.05)'} } }
+      scales: {
+        x: { ticks: {font: {size: 10}}, grid: {display: true, drawBorder: false, color: 'rgba(0,0,0,0.05)'} },
+        y: { position: 'left', title: {display:true,text:'EPS',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(37,99,235,0.1)'} },
+        y1: { position: 'right', title: {display:true,text:'比率 (%)',font:{size:10}}, ticks: {font: {size: 10}}, grid: {drawOnChartArea: false} }
+      }
     }
   });
 }
@@ -27135,7 +27101,6 @@ ${latestFinancial && latestFinancial.isEstimate ? `<p style="font-size:.75rem;co
 ${financialTrend.some(f => f.eps && f.eps.val !== null) ? `
 <div class="sec"><div class="st2">📈 財報趨勢</div>
 <div class="trend-chart-box"><canvas id="fc"></canvas></div>
-<div class="trend-chart-box"><canvas id="fc2"></canvas></div>
 ${financialTrend.some(f => f.isEstimate) ? `<p style="font-size:.75rem;color:var(--muted);margin-top:8px">◆ 菱形標記／虛線段為本年度推估值，依已公布季度財報年化推算，非正式年報數字</p>` : ''}
 </div>
 
