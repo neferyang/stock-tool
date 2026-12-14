@@ -26545,7 +26545,7 @@ function calcFinancialTrend(data) {
 // ════════════════════════════════════════════════════════
 // 走勢圖
 // ════════════════════════════════════════════════════════
-let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[], AT=[];let apb=null;let curPd=-1,chartMode='line',granularity='day';
+let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[], AT=[];let chartMode='line',granularity='day';
 let ptTargetV=null, ptStopV=null;
 let macdChart=null, kdChart=null;let subPanel='vol';
 let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
@@ -26719,20 +26719,6 @@ function renderKdChart(dates,k,d){
   });
 }
 
-function setPd(n,b){
-  if(apb)apb.classList.remove('active');
-  b.classList.add('active');
-  apb=b;
-  curPd=n;
-
-  // 當日走勢提示：Yahoo Finance 無分鐘線數據
-  // 當日按鈕選中時顯示 5 日走勢作為替代
-  if(n === -1 && AD.length > 0) {
-    console.log('ⓘ 無分鐘線數據，顯示 5 日走勢');
-  }
-
-  renderCurrentPeriod();
-}
 // 週/月線：把切片後的日資料依日曆週/月聚合成OHLCV，開=區間首筆、收=區間末筆、
 // 高低取區間極值、量加總。週以週一為界、月以月份為界（用AT真實時間戳記分組，
 // 不是每5/20根簡單湊數，避免假日/補班日造成分組跟真實週月份對不齊）。
@@ -26757,8 +26743,7 @@ function aggregateOHLC(dates,opens,highs,lows,closes,vols,ts,mode){
   return {dates:outD,opens:outO,highs:outH,lows:outL,closes:outC,vols:outV};
 }
 function getCurrentAgg(){
-  const s = (curPd === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - curPd);
-  return aggregateOHLC(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s),AV.slice(s),AT.slice(s),granularity);
+  return aggregateOHLC(AD,AO,AH,AL,AP,AV,AT,granularity);
 }
 function renderCurrentPeriod(){
   const agg = getCurrentAgg();
@@ -26795,14 +26780,6 @@ function setGranularity(g){
   document.getElementById('granDay').classList.toggle('active', g==='day');
   document.getElementById('granWeek').classList.toggle('active', g==='week');
   document.getElementById('granMonth').classList.toggle('active', g==='month');
-
-  // 週/月線直接看全部資料最完整，不特別限制區間；切回日線則不動，
-  // 保留使用者原本選的期間。同步期間按鈕的active狀態，避免顯示跟畫面對不上。
-  if (g==='week' || g==='month') {
-    curPd = 9999;
-    const btn = document.querySelector('button[onclick="setPd(9999,this)"]');
-    if (btn) { if(apb) apb.classList.remove('active'); btn.classList.add('active'); apb=btn; }
-  }
   renderCurrentPeriod();
 }
 function setChartMode(mode){
@@ -27378,14 +27355,6 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
   <button class="pbtn" id="modeCandle" onclick="setChartMode('candle')">K線</button>
 </div>
 <div class="pb">
-  <button class="pbtn" onclick="setPd(-1,this)">五日</button>
-  <button class="pbtn" onclick="setPd(20,this)">1個月</button>
-  <button class="pbtn" onclick="setPd(60,this)">3個月</button>
-  <button class="pbtn" id="dp" onclick="setPd(120,this)">6個月</button>
-  <button class="pbtn" onclick="setPd(250,this)">1年</button>
-  <button class="pbtn" onclick="setPd(9999,this)">全部</button>
-</div>
-<div class="pb">
   <button class="pbtn active" id="granDay" onclick="setGranularity('day')">日</button>
   <button class="pbtn" id="granWeek" onclick="setGranularity('week')">週</button>
   <button class="pbtn" id="granMonth" onclick="setGranularity('month')">月</button>
@@ -27420,17 +27389,11 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
       }
     }, 100);
 
-    // 初始化為當日走勢（每次新查詢都重置回走勢線模式，避免沿用上一檔股票的K線模式）
+    // 每次新查詢都重置回走勢線模式，避免沿用上一檔股票的K線/子面板/日週月狀態
     renderOhlcHeader();
     setChartMode('line');
     setSubPanel('vol');
     setGranularity('day');
-    const dailyBtn = document.querySelector('button[onclick="setPd(-1,this)"]');
-    if(dailyBtn) {
-      apb=dailyBtn;
-      dailyBtn.classList.add('active');
-      setPd(-1,dailyBtn);
-    }
 
     saveRecentTicker(raw, m.name||ticker);
     setupJumpNavFade();
