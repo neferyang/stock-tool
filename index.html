@@ -27170,7 +27170,7 @@ async function go(){
     const maVals = [ma5v,ma20v,ma60v,ma240v].map(v=>v!=null?f(v):'—').join(' / ');
     const maBull = ma5v!=null && ma20v!=null && price>ma5v && ma5v>ma20v;
     const maBear = ma5v!=null && ma20v!=null && price<ma5v && ma5v<ma20v;
-    const maSig = maBull ? '▲ 多頭排列（股價>MA5>MA20）' : maBear ? '▼ 空頭排列（股價<MA5<MA20）' : '糾結整理，無明顯排列';
+    const maSig = maBull ? '▲ 多頭排列（股價高於MA5，MA5高於MA20）' : maBear ? '▼ 空頭排列（股價低於MA5，MA5低於MA20）' : '糾結整理，無明顯排列';
     const maCard = (ma5v!=null||ma20v!=null||ma60v!=null||ma240v!=null) ? tc2('均線（5/20/60/240）',maVals,maSig,maBull?'sb':maBear?'ss':'sn2') : '';
 
     // 重度使用者每查一次新代號，財務體質/技術指標這兩個<details>就被整個innerHTML
