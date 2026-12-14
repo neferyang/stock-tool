@@ -27239,7 +27239,7 @@ async function go(){
 
 ${cs2 && cs2.total!=null ? (() => {
   const tierColor = s => s>=70 ? '#16a34a' : s>=40 ? '#d97706' : '#dc2626';
-  const bar = (label, score) => score==null ? '' : `<div class="cs-row"><div class="cs-label">${label}</div><div class="cs-track"><div class="cs-fill" style="width:${Math.round(score)}%;background:${tierColor(score)}"></div></div><div class="cs-val">${Math.round(score)}</div></div>`;
+  const bar = (label, score) => score==null ? '' : `<div class="cs-row"><div class="cs-label">${label}</div><div class="cs-track"><div class="cs-fill" style="width:${Math.max(3,Math.round(score))}%;background:${tierColor(score)}"></div></div><div class="cs-val">${Math.round(score)}</div></div>`;
   return `
 <div class="sec cs-card">
 <div class="cs-head"><div class="cs-num" style="color:${tierColor(cs2.total)}">${cs2.total}</div><div class="cs-headtext"><div class="st2" style="margin:0">綜合評分</div><div class="cs-sub">基本面40%・估值位階35%・技術動能25%（缺項自動重新分配權重）</div></div></div>
