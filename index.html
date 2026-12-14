@@ -26712,10 +26712,26 @@ function renderVolChartOnly(dates,vols){
 }
 
 let candleChart=null;
-function renderCandleChart(dates,opens,highs,lows,closes){
+let candleHoverData=null; // 手指/滑鼠劃過K線時，給renderOhlcHeaderAt讀目前這根的日期資料
+// 手指劃過K線時更新上方日期資訊列，放開後(mouseleave/touchend)還原回顯示最新一天
+function renderOhlcHeaderAt(i){
+  const d = candleHoverData;
+  if (!d || i==null || i<0 || i>=d.dates.length) return;
+  const prevClose = i>0 ? d.closes[i-1] : d.closes[i];
+  const chg = d.closes[i]-prevClose;
+  const chgPct = prevClose ? (chg/prevClose*100) : 0;
+  const cls = chg>0?'chg-up':chg<0?'chg-down':'';
+  const el = document.getElementById('ohlcHeader');
+  if (!el) return;
+  el.innerHTML = `<span>${d.dates[i]}</span><span>開 <b>${f(d.opens[i])}</b></span><span>高 <b>${f(d.highs[i])}</b></span>`
+    + `<span>低 <b>${f(d.lows[i])}</b></span><span>收 <b>${f(d.closes[i])}</b> <span class="${cls}">${chg>=0?'+':''}${f(chgPct,2)}%</span></span>`
+    + (d.vols ? `<span>量 <b>${fB(d.vols[i])}</b></span>` : '');
+}
+function renderCandleChart(dates,opens,highs,lows,closes,vols){
   const ctx=document.getElementById('pck');
   if(!ctx) return;
   if(candleChart) candleChart.destroy();
+  candleHoverData = {dates,opens,highs,lows,closes,vols};
   const n=dates.length;
   const ohlc=dates.map((d,i)=>({x:i,o:opens[i],h:highs[i],l:lows[i],c:closes[i]}));
   const toXY=arr=>arr.map((v,i)=>({x:i,y:v}));
@@ -26739,9 +26755,11 @@ function renderCandleChart(dates,opens,highs,lows,closes){
         if (c.dataset.type==='candlestick') { const p=c.raw; return ['開 '+f(p.o),'高 '+f(p.h),'低 '+f(p.l),'收 '+f(p.c)]; }
         return c.dataset.label+': '+f(c.raw.y);
       }}},zoom:ZOOM_OPTS},
-      scales:{x:{type:'category',labels:dates,ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
+      scales:{x:{type:'category',labels:dates,ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}},
+      onHover:(evt,elements)=>{ if(elements.length) renderOhlcHeaderAt(elements[0].index); }
     }
   });
+  ctx.onmouseleave = ctx.ontouchend = () => renderOhlcHeader();
 }
 
 function renderMacdChart(dates,dif,dea,hist){
@@ -26817,7 +26835,7 @@ function renderCurrentPeriod(){
   if (chartMode === 'line') {
     renderChart(agg.dates,agg.closes,agg.vols);
   } else {
-    renderCandleChart(agg.dates,agg.opens,agg.highs,agg.lows,agg.closes);
+    renderCandleChart(agg.dates,agg.opens,agg.highs,agg.lows,agg.closes,agg.vols);
   }
   renderSubPanelWith(agg);
 }
