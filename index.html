@@ -26545,9 +26545,9 @@ function calcFinancialTrend(data) {
 // ════════════════════════════════════════════════════════
 // 走勢圖
 // ════════════════════════════════════════════════════════
-let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[];let apb=null;let curPd=-1,chartMode='line';
+let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[], AT=[];let apb=null;let curPd=-1,chartMode='line',granularity='day';
 let ptTargetV=null, ptStopV=null;
-let macdChart=null, kdChart=null, AMacdDif=[], AMacdDea=[], AMacdHist=[], AKdK=[], AKdD=[];let subPanel='vol';
+let macdChart=null, kdChart=null;let subPanel='vol';
 let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
 function renderFinancialChart(financialData){
   if (!financialData || financialData.length === 0) return;
@@ -26733,20 +26733,47 @@ function setPd(n,b){
 
   renderCurrentPeriod();
 }
-function renderCurrentPeriod(){
-  const s = (curPd === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - curPd);
-  if (chartMode === 'line') {
-    renderChart(AD.slice(s),AP.slice(s),AV.slice(s));
-  } else {
-    renderCandleChart(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s));
+// 週/月線：把切片後的日資料依日曆週/月聚合成OHLCV，開=區間首筆、收=區間末筆、
+// 高低取區間極值、量加總。週以週一為界、月以月份為界（用AT真實時間戳記分組，
+// 不是每5/20根簡單湊數，避免假日/補班日造成分組跟真實週月份對不齊）。
+function aggregateOHLC(dates,opens,highs,lows,closes,vols,ts,mode){
+  if (mode==='day' || dates.length===0) return {dates,opens,highs,lows,closes,vols};
+  const keyFn = mode==='week'
+    ? (t)=>{ const dt=new Date(t*1000); const dow=(dt.getDay()+6)%7; const mon=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-dow); return mon.getFullYear()+'-'+(mon.getMonth()+1)+'-'+mon.getDate(); }
+    : (t)=>{ const dt=new Date(t*1000); return dt.getFullYear()+'-'+(dt.getMonth()+1); };
+  const outD=[],outO=[],outH=[],outL=[],outC=[],outV=[];
+  let curKey=null;
+  for (let i=0;i<dates.length;i++){
+    const k=keyFn(ts[i]);
+    if (k!==curKey){
+      outD.push(dates[i]); outO.push(opens[i]); outH.push(highs[i]); outL.push(lows[i]); outC.push(closes[i]); outV.push(vols[i]||0);
+      curKey=k;
+    } else {
+      const j=outD.length-1;
+      outH[j]=Math.max(outH[j],highs[i]); outL[j]=Math.min(outL[j],lows[i]);
+      outC[j]=closes[i]; outD[j]=dates[i]; outV[j]+=(vols[i]||0);
+    }
   }
-  renderSubPanel();
+  return {dates:outD,opens:outO,highs:outH,lows:outL,closes:outC,vols:outV};
 }
-function renderSubPanel(){
+function getCurrentAgg(){
   const s = (curPd === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - curPd);
-  if (subPanel === 'vol') renderVolChartOnly(AD.slice(s),AV.slice(s));
-  else if (subPanel === 'macd') renderMacdChart(AD.slice(s),AMacdDif.slice(s),AMacdDea.slice(s),AMacdHist.slice(s));
-  else renderKdChart(AD.slice(s),AKdK.slice(s),AKdD.slice(s));
+  return aggregateOHLC(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s),AV.slice(s),AT.slice(s),granularity);
+}
+function renderCurrentPeriod(){
+  const agg = getCurrentAgg();
+  if (chartMode === 'line') {
+    renderChart(agg.dates,agg.closes,agg.vols);
+  } else {
+    renderCandleChart(agg.dates,agg.opens,agg.highs,agg.lows,agg.closes);
+  }
+  renderSubPanelWith(agg);
+}
+function renderSubPanel(){ renderSubPanelWith(getCurrentAgg()); }
+function renderSubPanelWith(agg){
+  if (subPanel === 'vol') { renderVolChartOnly(agg.dates,agg.vols); return; }
+  if (subPanel === 'macd') { const m=macdSeries(agg.closes); renderMacdChart(agg.dates,m.dif,m.dea,m.hist); return; }
+  const k=kdSeries(agg.highs,agg.lows,agg.closes); renderKdChart(agg.dates,k.k,k.d);
 }
 function setSubPanel(panel){
   subPanel = panel;
@@ -26762,6 +26789,13 @@ function setSubPanel(panel){
       ? '柱狀由綠轉紅、DIF由下往上穿越DEA通常是轉強訊號；零軸之上為多頭、之下為空頭'
       : 'K、D在80以上為超買、20以下為超賣；K由下往上穿越D為黃金交叉，反之為死亡交叉';
   renderSubPanel();
+}
+function setGranularity(g){
+  granularity = g;
+  document.getElementById('granDay').classList.toggle('active', g==='day');
+  document.getElementById('granWeek').classList.toggle('active', g==='week');
+  document.getElementById('granMonth').classList.toggle('active', g==='month');
+  renderCurrentPeriod();
 }
 function setChartMode(mode){
   chartMode = mode;
@@ -26882,12 +26916,7 @@ async function go(){
     AL=idx.map(i=>lows[i]||closes[i]);
     AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
-
-    // MACD/KD整段序列（畫圖用，算一次存起來，切換天期時直接slice不用重算）
-    const macdS = macdSeries(AP);
-    AMacdDif = macdS.dif; AMacdDea = macdS.dea; AMacdHist = macdS.hist;
-    const kdS = kdSeries(AH, AL, AP);
-    AKdK = kdS.k; AKdD = kdS.d;
+    AT=idx.map(i=>ts[i]);
 
     // 52週高低：chartResult本來就有2年K線(AH/AL)，不用再多打一次Yahoo quoteSummary
     // 去要這兩個數字——之前完全沒接本地資料，台股(走Fugle)永遠拿不到，只能靠
@@ -27348,6 +27377,11 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
   <button class="pbtn" onclick="setPd(250,this)">1年</button>
   <button class="pbtn" onclick="setPd(9999,this)">全部</button>
 </div>
+<div class="pb">
+  <button class="pbtn active" id="granDay" onclick="setGranularity('day')">日</button>
+  <button class="pbtn" id="granWeek" onclick="setGranularity('week')">週</button>
+  <button class="pbtn" id="granMonth" onclick="setGranularity('month')">月</button>
+</div>
 <div id="ohlcHeader" class="ohlc-header"></div>
 <div class="cw"><canvas id="pc"></canvas><canvas id="pck" style="display:none"></canvas></div>
 <p id="chartCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60</p>
@@ -27382,6 +27416,7 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
     renderOhlcHeader();
     setChartMode('line');
     setSubPanel('vol');
+    setGranularity('day');
     const dailyBtn = document.querySelector('button[onclick="setPd(-1,this)"]');
     if(dailyBtn) {
       apb=dailyBtn;
