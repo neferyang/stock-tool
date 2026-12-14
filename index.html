@@ -149,8 +149,9 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .vdtit{font-weight:700;font-size:1.1rem;margin-bottom:6px}.vdbod{font-size:.875rem;line-height:1.8}
 .major-news-alert{margin-top:8px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;font-weight:700;color:#9a3412}
 .term-help{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .tgrid .tc:first-child{grid-column:span 2}
+@media(min-width:640px){.tgrid{grid-template-columns:repeat(3,1fr)}}
 .tc{background:var(--sbg);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
 .tl{font-size:.75rem;color:var(--muted);margin-bottom:2px}
 .tv{font-size:1rem;font-weight:600}.ts{font-size:.75rem;margin-top:2px}
@@ -203,7 +204,6 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
   .sbox button{padding:12px 24px;font-size:.95rem}
   .hint{font-size:.75rem;padding:10px 12px}
   .grid{grid-template-columns:repeat(2,1fr)}
-  .tgrid{grid-template-columns:repeat(2,1fr)}
   .sp{font-size:1.5rem}
   .vt{font-size:.8rem}
   .vt th,.vt td{padding:7px 8px}
