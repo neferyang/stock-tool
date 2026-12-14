@@ -49,7 +49,9 @@ body{font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;back
 .header::before{content:'';position:absolute;top:-50%;right:-10%;width:200px;height:200px;background:rgba(255,255,255,0.1);border-radius:50%;z-index:0}
 .header-content{position:relative;z-index:1}
 h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
-.vsub{font-size:.75rem;font-weight:600;color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:12px;vertical-align:middle;margin-left:12px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(10px)}
+/* 版號對一般使用者（查股價的人）沒有意義，只是開發用噪音，不顯示在畫面上；
+   需要版本資訊時用瀏覽器檢視原始碼找renderAppHeader()的version參數即可 */
+.vsub{display:none}
 .sub{color:rgba(255,255,255,0.85);font-size:.95rem;margin-bottom:0;line-height:1.6}
 /* ═══════════════ 搜尋框美化 ═══════════════ */
 .sbox{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
@@ -63,10 +65,13 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sbox button:active{transform:translateY(0)}
 .sbox button:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed;transform:none}
 .hint{font-size:.8rem;color:var(--muted);margin-bottom:20px;line-height:1.6;background:#f0f7ff;padding:12px 14px;border-radius:8px}
-.recent-tickers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+/* 原本用flex-wrap換行，窄手機上最近查詢pill一多就換到第二行，把下面的搜尋
+   狀態往下擠。改成跟jump-nav一樣橫向捲動，不佔用額外垂直空間 */
+.recent-tickers{display:flex;align-items:center;gap:6px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.recent-tickers .recent-label,.recent-tickers .recent-pill{flex:none}
 .recent-tickers:empty{display:none}
-.recent-label{font-size:.75rem;color:var(--muted)}
-.recent-pill{font-size:.8rem;font-weight:600;color:var(--text);background:var(--sbg);border:1px solid var(--border);padding:4px 12px;border-radius:14px;cursor:pointer}
+.recent-label{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.recent-pill{font-size:.8rem;font-weight:600;color:var(--text);background:var(--sbg);border:1px solid var(--border);padding:4px 12px;border-radius:14px;cursor:pointer;white-space:nowrap}
 .recent-pill:hover{background:var(--al);border-color:var(--accent);color:var(--accent)}
 /* 自動完成下拉開啟時，它的 box-shadow 是半透明的（本來就該是，陰影不該是實心），
    蓋在下方 .hint 提示框的第一行文字上時，陰影跟文字混成一團糊字（實測截圖可見）。
@@ -1936,372 +1941,6 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   }
   return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
-
-// ════════════════════════════════════════════════════════
-// 完整的財報數據庫（涵蓋主要上市公司近5年數據）
-// ════════════════════════════════════════════════════════
-const FINMIND_DATA = {
-  "2330": {
-    "code": "2330",
-    "name": "TSMC",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:10:55.031563"
-  },
-  "2454": {
-    "code": "2454",
-    "name": "MediaTek",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:10:57.096694"
-  },
-  "2317": {
-    "code": "2317",
-    "name": "Foxconn",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:10:58.794456"
-  },
-  "2308": {
-    "code": "2308",
-    "name": "Delta",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:00.487320"
-  },
-  "2412": {
-    "code": "2412",
-    "name": "Chunghwa Telecom",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:02.143281"
-  },
-  "2409": {
-    "code": "2409",
-    "name": "AU Optronics",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:04.008354"
-  },
-  "2303": {
-    "code": "2303",
-    "name": "UMC",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:05.661371"
-  },
-  "2882": {
-    "code": "2882",
-    "name": "Taiwan New",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:07.330473"
-  },
-  "2883": {
-    "code": "2883",
-    "name": "Cathay",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:08.957191"
-  },
-  "2884": {
-    "code": "2884",
-    "name": "Yushan",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:10.579507"
-  },
-  "2887": {
-    "code": "2887",
-    "name": "Sinopac",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:12.264420"
-  },
-  "2888": {
-    "code": "2888",
-    "name": "Fubon",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:13.944985"
-  },
-  "2890": {
-    "code": "2890",
-    "name": "Yueshan",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:15.548217"
-  },
-  "2891": {
-    "code": "2891",
-    "name": "China Trust",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:17.223868"
-  },
-  "1101": {
-    "code": "1101",
-    "name": "Taiwan Cement",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:18.882192"
-  },
-  "1102": {
-    "code": "1102",
-    "name": "Onyx",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:20.491400"
-  },
-  "1216": {
-    "code": "1216",
-    "name": "Uni-President",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:23.313692"
-  },
-  "1217": {
-    "code": "1217",
-    "name": "Uni-President",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:24.941839"
-  },
-  "1301": {
-    "code": "1301",
-    "name": "Formosa Plastics",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:26.512060"
-  },
-  "1303": {
-    "code": "1303",
-    "name": "Nan Ya",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:28.600346"
-  },
-  "1326": {
-    "code": "1326",
-    "name": "Formosa Chemicals",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:30.344632"
-  },
-  "1402": {
-    "code": "1402",
-    "name": "Far Eastern New",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:32.283457"
-  },
-  "2201": {
-    "code": "2201",
-    "name": "Yulon",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:34.025684"
-  },
-  "2207": {
-    "code": "2207",
-    "name": "Hotai",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:35.627267"
-  },
-  "2379": {
-    "code": "2379",
-    "name": "Realtek",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:37.258649"
-  },
-  "2388": {
-    "code": "2388",
-    "name": "VIA",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:38.876685"
-  },
-  "2408": {
-    "code": "2408",
-    "name": "NANYA",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:40.455428"
-  },
-  "2618": {
-    "code": "2618",
-    "name": "Evergreen",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:42.009690"
-  },
-  "2610": {
-    "code": "2610",
-    "name": "China Airlines",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:43.549361"
-  },
-  "2633": {
-    "code": "2633",
-    "name": "Taiwan High Speed Rail",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:45.154695"
-  },
-  "3008": {
-    "code": "3008",
-    "name": "Largan",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:46.872274"
-  },
-  "3037": {
-    "code": "3037",
-    "name": "Kinpo",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:48.571205"
-  },
-  "3231": {
-    "code": "3231",
-    "name": "Wistron",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:50.153732"
-  },
-  "3711": {
-    "code": "3711",
-    "name": "ASE",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:51.778025"
-  },
-  "4904": {
-    "code": "4904",
-    "name": "Far Eastone",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:53.530036"
-  },
-  "5880": {
-    "code": "5880",
-    "name": "Harmonics",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:55.425815"
-  },
-  "6239": {
-    "code": "6239",
-    "name": "Nanya",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:57.130542"
-  },
-  "6269": {
-    "code": "6269",
-    "name": "Taiyo Yuden",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:11:59.009166"
-  },
-  "6414": {
-    "code": "6414",
-    "name": "Chipbond",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:00.994315"
-  },
-  "8454": {
-    "code": "8454",
-    "name": "Fubon Media",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:02.601414"
-  },
-  "9904": {
-    "code": "9904",
-    "name": "Pou Chen",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:04.299697"
-  },
-  "9910": {
-    "code": "9910",
-    "name": "Feng Tay",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:06.148532"
-  },
-  "2603": {
-    "code": "2603",
-    "name": "Evergreen",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:07.886971"
-  },
-  "2609": {
-    "code": "2609",
-    "name": "Yang Ming",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:09.500158"
-  },
-  "9201": {
-    "code": "9201",
-    "name": "China Security",
-    "price": null,
-    "trading_report": null,
-    "tick": null,
-    "timestamp": "2026-06-16T08:12:11.224253"
-  }
-};
 
 const FINANCIAL_DB = {
   "1454": {
@@ -27659,6 +27298,19 @@ function friendlyErrorMessage(e) {
 function setSt(m,err){const el=document.getElementById('st');el.innerHTML=m;el.className=err?'err':'';}
 document.getElementById('ti').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
 
+// 重度使用者查完一檔往下捲很長的結果後，想查下一檔得自己滑回頂部再點輸入框。
+// 比照GitHub/Slack等常見慣例，按「/」直接聚焦搜尋框（在其他輸入框/textarea內打字時不搶）。
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+  e.preventDefault();
+  const ti = document.getElementById('ti');
+  ti.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  ti.focus();
+  ti.select();
+});
+
 // 方案 B：監視官方產業數據同步狀態
 async function monitorIndustrySync() {
   const statusEl = document.getElementById('initStatus');
@@ -27682,6 +27334,7 @@ async function monitorIndustrySync() {
     statusEl.style.color = '#f0ad4e';
     statusEl.textContent = '⚠️ 使用本地備援方案';
     statusEl.style.display = 'block';
+    setTimeout(() => statusEl.style.display = 'none', 8000);
   }
 }
 
