@@ -26547,7 +26547,7 @@ function calcFinancialTrend(data) {
 // ════════════════════════════════════════════════════════
 let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[];let apb=null;let curPd=-1,chartMode='line';
 let ptTargetV=null, ptStopV=null;
-let macdChart=null, kdChart=null, AMacdDif=[], AMacdDea=[], AMacdHist=[], AKdK=[], AKdD=[];
+let macdChart=null, kdChart=null, AMacdDif=[], AMacdDea=[], AMacdHist=[], AKdK=[], AKdD=[];let subPanel='vol';
 let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
 function renderFinancialChart(financialData){
   if (!financialData || financialData.length === 0) return;
@@ -26740,9 +26740,28 @@ function renderCurrentPeriod(){
   } else {
     renderCandleChart(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s));
   }
-  renderVolChartOnly(AD.slice(s),AV.slice(s));
-  renderMacdChart(AD.slice(s),AMacdDif.slice(s),AMacdDea.slice(s),AMacdHist.slice(s));
-  renderKdChart(AD.slice(s),AKdK.slice(s),AKdD.slice(s));
+  renderSubPanel();
+}
+function renderSubPanel(){
+  const s = (curPd === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - curPd);
+  if (subPanel === 'vol') renderVolChartOnly(AD.slice(s),AV.slice(s));
+  else if (subPanel === 'macd') renderMacdChart(AD.slice(s),AMacdDif.slice(s),AMacdDea.slice(s),AMacdHist.slice(s));
+  else renderKdChart(AD.slice(s),AKdK.slice(s),AKdD.slice(s));
+}
+function setSubPanel(panel){
+  subPanel = panel;
+  document.getElementById('subVol').classList.toggle('active', panel==='vol');
+  document.getElementById('subMacd').classList.toggle('active', panel==='macd');
+  document.getElementById('subKd').classList.toggle('active', panel==='kd');
+  document.getElementById('pcv').style.display = panel==='vol' ? 'block' : 'none';
+  document.getElementById('pmacd').style.display = panel==='macd' ? 'block' : 'none';
+  document.getElementById('pkd').style.display = panel==='kd' ? 'block' : 'none';
+  document.getElementById('subCaption').textContent = panel==='vol'
+    ? '灰柱=成交量（獨立座標軸）'
+    : panel==='macd'
+      ? '柱狀由綠轉紅、DIF由下往上穿越DEA通常是轉強訊號；零軸之上為多頭、之下為空頭'
+      : 'K、D在80以上為超買、20以下為超賣；K由下往上穿越D為黃金交叉，反之為死亡交叉';
+  renderSubPanel();
 }
 function setChartMode(mode){
   chartMode = mode;
@@ -26751,8 +26770,8 @@ function setChartMode(mode){
   document.getElementById('pc').style.display = mode==='line' ? 'block' : 'none';
   document.getElementById('pck').style.display = mode==='candle' ? 'block' : 'none';
   document.getElementById('chartCaption').textContent = mode==='line'
-    ? '藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）'
-    : '紅漲／綠跌｜藍=5MA｜深藍=月線(MA20)｜紫=季線(MA60)｜虛線=最接近現價的壓力(紅)/支撐(綠)｜下圖灰柱=成交量';
+    ? '藍=收盤價｜橘=MA20｜綠=MA60'
+    : '紅漲／綠跌｜藍=5MA｜深藍=月線(MA20)｜紫=季線(MA60)｜虛線=最接近現價的壓力(紅)/支撐(綠)';
   renderCurrentPeriod();
 }
 function renderOhlcHeader(){
@@ -27331,14 +27350,18 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
 </div>
 <div id="ohlcHeader" class="ohlc-header"></div>
 <div class="cw"><canvas id="pc"></canvas><canvas id="pck" style="display:none"></canvas></div>
-<div class="cw-vol"><canvas id="pcv"></canvas></div>
-<p id="chartCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）</p>
-<details id="sec-macdkd"><summary>📉 MACD / KD 指標圖（展開查看）</summary>
-<div class="trend-chart-box" style="height:200px;margin-top:10px"><canvas id="pmacd"></canvas></div>
-<p class="term-help">柱狀由綠轉紅、DIF由下往上穿越DEA通常是轉強訊號；零軸之上為多頭、之下為空頭</p>
-<div class="trend-chart-box" style="height:200px"><canvas id="pkd"></canvas></div>
-<p class="term-help">K、D在80以上為超買、20以下為超賣；K由下往上穿越D為黃金交叉，反之為死亡交叉</p>
-</details>
+<p id="chartCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60</p>
+<div class="pb">
+  <button class="pbtn active" id="subVol" onclick="setSubPanel('vol')">成交量</button>
+  <button class="pbtn" id="subMacd" onclick="setSubPanel('macd')">MACD</button>
+  <button class="pbtn" id="subKd" onclick="setSubPanel('kd')">KD</button>
+</div>
+<div class="cw-vol">
+  <canvas id="pcv"></canvas>
+  <canvas id="pmacd" style="display:none"></canvas>
+  <canvas id="pkd" style="display:none"></canvas>
+</div>
+<p id="subCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">灰柱=成交量（獨立座標軸）</p>
 </div>
 
 <hr class="divhr">
@@ -27358,6 +27381,7 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
     // 初始化為當日走勢（每次新查詢都重置回走勢線模式，避免沿用上一檔股票的K線模式）
     renderOhlcHeader();
     setChartMode('line');
+    setSubPanel('vol');
     const dailyBtn = document.querySelector('button[onclick="setPd(-1,this)"]');
     if(dailyBtn) {
       apb=dailyBtn;
