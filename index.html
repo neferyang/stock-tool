@@ -26673,7 +26673,23 @@ function renderFinancialChart(financialData){
 
 // 兩指縮放/平移（不是瀏覽器整頁縮放）：只開pinch+拖曳平移，wheel滑鼠滾輪縮放關掉
 // 避免跟頁面捲動打架。走勢圖/K線圖跟下面成交量/MACD/KD子面板共用同一份設定。
-const ZOOM_OPTS = { pan:{enabled:true,mode:'x'}, zoom:{pinch:{enabled:true},wheel:{enabled:false},mode:'x'} };
+// 上下兩圖是同一段日期資料的不同面向，縮放其中一張要連動另一張的x軸範圍。
+function getActiveMainChart(){ return chartMode==='line' ? chart : candleChart; }
+function getActiveSubChart(){ return subPanel==='vol' ? chartVol : subPanel==='macd' ? macdChart : kdChart; }
+function syncZoomFromChart(sourceChart){
+  const main=getActiveMainChart(), sub=getActiveSubChart();
+  if (!main || !sub) return;
+  const target = sourceChart===main ? sub : (sourceChart===sub ? main : null);
+  if (!target) return;
+  const {min,max} = sourceChart.scales.x;
+  if (target.options.scales.x.min===min && target.options.scales.x.max===max) return;
+  target.options.scales.x.min=min; target.options.scales.x.max=max;
+  target.update('none');
+}
+const ZOOM_OPTS = {
+  pan:{enabled:true,mode:'x',onPanComplete:({chart})=>syncZoomFromChart(chart)},
+  zoom:{pinch:{enabled:true},wheel:{enabled:false},mode:'x',onZoomComplete:({chart})=>syncZoomFromChart(chart)}
+};
 
 function renderChart(dates,prices,vols){
   const ctx=document.getElementById('pc').getContext('2d');
