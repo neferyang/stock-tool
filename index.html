@@ -873,11 +873,12 @@ async function finmindFundamentalsFetch(code) {
     const end = new Date();
     const start = new Date(end.getTime() - 640 * 24 * 60 * 60 * 1000); // 抓到前年同期，確保有8季可算今年+去年TTM
     const fmt = d => d.toISOString().slice(0, 10);
-    const [isR, bsR] = await Promise.all([
+    const [isR, bsR, cfR] = await Promise.all([
       fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=${code}&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockBalanceSheet&data_id=${code}&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockCashFlowsStatement&data_id=${code}&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : null).catch(() => null),
     ]);
-    const isRows = isR?.data || [], bsRows = bsR?.data || [];
+    const isRows = isR?.data || [], bsRows = bsR?.data || [], cfRows = cfR?.data || [];
     if (!isRows.length && !bsRows.length) { console.log('[finmindFundamentalsFetch] 無財報資料:', code); return null; }
 
     // long format(date+type+value)按日期分組，每個date是一個單季報告
@@ -895,6 +896,7 @@ async function finmindFundamentalsFetch(code) {
     const ttmGrossProfit = ttm(qDates, 'GrossProfit');
     const ttmNetIncome = ttm(qDates, 'IncomeAfterTaxes');
     const ttmEps = ttm(qDates, 'EPS');
+    const ttmOperatingIncome = ttm(qDates, 'OperatingIncome');
     const priorQDates = qDates.slice(0, -4); // 再往前4季，算PEG要用的去年同期TTM
     const priorTtmEps = ttm(priorQDates, 'EPS');
 
@@ -904,6 +906,34 @@ async function finmindFundamentalsFetch(code) {
     const bsLatest = bsDates.length ? bsByDate[bsDates[bsDates.length - 1]] : {};
     const equity = bsLatest?.Equity ?? bsLatest?.EquityAttributableToOwnersOfParent ?? null;
     const capitalStock = bsLatest?.CapitalStock ?? bsLatest?.OrdinaryShare ?? null;
+    // EV用：長期借款+一年內到期長期負債算近似有息負債（FinMind資產負債表沒有拆出
+    // 「短期借款」欄位，多數上市公司短期借款占比小，用這兩項近似足夠）
+    const totalDebt = (bsLatest?.LongtermBorrowings || 0) + (bsLatest?.LongtermLiabilitiesCurrentPortion || 0);
+    const cash = bsLatest?.CashAndCashEquivalents ?? null;
+
+    // EBITDA用的D&A：現金流量表跟損益表不一樣，是「年初至今累計數」(Q1/Q1+Q2/
+    // Q1+Q2+Q3/全年)，不是單季數字——直接加總最近4筆會把累計金額疊加好幾倍
+    // (實測2330會算出1.6兆，正確值約7千億)。TTM要用「最新一期累計數」加上
+    // 「去年全年 減 去年同一期累計數」才對，跨會計年度也成立。
+    const cfByDate = {};
+    for (const row of cfRows) (cfByDate[row.date] ||= {})[row.type] = row.value;
+    const cfDates = Object.keys(cfByDate).sort();
+    function ttmCfYTD(field) {
+      if (!cfDates.length) return 0;
+      const latest = cfDates[cfDates.length - 1];
+      const latestVal = cfByDate[latest]?.[field];
+      if (latestVal == null) return 0;
+      const monthDay = latest.slice(5); // 'MM-DD'
+      if (monthDay === '12-31') return latestVal; // 本身已是全年累計數，就是TTM
+      const year = parseInt(latest.slice(0, 4), 10);
+      const sameQPrior = `${year - 1}-${monthDay}`;
+      const fyPrior = `${year - 1}-12-31`;
+      const sameQPriorVal = cfByDate[sameQPrior]?.[field];
+      const fyPriorVal = cfByDate[fyPrior]?.[field];
+      if (sameQPriorVal == null || fyPriorVal == null) return 0; // 缺去年同期資料算不出TTM，寧可不給
+      return latestVal + (fyPriorVal - sameQPriorVal);
+    }
+    const ttmDA = ttmCfYTD('Depreciation') + ttmCfYTD('AmortizationExpense');
 
     const out = {};
     if (ttmRevenue && ttmGrossProfit != null) out.grossMargin = ttmGrossProfit / ttmRevenue * 100;
@@ -913,9 +943,36 @@ async function finmindFundamentalsFetch(code) {
       const growth = (ttmEps - priorTtmEps) / priorTtmEps * 100;
       if (growth > 0) out.epsGrowth = growth; // PEG公式對負成長沒意義，不給
     }
+    if (ttmOperatingIncome != null && ttmDA > 0) {
+      out.ebitda = ttmOperatingIncome + ttmDA;
+      out.totalDebt = totalDebt;
+      out.cash = cash;
+    }
     return Object.keys(out).length ? out : null;
   } catch (e) {
     console.log('[finmindFundamentalsFetch] error:', e.message);
+    return null;
+  }
+}
+
+// 台股大盤指數(TAIEX)日收盤：算Beta用的市場基準。沒走yfFetch/Yahoo，FinMind的
+// TaiwanStockPrice用data_id=TAIEX直接拿得到官方大盤OHLC，不用賭proxy race，
+// 跟finmindFundamentalsFetch同一帳號額度。回傳 {date: close} 方便跟個股K線按日期比對。
+async function finmindTaiexFetch() {
+  try {
+    const end = new Date();
+    const start = new Date(end.getTime() - 400 * 24 * 60 * 60 * 1000); // 多抓一些，確保扣掉非交易日仍有252個交易日可用
+    const fmt = d => d.toISOString().slice(0, 10);
+    const r = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=${fmt(start)}&end_date=${fmt(end)}`, {signal: AbortSignal.timeout(8000)});
+    if (!r.ok) return null;
+    const d = await r.json();
+    const rows = d?.data || [];
+    if (rows.length < 60) return null;
+    const map = {};
+    for (const row of rows) map[row.date] = row.close;
+    return map;
+  } catch (e) {
+    console.log('[finmindTaiexFetch] error:', e.message);
     return null;
   }
 }
@@ -26960,7 +27017,7 @@ async function go(){
     // 永遠顯示不出企業健康診斷卡跟財報歷史表格、產業分類也永遠掉回「其他業」。
     // 改用正則一次處理兩種後綴，不管後綴是 .TW 還是 .TWO 都能正確去掉。
     const code = ticker.replace(/\.TWO?$/, '');
-    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult] = await Promise.all([
+    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult, taiexResult] = await Promise.all([
       (!isOTC && isTW) ? twseFetch() : Promise.resolve(null),  // 上市 TWSE
       isOTC ? tpexFetch(code) : Promise.resolve(null),          // 上櫃：FinMind TaiwanStockPER（TPEX官方API目前502）
       !isTW ? yfSummary(ticker) : Promise.resolve(null),        // 美股才用；台股FinMind+TWSE/TPEX+本地52週高低已覆蓋，不用再賭proxy race
@@ -26968,7 +27025,8 @@ async function go(){
       !isTW ? finnhubFetch(ticker) : Promise.resolve(null),     // v4.18：美股 Finnhub 基本面數據（優化版）
       isTW ? getFinancialData(code, isTW) : Promise.resolve(null),  // v4.22：歷年財報數據
       isTW ? fugleFetch(code) : Promise.resolve(null),          // 台股即時報價，優先於 Yahoo
-      isTW ? finmindFundamentalsFetch(code) : Promise.resolve(null)  // ROE/毛利率/市值/PEG成長率，不用賭yfSummary的proxy race
+      isTW ? finmindFundamentalsFetch(code) : Promise.resolve(null),  // ROE/毛利率/市值/PEG成長率，不用賭yfSummary的proxy race
+      isTW ? finmindTaiexFetch() : Promise.resolve(null)        // 算Beta用的大盤日收盤，台股才需要（美股beta仍走summaryResult的ks.beta）
     ]);
 
     // P2：法人數據（暫時禁用，使用默認值避免超時）
@@ -27007,13 +27065,39 @@ async function go(){
     const calc52hi = recentHighs.length ? Math.max(...recentHighs) : null;
     const calc52lo = recentLows.length ? Math.min(...recentLows) : null;
 
+    // Beta：台股情況下用個股K線(ts/closes)對大盤TAIEX日收盤做回歸算出來，一樣是
+    // 本來就有的資料+finmindTaiexFetch這一個額外來源，不靠yfSummary的ks.beta。
+    // 兩邊資料用日期字串對齊(ISO yyyy-mm-dd)，而不是AD的M/D格式(跨年會混淆)。
+    let calcBeta = null;
+    if (isTW && taiexResult) {
+      const dateKeys = idx.map(i => new Date(ts[i]*1000).toISOString().slice(0,10));
+      const stockRet = [], idxRet = [];
+      for (let i = 1; i < dateKeys.length; i++) {
+        const pIdx = taiexResult[dateKeys[i-1]], cIdx = taiexResult[dateKeys[i]];
+        const pClose = closes[idx[i-1]], cClose = closes[idx[i]];
+        if (pIdx && cIdx && pClose > 0 && cClose > 0) {
+          stockRet.push(cClose/pClose - 1);
+          idxRet.push(cIdx/pIdx - 1);
+        }
+      }
+      const w = Math.min(stockRet.length, 252); // 近一年交易日
+      const sR = stockRet.slice(-w), iR = idxRet.slice(-w);
+      if (sR.length >= 60) { // 樣本太少的回歸沒意義，低於60個交易日(約3個月)就不給
+        const n = sR.length;
+        const meanS = sR.reduce((a,b)=>a+b,0)/n, meanI = iR.reduce((a,b)=>a+b,0)/n;
+        let cov=0, varI=0;
+        for (let i=0;i<n;i++){ cov += (sR[i]-meanS)*(iR[i]-meanI); varI += (iR[i]-meanI)**2; }
+        if (varI > 0) calcBeta = cov/varI;
+      }
+    }
+
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
     let m = {
       '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
       '52lo': calc52lo ?? meta.fiftyTwoWeekLow,
       pe:null, pb:null, div:null, divYield:null,
-      eps:null, roe:null, evEbitda:null, peg:null,
+      eps:null, roe:null, evEbitda:null, peg:null, beta:null,
       marketCap:null, grossMargin:null, name:'', sector:'', industry:'', quoteType:''
     };
 
@@ -27086,7 +27170,14 @@ async function go(){
       if (!m.grossMargin && finmindFundResult.grossMargin != null) m.grossMargin = finmindFundResult.grossMargin;
       if (!m.marketCap && finmindFundResult.shares) m.marketCap = price * finmindFundResult.shares;
       if (!m.peg && finmindFundResult.epsGrowth && m.pe && m.pe > 0) m.peg = m.pe / finmindFundResult.epsGrowth;
+      // EV/EBITDA：EV = 市值 + 有息負債 - 現金，市值要等上面這行算完才有值，
+      // 所以EV/EBITDA必須放在這裡算，不能搬進finmindFundamentalsFetch本體(那邊沒有price)
+      if (!m.evEbitda && finmindFundResult.ebitda && m.marketCap) {
+        const ev = m.marketCap + (finmindFundResult.totalDebt || 0) - (finmindFundResult.cash || 0);
+        if (ev > 0) m.evEbitda = ev / finmindFundResult.ebitda;
+      }
     }
+    if (!m.beta && calcBeta != null) m.beta = calcBeta;
 
     // quoteSummary 資料（美股直連，台股上櫃走proxy也可能取到）
     // TWSE/TPEX 已有的數值優先保留，summary 只補充缺少的欄位
