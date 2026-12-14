@@ -4,8 +4,8 @@
 // switchTab()），不再整頁跳轉；index_v6_ai.html保留成redirect stub供舊書籤使用。
 function renderAppHeader({ containerSelector, activeTab, icon, title, version, subtitle, showProgress }) {
   const tabs = [
-    { key: 'valuation', icon: '📊', label: '股票估價工具', panel: 'tab-valuation' },
-    { key: 'report', icon: '🤖', label: '財金報告', panel: 'tab-report' },
+    { key: 'valuation', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>', label: '股票估價工具', panel: 'tab-valuation' },
+    { key: 'report', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', label: '財金報告', panel: 'tab-report' },
   ];
 
   // role="tab"/aria-selected：原本純用 onclick+style 切換視覺狀態，螢幕報讀器完全
@@ -18,7 +18,7 @@ function renderAppHeader({ containerSelector, activeTab, icon, title, version, s
 
   const progressHtml = showProgress ? `
     <div style="margin-top:12px;font-size:0.85rem;color:rgba(255,255,255,0.8);display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
-      <span>📊 財務數據收錄：</span>
+      <span>財務數據收錄：</span>
       <span style="background:rgba(255,255,255,0.15);padding:4px 10px;border-radius:8px;font-weight:600;">
         <span id="update-count-real">0</span>/<span id="update-count-total">0</span> 家公司
       </span>

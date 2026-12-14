@@ -53,7 +53,9 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sub{color:rgba(255,255,255,0.85);font-size:.95rem;margin-bottom:0;line-height:1.6}
 /* ═══════════════ 搜尋框美化 ═══════════════ */
 .sbox{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.sbox input{flex:1;min-width:180px;padding:14px 18px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;outline:none;transition:all .3s;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.search-field{position:relative;flex:1;min-width:180px}
+.search-field__icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none}
+.sbox input{width:100%;padding:14px 18px 14px 40px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;outline:none;transition:all .3s;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
 .sbox input::placeholder{color:#a3a3a3}
 .sbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37, 99, 235, 0.1), 0 2px 8px rgba(0,0,0,0.04)}
 .sbox button{padding:14px 32px;background:linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(37, 99, 235, 0.3);transition:all .3s;white-space:nowrap}
@@ -148,6 +150,11 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .result-item:last-child{border-bottom:none}
 .result-item strong{color:#1a1a1a;font-weight:600}
 .no-result{padding:20px 16px;color:var(--muted);text-align:center;font-size:.9rem}
+/* ═══════════════ 鍵盤focus／減少動態效果 ═══════════════ */
+[role="tab"]:focus-visible,.sbox button:focus-visible,.result-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 /* ═══════════════ 響應式設計 ═══════════════ */
 @media(max-width:640px){
   .header{padding:24px 20px;margin-bottom:20px}
@@ -155,7 +162,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
   .vsub{font-size:.65rem;padding:3px 8px}
   .sub{font-size:.85rem}
   .sbox{gap:8px}
-  .sbox input{padding:12px 14px}
+  .sbox input{padding:12px 14px 12px 36px}
   .sbox button{padding:12px 24px;font-size:.95rem}
   .hint{font-size:.75rem;padding:10px 12px}
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -174,7 +181,8 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
   h1{font-size:1.4rem;margin-bottom:6px}
   .sub{font-size:.8rem;margin-bottom:0}
   .sbox{flex-direction:column}
-  .sbox input{min-width:100%;padding:12px 14px}
+  .search-field{width:100%}
+  .sbox input{min-width:100%;padding:12px 14px 12px 36px}
   .sbox button{width:100%;padding:12px 20px}
   .hint{font-size:.7rem;padding:8px 10px;margin-bottom:16px}
   .health-card{padding:12px}
@@ -199,7 +207,7 @@ renderAppHeader({
   icon: '📊',
   title: '股票估價分析工具',
   version: '8.26.0',
-  subtitle: '💡 支援台股、美股、ETF 的智能搜尋與全面估值分析。資料來源：Yahoo Finance + TWSE + Finnhub',
+  subtitle: '支援台股、美股、ETF 的智能搜尋與全面估值分析。資料來源：Yahoo Finance + TWSE + Finnhub',
   showProgress: true
 });
 
@@ -296,8 +304,11 @@ function ptrRefreshTarget() {
 <div id="tab-valuation" role="tabpanel">
 <!-- ═══════════════ 搜尋框 ═══════════════ -->
 <div class="sbox" style="position:relative;">
-  <input type="text" id="ti" placeholder="🔍 輸入代號或名稱... 如 2330、台積電、AAPL" autocomplete="off" autocapitalize="characters"
-    role="combobox" aria-expanded="false" aria-controls="results-list" aria-autocomplete="list" aria-haspopup="listbox"/>
+  <div class="search-field">
+    <svg class="search-field__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="ti" placeholder="輸入代號或名稱... 如 2330、台積電、AAPL" autocomplete="off" autocapitalize="characters"
+      role="combobox" aria-expanded="false" aria-controls="results-list" aria-autocomplete="list" aria-haspopup="listbox"/>
+  </div>
   <button id="btn" onclick="go()">分析</button>
   <!-- 搜尋結果下拉菜單 -->
   <div id="search-results" class="search-results hidden">
@@ -307,9 +318,9 @@ function ptrRefreshTarget() {
 
 <!-- ═══════════════ 使用提示 ═══════════════ -->
 <p class="hint">
-  <strong>✨ 使用提示：</strong><br>
-  🇹🇼 台股輸入數字代號（自動加 .TW）；🇺🇸 美股直接輸入英文代號；⏎ 按 Enter 也可查詢<br>
-  📌 範例：<code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">2330</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">台積電</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">AAPL</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">0050</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">SPY</code>
+  <strong>使用提示：</strong><br>
+  台股輸入數字代號（自動加 .TW）；美股直接輸入英文代號；按 Enter 也可查詢<br>
+  範例：<code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">2330</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">台積電</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">AAPL</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">0050</code> <code style="background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:4px;">SPY</code>
 </p>
 <div id="st" aria-live="polite"></div>
 <div id="res" class="hidden"></div>
