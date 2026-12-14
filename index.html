@@ -150,6 +150,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .major-news-alert{margin-top:8px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;font-weight:700;color:#9a3412}
 .term-help{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.tgrid .tc:first-child{grid-column:span 2}
 .tc{background:var(--sbg);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
 .tl{font-size:.75rem;color:var(--muted);margin-bottom:2px}
 .tv{font-size:1rem;font-weight:600}.ts{font-size:.75rem;margin-top:2px}
@@ -1807,28 +1808,18 @@ function calcVals(price, m, indKey, indObj) {
     res.push({m:'P/B 淨值估價', d:`每股淨值≈${f(bv)} × 合理P/B ${fairPB}x（目前P/B=${f(pb,1)}，${indName}合理上限${fairPB}x）`, t:f(tgt), b:sig});
   }
 
-  // ── 3. 殖利率防線 ─────────────────────────────────────────
-  if (div && div > 0) {
-    const yFloor = (params.fairYield || 4) / 100;
-    const tgt = div / yFloor;
-    res.push({m:`殖利率防線（${f(yFloor*100,1)}%）`, d:`現金股利 ${f(div)} ÷ ${f(yFloor*100,1)}%（機構被動買盤支撐價）`, t:f(tgt), b:bdg(f(tgt),price)});
-  }
-
-  // ── 4. GGM 股息折現 ───────────────────────────────────────
-  if (div && div > 0) {
-    const g = 0.03, r = 0.07;
-    const ggm = (div * (1+g)) / (r - g);
-    res.push({m:'GGM 股息折現', d:`D₁=${f(div*(1+g))} ÷ (r=7% − g=3%)`, t:f(ggm), b:bdg(f(ggm),price)});
-  }
-
-  // ── 5. 殖利率合理價 ───────────────────────────────────────
+  // ── 3. 殖利率合理價（原「殖利率防線」+「殖利率合理價」合併，邏輯重疊）──
   if (divYield && divYield > 0) {
     const fairY = params.fairDiv > 0 ? Math.min(params.fairDiv, 5) : 4.5;
     const tgt = price * (divYield / fairY);
     res.push({m:`殖利率合理價（目標${fairY}%）`, d:`目前殖利率${f(divYield,2)}%，目標${fairY}%反算合理價`, t:f(tgt), b:bdg(f(tgt),price)});
+  } else if (div && div > 0) {
+    const yFloor = (params.fairYield || 4) / 100;
+    const tgt = div / yFloor;
+    res.push({m:`殖利率合理價（防線${f(yFloor*100,1)}%）`, d:`現金股利 ${f(div)} ÷ ${f(yFloor*100,1)}%（機構被動買盤支撐價）`, t:f(tgt), b:bdg(f(tgt),price)});
   }
 
-  // ── 6. DCF 簡化 ───────────────────────────────────────────
+  // ── 4. DCF 簡化 ───────────────────────────────────────────
   if (eps && eps > 0) {
     const wacc = beta ? Math.min(Math.max(0.05+beta*0.045,0.07),0.14) : 0.09;
     // 根據產業調整成長率
@@ -1841,14 +1832,7 @@ function calcVals(price, m, indKey, indObj) {
     res.push({m:'DCF 簡化估值', d:`WACC=${f(wacc*100,1)}%，EPS=${f(eps)}，成長${f(gHigh*100,0)}%×5年後終值`, t:f(dcf), b:bdg(f(dcf),price)});
   }
 
-  // ── 7. EV/EBITDA ─────────────────────────────────────────
-  if (m.evEbitda && m.evEbitda > 0 && m.evEbitda < 200) {
-    const fair = params.evEbitda || 10;
-    const sig = m.evEbitda<fair*0.8?'<span class="badge bl">偏低 ✓</span>':m.evEbitda>fair*1.3?'<span class="badge bh">偏高 !</span>':'<span class="badge bf">合理</span>';
-    res.push({m:'EV/EBITDA', d:`目前${f(m.evEbitda)}x（${indName}合理區間約${Math.round(fair*0.7)}~${fair}x）`, t:f(m.evEbitda)+'x', b:sig});
-  }
-
-  // ── 8. RIM（金融業）─────────────────────────────────────
+  // ── 5. RIM（金融業）─────────────────────────────────────
   if (indKey.includes('bank') || indKey.includes('insurance') || indKey.includes('securities')) {
     if (pb && roe && pb>0) {
       const bv = price/pb;
@@ -1857,7 +1841,7 @@ function calcVals(price, m, indKey, indObj) {
     }
   }
 
-  // ── 9. PEG ───────────────────────────────────────────────
+  // ── 6. PEG ───────────────────────────────────────────────
   if (m.peg && m.peg > 0 && m.peg < 20) {
     const sig = m.peg<1?'<span class="badge bl">PEG<1 低估</span>':m.peg<2?'<span class="badge bf">PEG 合理</span>':'<span class="badge bh">PEG>2 偏貴</span>';
     res.push({m:'PEG 本益成長比', d:`PEG=${f(m.peg)}（<1視為低估，適合高成長股，PEG=P/E÷盈餘成長率）`, t:f(m.peg), b:sig});
@@ -27182,6 +27166,13 @@ async function go(){
     const sc2=(l,v)=>`<div class="card"><div class="cl">${l}</div><div class="cv">${v}</div></div>`;
     const tc2=(l,v,sig,cls)=>`<div class="tc"><div class="tl">${l}</div><div class="tv">${v}</div><div class="ts ${cls}">${sig}</div></div>`;
 
+    // MA5/20/60/240 原本四張卡+「均線排列」共5格，排列只是重講MA5 vs MA20的大小關係，跟卡片數字重複，合併成一張
+    const maVals = [ma5v,ma20v,ma60v,ma240v].map(v=>v!=null?f(v):'—').join(' / ');
+    const maBull = ma5v!=null && ma20v!=null && price>ma5v && ma5v>ma20v;
+    const maBear = ma5v!=null && ma20v!=null && price<ma5v && ma5v<ma20v;
+    const maSig = maBull ? '▲ 多頭排列（股價>MA5>MA20）' : maBear ? '▼ 空頭排列（股價<MA5<MA20）' : '糾結整理，無明顯排列';
+    const maCard = (ma5v!=null||ma20v!=null||ma60v!=null||ma240v!=null) ? tc2('均線（5/20/60/240）',maVals,maSig,maBull?'sb':maBear?'ss':'sn2') : '';
+
     // 重度使用者每查一次新代號，財務體質/技術指標這兩個<details>就被整個innerHTML
     // 取代、重置回預設收合，等於每次都要重新點開——記住使用者上次的展開選擇，
     // 新結果渲染後套用回去，而不是每次都強制從頭收合。
@@ -27337,18 +27328,14 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
 </div>`:''}
 
 <details class="sec-collapse" id="sec-tech">
-<summary>📐 技術指標（10項，展開查看）</summary>
+<summary>📐 技術指標（6項，展開查看）</summary>
 <p class="term-help">RSI：強弱指標，衡量漲跌力道，>70超買、&lt;30超賣｜MACD：判斷多空動能轉強/轉弱｜KD：短線超買超賣，K&gt;80偏熱、K&lt;20偏冷｜布林通道：股價常態波動區間，觸上/下軌代表偏離正常範圍</p>
 <div class="sec"><div class="st2">技術指標</div><div class="tgrid">
-  ${ma5v!=null?tc2('MA5（週線）',f(ma5v),price>ma5v?'▲ 股價在MA5之上':'▼ 跌破MA5（短線轉弱）',price>ma5v?'sb':'ss'):''}
-  ${ma20v!=null?tc2('MA20（月線）',f(ma20v),price>ma20v?'▲ 月線守護中':'▼ 跌破月線，轉弱',price>ma20v?'sb':'ss'):''}
-  ${ma60v!=null?tc2('MA60（季線）',f(ma60v),price>ma60v?'▲ 季線以上（中線多頭）':'▼ 跌破季線（中線弱勢）',price>ma60v?'sb':'ss'):''}
-  ${ma240v!=null?tc2('MA240（年線）',f(ma240v),price>ma240v?'▲ 年線之上（長線多頭）':'▼ 年線以下（長線弱勢）',price>ma240v?'sb':'ss'):''}
+  ${maCard}
   ${r14!=null?tc2('RSI (14日)',f(r14,1),r14<30?'🔴 超賣區 (<30) 反彈機會':r14>70?'🟢 超買區 (>70) 注意拉回':'中性區間 (30~70)',r14<30?'sb':r14>70?'ss':'sn2'):''}
   ${mc?tc2('MACD (12,26,9)','DIF '+f(mc.dif,2),mc.dif>0&&mc.hist>0?'▲ 零軸上柱紅（多頭）':mc.dif<0&&mc.hist<0?'▼ 零軸下柱綠（空頭）':mc.hist>0?'柱狀翻紅（轉強）':'柱狀翻綠（轉弱）',mc.hist>0?'sb':'ss'):''}
   ${kdv?tc2('KD (9日)','K='+f(kdv.k,1)+' D='+f(kdv.d,1),kdv.k<20?'🔴 超賣K<20（反彈訊號）':kdv.k>80?'🟢 超買K>80（注意反轉）':'中性區間',kdv.k<20?'sb':kdv.k>80?'ss':'sn2'):''}
   ${bl?tc2('布林通道 (20日)',f(bl.upper)+'~'+f(bl.lower),price>bl.upper?'觸上軌（超買注意）':price<bl.lower?'觸下軌（超賣反彈）':'帶寬'+f(bl.bw*100,1)+'%'+(bl.bw<0.08?'（壓縮蓄勢）':''),price>bl.upper?'ss':price<bl.lower?'sb':'sn2'):''}
-  ${ma5v&&ma20v?tc2('均線排列',price>ma5v&&ma5v>ma20v?'多頭排列':price<ma5v&&ma5v<ma20v?'空頭排列':'糾結整理',price>ma5v&&ma5v>ma20v?'▲ 強勢多頭排列':price<ma20v?'▼ 弱勢空頭排列':'MA線糾結等方向',price>ma5v&&ma5v>ma20v?'sb':price<ma20v?'ss':'sn2'):''}
   <div class="tc"><div class="tl">距52週區間位置</div><div class="tv">${pct52}</div><div class="ts sn2">0%=年低 / 100%=年高</div></div>
 </div></div>
 </details>
