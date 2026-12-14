@@ -26795,6 +26795,14 @@ function setGranularity(g){
   document.getElementById('granDay').classList.toggle('active', g==='day');
   document.getElementById('granWeek').classList.toggle('active', g==='week');
   document.getElementById('granMonth').classList.toggle('active', g==='month');
+
+  // 週/月線直接看全部資料最完整，不特別限制區間；切回日線則不動，
+  // 保留使用者原本選的期間。同步期間按鈕的active狀態，避免顯示跟畫面對不上。
+  if (g==='week' || g==='month') {
+    curPd = 9999;
+    const btn = document.querySelector('button[onclick="setPd(9999,this)"]');
+    if (btn) { if(apb) apb.classList.remove('active'); btn.classList.add('active'); apb=btn; }
+  }
   renderCurrentPeriod();
 }
 function setChartMode(mode){
