@@ -149,8 +149,9 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .vdtit{font-weight:700;font-size:1.1rem;margin-bottom:6px}.vdbod{font-size:.875rem;line-height:1.8}
 .major-news-alert{margin-top:8px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;font-weight:700;color:#9a3412}
 .term-help{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .tgrid .tc:first-child{grid-column:span 2}
+@media(min-width:640px){.tgrid{grid-template-columns:repeat(3,1fr)}}
 .tc{background:var(--sbg);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
 .tl{font-size:.75rem;color:var(--muted);margin-bottom:2px}
 .tv{font-size:1rem;font-weight:600}.ts{font-size:.75rem;margin-top:2px}
@@ -176,6 +177,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .pt-neu{color:var(--muted)}
 .pt-nearest{background:var(--al)}
 .pt-nearest-tag{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);padding:1px 6px;border-radius:10px;vertical-align:middle}
+.pt-note{font-size:.72rem;font-weight:400;color:var(--muted);margin-top:2px}
 /* 財金報告分頁原本整段用inline style手刻白色卡片，border-radius是12px，
    跟估值分頁.card/.health-metric的8px不一致、且會隨每次編輯各自漂移，統一成一個class */
 .report-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:20px}
@@ -203,7 +205,6 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
   .sbox button{padding:12px 24px;font-size:.95rem}
   .hint{font-size:.75rem;padding:10px 12px}
   .grid{grid-template-columns:repeat(2,1fr)}
-  .tgrid{grid-template-columns:repeat(2,1fr)}
   .sp{font-size:1.5rem}
   .vt{font-size:.8rem}
   .vt th,.vt td{padding:7px 8px}
@@ -27170,7 +27171,7 @@ async function go(){
     const maVals = [ma5v,ma20v,ma60v,ma240v].map(v=>v!=null?f(v):'—').join(' / ');
     const maBull = ma5v!=null && ma20v!=null && price>ma5v && ma5v>ma20v;
     const maBear = ma5v!=null && ma20v!=null && price<ma5v && ma5v<ma20v;
-    const maSig = maBull ? '▲ 多頭排列（股價>MA5>MA20）' : maBear ? '▼ 空頭排列（股價<MA5<MA20）' : '糾結整理，無明顯排列';
+    const maSig = maBull ? '▲ 多頭排列（股價高於MA5，MA5高於MA20）' : maBear ? '▼ 空頭排列（股價低於MA5，MA5低於MA20）' : '糾結整理，無明顯排列';
     const maCard = (ma5v!=null||ma20v!=null||ma60v!=null||ma240v!=null) ? tc2('均線（5/20/60/240）',maVals,maSig,maBull?'sb':maBear?'ss':'sn2') : '';
 
     // 重度使用者每查一次新代號，財務體質/技術指標這兩個<details>就被整個innerHTML
@@ -27321,8 +27322,8 @@ ${vals.length?vals.map(v=>`<tr><td><strong>${v.m}</strong></td><td style="font-s
 </div>
 
 ${ptRows.length?`<div class="sec" id="sec-price"><div class="st2">📍 買賣參考價位</div><div style="overflow-x:auto">
-<table class="vt vt-price"><thead><tr><th>類型</th><th>價格</th><th>參考說明</th></tr></thead><tbody>
-${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">${r.icon} ${r.label}${r.nearest?' <span class="pt-nearest-tag">最接近現價</span>':''}</td><td><strong class="${r.cls}">${r.val}</strong></td><td style="font-size:.8rem;color:var(--muted)">${r.note}</td></tr>`).join('')}
+<table class="vt vt-price"><thead><tr><th>類型</th><th>價格</th></tr></thead><tbody>
+${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">${r.icon} ${r.label}${r.nearest?' <span class="pt-nearest-tag">最接近現價</span>':''}<div class="pt-note">${r.note}</div></td><td><strong class="${r.cls}">${r.val}</strong></td></tr>`).join('')}
 </tbody></table></div>
 <p style="font-size:.75rem;color:var(--muted);margin-top:8px">⚠️ 以上價位僅供參考，操作前請搭配完整研究判斷。</p>
 </div>`:''}
