@@ -56,13 +56,18 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .search-field{position:relative;flex:1;min-width:180px}
 .search-field__icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;pointer-events:none}
 .sbox input{width:100%;padding:14px 18px 14px 40px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;outline:none;transition:all .3s;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-.sbox input::placeholder{color:#a3a3a3}
+.sbox input::placeholder{color:#767676}
 .sbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37, 99, 235, 0.1), 0 2px 8px rgba(0,0,0,0.04)}
 .sbox button{padding:14px 32px;background:linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(37, 99, 235, 0.3);transition:all .3s;white-space:nowrap}
 .sbox button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(37, 99, 235, 0.4)}
 .sbox button:active{transform:translateY(0)}
 .sbox button:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed;transform:none}
-.hint{font-size:.8rem;color:var(--muted);margin-bottom:20px;line-height:1.6;background:#f0f7ff;padding:12px 14px;border-radius:8px;border-left:3px solid var(--accent)}
+.hint{font-size:.8rem;color:var(--muted);margin-bottom:20px;line-height:1.6;background:#f0f7ff;padding:12px 14px;border-radius:8px}
+.recent-tickers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.recent-tickers:empty{display:none}
+.recent-label{font-size:.75rem;color:var(--muted)}
+.recent-pill{font-size:.8rem;font-weight:600;color:var(--text);background:var(--sbg);border:1px solid var(--border);padding:4px 12px;border-radius:14px;cursor:pointer}
+.recent-pill:hover{background:var(--al);border-color:var(--accent);color:var(--accent)}
 /* 自動完成下拉開啟時，它的 box-shadow 是半透明的（本來就該是，陰影不該是實心），
    蓋在下方 .hint 提示框的第一行文字上時，陰影跟文字混成一團糊字（實測截圖可見）。
    下拉框本身的白底是不透明的沒問題，問題是陰影溢出的範圍剛好疊到提示框。下拉開著
@@ -104,6 +109,13 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75rem;font-weight:600;white-space:nowrap}
 .bl{background:#dcfce7;color:#15803d}.bf{background:#fef9c3;color:#854d0e}.bh{background:#fee2e2;color:#b91c1c}.bn{background:#f3f4f6;color:#6b7280}
 .vd{border-radius:10px;padding:16px 20px;margin-bottom:28px;border-left:4px solid}
+/* 查詢結果一路滾到底7-8段沒有分段導覽，想直接看買賣價位表的人每次都要滑過
+   全部內容。加一排可橫向捲動的錨點連結，跳到對應段落；內容不存在的段落
+   (例如美股沒有財務體質卡、ptRows為空時沒有買賣參考價位)直接不渲染對應連結。 */
+.jump-nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.jump-nav a{flex:none;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--al);padding:6px 14px;border-radius:20px;text-decoration:none;white-space:nowrap}
+.jump-nav a:hover{background:var(--accent);color:#fff}
+.sec,.sec-collapse{scroll-margin-top:16px}
 .vd.buy{border-color:var(--red);background:#fff1f2}
 .vd.hold{border-color:var(--yel);background:#fffbeb}
 .health-card{border-radius:8px;padding:16px}
@@ -112,7 +124,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .health-metric-label{font-size:.8rem;color:#666;margin-bottom:2px}
 .health-metric-value{font-size:1.4rem;font-weight:700;margin-bottom:2px;line-height:1.2}
 .health-metric-level{font-size:.75rem;color:#666}
-.health-metric-desc{font-size:.7rem;color:#999;margin-top:3px;line-height:1.3}
+.health-metric-desc{font-size:.75rem;color:var(--muted);margin-top:3px;line-height:1.3}
 .health-summary{margin-top:10px;padding:10px 12px;background:#f9fafb;border-radius:8px;border-left:3px solid}
 .health-summary-title{font-weight:700;margin-bottom:4px}
 .health-summary-desc{font-size:.8rem;color:#666;line-height:1.4}
@@ -184,14 +196,14 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
   .search-field{width:100%}
   .sbox input{min-width:100%;padding:12px 14px 12px 36px}
   .sbox button{width:100%;padding:12px 20px}
-  .hint{font-size:.7rem;padding:8px 10px;margin-bottom:16px}
+  .hint{font-size:.75rem;padding:8px 10px;margin-bottom:16px}
   .health-card{padding:12px}
   .health-grid{gap:6px}
   .health-metric{padding:8px}
   .health-metric-label{font-size:.75rem}
   .health-metric-value{font-size:1.15rem}
-  .health-metric-level{font-size:.7rem}
-  .health-metric-desc{font-size:.65rem}
+  .health-metric-level{font-size:.75rem}
+  .health-metric-desc{font-size:.75rem}
   .trend-chart-box{height:210px}
 }
 </style>
@@ -234,6 +246,7 @@ function switchTab(tab) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   switchTab(location.hash === '#report' ? 'report' : 'valuation');
+  renderRecentTickers();
 });
 
 // 下拉更新：僅在頁面捲到頂、且目前分頁有「可更新的內容」時才接手手勢，否則放行
@@ -315,6 +328,9 @@ function ptrRefreshTarget() {
     <ul id="results-list" role="listbox"></ul>
   </div>
 </div>
+
+<!-- ═══════════════ 最近查詢 ═══════════════ -->
+<div id="recent-tickers" class="recent-tickers"></div>
 
 <!-- ═══════════════ 使用提示 ═══════════════ -->
 <p class="hint">
@@ -1837,10 +1853,19 @@ function calcPriceTargets(price, m, tech, indKey) {
 // ── 綜合建議 ─────────────────────────────────────────────────────────────────
 function mkVerdict(price, vals, tech, indKey, indObj, m) {
   let bull=0, bear=0;
+  // 產業分類已經有信心度(ⓘ)揭露，但真正攸關決策的買賣verdict本身卻沒有對應的
+  // 「幾個模型同意」量化資訊——分開記錄估值模型與技術面訊號各自的多空計數，
+  // 之後直接寫進verdict內文，不要只给一句籠統的「多個模型顯示」。
+  const valBullModels = vals.filter(v=>v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'));
+  const valBearModels = vals.filter(v=>v.b.includes('偏高'));
   vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高'))bear++; });
-  if(tech.rsi<35)bull++; if(tech.rsi>70)bear++;
-  if(tech.macdBull)bull++; if(tech.macdBear)bear++;
-  if(tech.kd<25)bull++; if(tech.kd>80)bear++;
+  let techBull=0, techBear=0;
+  if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
+  if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
+  if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  const agreementNote = vals.length
+    ? `<strong>估值模型：${vals.length}個中${valBullModels.length}個偏低、${valBearModels.length}個偏高${techBull+techBear>0?`｜技術面：${techBull}個偏多訊號、${techBear}個偏空訊號`:''}</strong><br>`
+    : '';
   const lo=f(m['52lo']), hi=f(m['52hi']);
   const indName = indObj ? indObj.name : getIndustryParams(indKey).name;
 
@@ -1863,7 +1888,7 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
 
   if(bull>=2&&bull>bear) {
     const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`多個估值模型顯示股價低於合理價值，技術面亦出現超賣或反彈訊號。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值，技術面亦出現超賣或反彈訊號。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
   }
   if(bear>=2&&bear>bull) {
     // 列出實際觸發「偏高」的估值模型及其目標價，取代籠統的「多個估值模型顯示」，
@@ -1877,9 +1902,9 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
     const highGapNote = highGap !== null
       ? (highGap < 3 ? `現價已貼近52週高點（相差${f(highGap,1)}%），追高風險高。` : `現價距52週高點尚有${f(highGap,1)}%空間，留意追高風險。`)
       : '';
-    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${bearDetail}技術面亦有超買跡象，持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
+    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}技術面亦有超買跡象，持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
   }
-  return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
+  return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
 
 // ════════════════════════════════════════════════════════
@@ -27339,6 +27364,15 @@ async function go(){
 
 <div class="vd ${vd.t}"><div class="vdtit">${vd.ti}</div><div class="vdbod">${vd.bo}</div></div>
 
+<nav class="jump-nav" aria-label="跳到分段">
+  <a href="#sec-fundamentals">基本面數據</a>
+  ${financialTrend.some(ft => ft.eps && ft.eps.val !== null) || (latestFinancial && latestFinancial.roe !== null && latestFinancial.roe !== undefined && indKey!=='etf') ? '<a href="#sec-health">財務體質</a>' : ''}
+  <a href="#sec-model">估值模型試算</a>
+  ${ptRows.length ? '<a href="#sec-price">買賣參考價位</a>' : ''}
+  <a href="#sec-tech">技術指標</a>
+  <a href="#sec-chart">價格走勢圖</a>
+</nav>
+
 ${!isTW && !m.pe && !m.eps ? `
 <div class="warning-box" style="background:#fff8e1;border-left:4px solid #ff9800;padding:12px;margin-bottom:12px;border-radius:4px;">
   <div style="display:flex;align-items:flex-start;gap:10px;">
@@ -27351,7 +27385,7 @@ ${!isTW && !m.pe && !m.eps ? `
 </div>
 ` : ''}
 
-<div class="sec"><div class="st2">基本面數據</div><div class="grid">
+<div class="sec" id="sec-fundamentals"><div class="st2">基本面數據</div><div class="grid">
   ${((indKey==='etf'||!isTW)&&m.pe==null)?'':sc2('本益比 P/E', f(m.pe))}
   ${((indKey==='etf'||!isTW)&&m.pb==null)?'':sc2('股價淨值比 P/B', f(m.pb))}
   ${((indKey==='etf'||!isTW)&&m.divYield==null)?'':sc2('現金殖利率', m.divYield!=null?f(m.divYield,2)+'%':'N/A')}
@@ -27362,7 +27396,7 @@ ${!isTW && !m.pe && !m.eps ? `
   ${sc2('產業分類', indName+' ('+indResult.confidence+')')}
 </div></div>
 
-<details class="sec-collapse">
+<details class="sec-collapse" id="sec-health">
 <summary>📈 財務體質與歷史分析（展開查看）</summary>
 
 ${latestFinancial && latestFinancial.roe !== null && latestFinancial.roe !== undefined && indKey!=='etf' ? (() => {
@@ -27441,21 +27475,21 @@ ${indKey==='etf' && (m.totalAssets!=null||m.ytdReturn!=null||m.y3return!=null||m
 
 </details>
 
-<div class="sec"><div class="st2">估值模型試算（${indName}）</div><div style="overflow-x:auto">
+<div class="sec" id="sec-model"><div class="st2">估值模型試算（${indName}）</div><div style="overflow-x:auto">
 <table class="vt vt-model"><thead><tr><th>模型</th><th>說明</th><th>估算值</th><th>評估</th></tr></thead><tbody>
 ${vals.length?vals.map(v=>`<tr><td><strong>${v.m}</strong></td><td style="font-size:.8rem;color:var(--muted)">${v.d}</td><td><strong>${v.t}</strong></td><td>${v.b}</td></tr>`).join(''):`<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">${isOTC?'上櫃股財務資料目前無法透過公開API取得（P/E、EPS等顯示N/A屬正常）':indKey==='etf'?'ETF 不適用傳統企業估值模型，請參考技術面和費用率分析':'財務資料不足，無法計算'}</td></tr>`}
 </tbody></table></div>
 <p style="font-size:.75rem;color:var(--muted);margin-top:8px">⚠️ 模型均為簡化估算，請搭配多個模型綜合判斷，不構成投資建議。</p>
 </div>
 
-${ptRows.length?`<div class="sec"><div class="st2">📍 買賣參考價位</div><div style="overflow-x:auto">
+${ptRows.length?`<div class="sec" id="sec-price"><div class="st2">📍 買賣參考價位</div><div style="overflow-x:auto">
 <table class="vt vt-price"><thead><tr><th>類型</th><th>價格</th><th>參考說明</th></tr></thead><tbody>
 ${ptRows.map(r=>`<tr><td class="${r.cls}">${r.icon} ${r.label}</td><td><strong class="${r.cls}">${r.val}</strong></td><td style="font-size:.8rem;color:var(--muted)">${r.note}</td></tr>`).join('')}
 </tbody></table></div>
 <p style="font-size:.75rem;color:var(--muted);margin-top:8px">⚠️ 以上價位僅供參考，操作前請搭配完整研究判斷。</p>
 </div>`:''}
 
-<details class="sec-collapse">
+<details class="sec-collapse" id="sec-tech">
 <summary>📐 技術指標（10項，展開查看）</summary>
 <div class="sec"><div class="st2">技術指標</div><div class="tgrid">
   ${ma5v!=null?tc2('MA5（週線）',f(ma5v),price>ma5v?'▲ 股價在MA5之上':'▼ 跌破MA5（短線轉弱）',price>ma5v?'sb':'ss'):''}
@@ -27471,7 +27505,7 @@ ${ptRows.map(r=>`<tr><td class="${r.cls}">${r.icon} ${r.label}</td><td><strong c
 </div></div>
 </details>
 
-<div class="sec"><div class="st2">價格走勢圖（MA20 / MA60 / 成交量）</div>
+<div class="sec" id="sec-chart"><div class="st2">價格走勢圖（MA20 / MA60 / 成交量）</div>
 <div class="pb">
   <button class="pbtn" onclick="setPd(-1,this)">五日</button>
   <button class="pbtn" onclick="setPd(20,this)">1個月</button>
@@ -27505,6 +27539,8 @@ ${ptRows.map(r=>`<tr><td class="${r.cls}">${r.icon} ${r.label}</td><td><strong c
       setPd(-1,dailyBtn);
     }
 
+    saveRecentTicker(raw, m.name||ticker);
+
   } catch(e) {
     // 原本直接把e.message丟給使用者：程式內主動throw的訊息本來就是中文友善文案，
     // 但fetch失敗(TypeError: Failed to fetch)、逾時(AbortError)這類瀏覽器原生例外
@@ -27515,6 +27551,32 @@ ${ptRows.map(r=>`<tr><td class="${r.cls}">${r.icon} ${r.label}</td><td><strong c
   } finally {
     btn.disabled=false;
   }
+}
+
+// 最近查詢：這是給同一人重複使用的工具，但一直以來每次重開都要重打代號。
+// 存在localStorage，純前端無帳號系統，查完成功才記錄(錯誤的查詢不值得留)。
+const RECENT_KEY = 'stocktool_recent_tickers';
+function getRecentTickers() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveRecentTicker(code, name) {
+  if (!code) return;
+  try {
+    let list = getRecentTickers().filter(x => x.code !== code);
+    list.unshift({code, name: name || code});
+    list = list.slice(0, 8);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    renderRecentTickers();
+  } catch(e) { /* localStorage被封鎖(隱私模式等)就靜默放棄，不影響查詢本身 */ }
+}
+function renderRecentTickers() {
+  const el = document.getElementById('recent-tickers');
+  if (!el) return;
+  const list = getRecentTickers();
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<span class="recent-label">最近查詢：</span>' + list.map(x =>
+    `<button type="button" class="recent-pill" onclick="document.getElementById('ti').value='${x.code.replace(/'/g,"\\'")}';go()">${escapeHtml(x.name)}</button>`
+  ).join('');
 }
 
 function friendlyErrorMessage(e) {
@@ -27623,7 +27685,7 @@ function renderMarketReport(data) {
         <div style="flex:1;">
           <h2 style="margin:0;font-size:1.3rem;font-weight:800;color:#1a1a1a;">📊 每日財金報告</h2>
           <p style="margin:8px 0 0;color:#666;font-size:0.95rem;">${escapeHtml(data.date)}</p>
-          <p style="margin:4px 0 0;color:#999;font-size:0.85rem;">資料基準：${escapeHtml(data.basedOn)}</p>
+          <p style="margin:4px 0 0;color:#666;font-size:0.85rem;">資料基準：${escapeHtml(data.basedOn)}</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
           <div style="font-size:0.75rem;background:var(--al);color:var(--accent);font-weight:600;padding:8px 12px;border-radius:6px;">
@@ -27749,7 +27811,7 @@ function renderMarketReport(data) {
 }
 </script>
 
-<div style="text-align:center;font-size:.75rem;color:#999;padding:0 16px 20px">
+<div style="text-align:center;font-size:.75rem;color:#666;padding:0 16px 20px">
   台股：TWSE Open API｜美股/K線：Yahoo Finance｜支援台股、美股、ETF｜手機/平板/電腦均可使用
 </div>
 
