@@ -38,6 +38,7 @@ window.addEventListener('error', function(event) {
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js" integrity="sha512-Ibogzrxtf8eGSvoVawY26L8Hr0cpct7whyaei0R9/DBN/ZwlLbI3+rDYbBwu2u1FRQQQNy3s9Y0wLdlXaFwApQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@3.0.2/dist/chartjs-plugin-zoom.min.js" integrity="sha512-HkOp0HdQDs+lfdNxd2uW3AfOUEkZKYyiJj5gWWfGdSeAv+1QV2M8guy+SsiQL1vTfjoC/LINw+ANEfSIdz0vnw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{--bg:#fff;--text:#1a1a1a;--muted:#666;--border:#ddd;--accent:#2563eb;--al:#eff6ff;--green:#16a34a;--red:#dc2626;--yel:#d97706;--sbg:#f9fafb;--grad1:#2563eb;--grad2:#1d4ed8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26547,7 +26548,10 @@ function calcCompositeScore(latestFinancial, vals, tech, price, indKey) {
     techParts.push(clamp01to100(100 - (price - tech.bollL) / (tech.bollU - tech.bollL) * 100));
   }
   if (tech.ma60) techParts.push(clamp01to100(50 + (price - tech.ma60) / tech.ma60 * 500));
-  techParts.push(tech.macdBull ? 70 : tech.macdBear ? 30 : 50);
+  // 柱狀體佔股價比例連續內插，取代原本「翻紅70/翻綠30/其餘50」三桶判斷，
+  // 柱狀體越粗代表動能越強，分數該跟著強度走，不是只看顏色
+  if (tech.macdHist != null && price) techParts.push(clamp01to100(50 + (tech.macdHist/price)*2500));
+  else techParts.push(tech.macdBull ? 70 : tech.macdBear ? 30 : 50);
   const techScore = techParts.length ? techParts.reduce((a,b) => a+b, 0) / techParts.length : null;
 
   const weighted = [[fundaScore,0.40], [valScore,0.35], [techScore,0.25]].filter(([s]) => s != null);
@@ -26667,6 +26671,10 @@ function renderFinancialChart(financialData){
   });
 }
 
+// 兩指縮放/平移（不是瀏覽器整頁縮放）：只開pinch+拖曳平移，wheel滑鼠滾輪縮放關掉
+// 避免跟頁面捲動打架。走勢圖/K線圖跟下面成交量/MACD/KD子面板共用同一份設定。
+const ZOOM_OPTS = { pan:{enabled:true,mode:'x'}, zoom:{pinch:{enabled:true},wheel:{enabled:false},mode:'x'} };
+
 function renderChart(dates,prices,vols){
   const ctx=document.getElementById('pc').getContext('2d');
   if(chart)chart.destroy();
@@ -26679,7 +26687,7 @@ function renderChart(dates,prices,vols){
       {type:'line',label:'MA60',data:maLine(prices,60),borderColor:'#10b981',borderWidth:1.5,pointRadius:0,fill:false,tension:0,spanGaps:true}
     ]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw)}}},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw)}},zoom:ZOOM_OPTS},
       scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
     }
   });
@@ -26697,7 +26705,7 @@ function renderVolChartOnly(dates,vols){
       {label:'成交量',data:vols,backgroundColor:'rgba(100,116,139,0.45)'}
     ]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'成交量: '+fB(c.raw)}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'成交量: '+fB(c.raw)}},zoom:ZOOM_OPTS},
       scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:9},maxTicksLimit:3,callback:v=>v===0?'0':fB(v)}}}
     }
   });
@@ -26730,7 +26738,7 @@ function renderCandleChart(dates,opens,highs,lows,closes){
       plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>{
         if (c.dataset.type==='candlestick') { const p=c.raw; return ['開 '+f(p.o),'高 '+f(p.h),'低 '+f(p.l),'收 '+f(p.c)]; }
         return c.dataset.label+': '+f(c.raw.y);
-      }}}},
+      }}},zoom:ZOOM_OPTS},
       scales:{x:{type:'category',labels:dates,ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
     }
   });
@@ -26749,7 +26757,7 @@ function renderMacdChart(dates,dif,dea,hist){
       {type:'line',label:'零軸',data:Array(n).fill(0),borderColor:'#9ca3af',borderWidth:1,borderDash:[4,4],pointRadius:0}
     ]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw)}}},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw)}},zoom:ZOOM_OPTS},
       scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
     }
   });
@@ -26768,7 +26776,7 @@ function renderKdChart(dates,k,d){
       {type:'line',label:'超賣(20)',data:Array(n).fill(20),borderColor:'#16a34a',borderWidth:1,borderDash:[4,4],pointRadius:0}
     ]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw,1)}}},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw,1)}},zoom:ZOOM_OPTS},
       scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',min:0,max:100,ticks:{font:{size:10}}}}
     }
   });
@@ -27173,6 +27181,7 @@ async function go(){
       rsi: r14??50, ma20:ma20v, ma60:ma60v, ma240:ma240v,
       macdBull: mc?(mc.dif>0&&mc.hist>0):false,
       macdBear: mc?(mc.dif<0&&mc.hist<0):false,
+      macdHist: mc?mc.hist:null,
       kd: kdv?kdv.k:50,
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
