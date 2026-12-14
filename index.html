@@ -811,8 +811,8 @@ async function fetchViaProxies(url, {timeout = 8000, validate = null, tag = ''} 
 }
 
 async function yfFetch(sym) {
-  const url1 = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=2y`;
-  const url2 = `https://query2.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=2y`;
+  const url1 = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=5y`;
+  const url2 = `https://query2.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=5y`;
   const hdrs = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36','Accept':'application/json'};
   const isTW = sym.endsWith('.TW') || sym.endsWith('.TWO');
 
@@ -26743,7 +26743,11 @@ function aggregateOHLC(dates,opens,highs,lows,closes,vols,ts,mode){
   return {dates:outD,opens:outO,highs:outH,lows:outL,closes:outC,vols:outV};
 }
 function getCurrentAgg(){
-  return aggregateOHLC(AD,AO,AH,AL,AP,AV,AT,granularity);
+  const agg = aggregateOHLC(AD,AO,AH,AL,AP,AV,AT,granularity);
+  const N=300;
+  if (agg.dates.length<=N) return agg;
+  const s=agg.dates.length-N;
+  return {dates:agg.dates.slice(s),opens:agg.opens.slice(s),highs:agg.highs.slice(s),lows:agg.lows.slice(s),closes:agg.closes.slice(s),vols:agg.vols.slice(s)};
 }
 function renderCurrentPeriod(){
   const agg = getCurrentAgg();

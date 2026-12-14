@@ -19,9 +19,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: '缺少或無效的 code 參數（需為台股數字代號）' });
   }
 
-  // 抓兩年日K，跟原本 Yahoo Finance chart 的 range=2y 對齊，估價工具的歷史走勢圖才夠長
+  // 抓五年日K，跟 Yahoo Finance chart 的 range=5y 對齊，週/月線才有足夠根數可算MA60
   const to = new Date();
-  const from = new Date(to.getTime() - 730 * 24 * 60 * 60 * 1000);
+  const from = new Date(to.getTime() - 1825 * 24 * 60 * 60 * 1000);
   const fmt = d => d.toISOString().slice(0, 10);
 
   try {
