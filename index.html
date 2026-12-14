@@ -26430,13 +26430,28 @@ async function getFinancialData(code, isTW) {
 // 4 大核心指標評估函數
 // ════════════════════════════════════════════════════════
 
+// 連續分數用的線性內插：points依x由小到大排列，x落在兩點之間時內插，超出範圍取頭尾分數
+// （4大核心指標本來都是5個bucket斷崖判斷，ROE=20.1跟35分數一樣，19.9跟6也幾乎沒差，
+// 改成連續分數，文字等級/顏色不動，只是多一個精確數字給綜合評分用）
+function lerpScore(x, points) {
+  if (x <= points[0][0]) return points[0][1];
+  for (let i = 1; i < points.length; i++) {
+    if (x <= points[i][0]) {
+      const [x0,s0] = points[i-1], [x1,s1] = points[i];
+      return s0 + (x-x0)/(x1-x0)*(s1-s0);
+    }
+  }
+  return points[points.length-1][1];
+}
+
 // 1. ROE 評估（股神巴菲特最看重的指標）
 function evaluateROE(roe) {
-  if (roe > 20) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '超一流企業，長期投資首選' };
-  if (roe > 15) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '優質企業，值得關注' };
-  if (roe > 10) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '普通企業，中等水準' };
-  if (roe > 5) return { level: '🟡一般', color: '#eab308', score: 2, desc: '弱勢企業，需觀察' };
-  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '問題企業，應迴避' };
+  const contScore = lerpScore(roe, [[0,0],[5,25],[10,50],[15,75],[20,100]]);
+  if (roe > 20) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '超一流企業，長期投資首選', contScore };
+  if (roe > 15) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '優質企業，值得關注', contScore };
+  if (roe > 10) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '普通企業，中等水準', contScore };
+  if (roe > 5) return { level: '🟡一般', color: '#eab308', score: 2, desc: '弱勢企業，需觀察', contScore };
+  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '問題企業，應迴避', contScore };
 }
 
 // 低毛利、高週轉結構性產業：食品/零售/通路/餐旅本質上就是薄利多銷，
@@ -26449,12 +26464,13 @@ function evaluateOperatingMargin(margin, industry) {
   const t = LOW_MARGIN_INDUSTRIES.includes(industry)
     ? { great: 10, good: 7, ok: 4, avg: 2 }
     : { great: 20, good: 15, ok: 10, avg: 5 };
-  if (margin > t.great) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '本業盈利能力超強' };
-  if (margin > t.good) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '本業盈利能力很好' };
-  if (margin > t.ok) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '本業盈利能力尚可' };
-  if (margin > t.avg) return { level: '🟡一般', color: '#eab308', score: 2, desc: '本業盈利能力普通' };
-  if (margin > 0) return { level: '⚠️ 偏弱', color: '#f97316', score: 2, desc: '本業盈利能力較弱' };
-  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '本業無法盈利' };
+  const contScore = lerpScore(margin, [[0,0],[t.avg,25],[t.ok,50],[t.good,75],[t.great,100]]);
+  if (margin > t.great) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '本業盈利能力超強', contScore };
+  if (margin > t.good) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '本業盈利能力很好', contScore };
+  if (margin > t.ok) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '本業盈利能力尚可', contScore };
+  if (margin > t.avg) return { level: '🟡一般', color: '#eab308', score: 2, desc: '本業盈利能力普通', contScore };
+  if (margin > 0) return { level: '⚠️ 偏弱', color: '#f97316', score: 2, desc: '本業盈利能力較弱', contScore };
+  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '本業無法盈利', contScore };
 }
 
 // 3. 淨利率評估（最終獲利能力，數據永遠可算、不受淨損影響）
@@ -26462,12 +26478,13 @@ function evaluateNetMargin(margin, industry) {
   const t = LOW_MARGIN_INDUSTRIES.includes(industry)
     ? { great: 10, good: 7, ok: 4, avg: 2 }
     : { great: 20, good: 15, ok: 10, avg: 5 };
-  if (margin > t.great) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '獲利能力超強' };
-  if (margin > t.good) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '獲利能力很好' };
-  if (margin > t.ok) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '獲利能力尚可' };
-  if (margin > t.avg) return { level: '🟡一般', color: '#eab308', score: 2, desc: '獲利能力普通' };
-  if (margin > 0) return { level: '⚠️ 偏弱', color: '#f97316', score: 2, desc: '獲利能力較弱' };
-  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '本期淨損，體質堪憂' };
+  const contScore = lerpScore(margin, [[0,0],[t.avg,25],[t.ok,50],[t.good,75],[t.great,100]]);
+  if (margin > t.great) return { level: '🌟傑出', color: '#10b981', score: 5, desc: '獲利能力超強', contScore };
+  if (margin > t.good) return { level: '🟢優秀', color: '#16a34a', score: 4, desc: '獲利能力很好', contScore };
+  if (margin > t.ok) return { level: '🔵良好', color: '#3b82f6', score: 3, desc: '獲利能力尚可', contScore };
+  if (margin > t.avg) return { level: '🟡一般', color: '#eab308', score: 2, desc: '獲利能力普通', contScore };
+  if (margin > 0) return { level: '⚠️ 偏弱', color: '#f97316', score: 2, desc: '獲利能力較弱', contScore };
+  return { level: '🔴警告', color: '#ef4444', score: 1, desc: '本期淨損，體質堪憂', contScore };
 }
 
 // 4. 負債比率評估（財務風險評估）
@@ -26478,26 +26495,29 @@ function evaluateDebtRatio(ratio, industry = 'general') {
     thresholds = { safe: 80, warning: 90 };
   }
 
-  if (ratio < 30) return { level: '🌟非常健康', color: '#10b981', score: 5, desc: '財務結構極強' };
-  if (ratio < thresholds.safe) return { level: '🟢健康', color: '#16a34a', score: 4, desc: '財務結構良好' };
-  if (ratio < thresholds.warning) return { level: '🔵可接受', color: '#3b82f6', score: 3, desc: '財務結構一般' };
-  if (ratio < 90) return { level: '⚠️ 需注意', color: '#f97316', score: 2, desc: '負債較高，需監控' };
-  return { level: '🔴高風險', color: '#ef4444', score: 1, desc: '負債過高，風險大' };
+  // 負債比越低越好，分數方向跟比率相反
+  const contScore = lerpScore(ratio, [[0,100],[30,80],[thresholds.safe,60],[thresholds.warning,40],[thresholds.warning+20,20],[thresholds.warning+80,0]]);
+  if (ratio < 30) return { level: '🌟非常健康', color: '#10b981', score: 5, desc: '財務結構極強', contScore };
+  if (ratio < thresholds.safe) return { level: '🟢健康', color: '#16a34a', score: 4, desc: '財務結構良好', contScore };
+  if (ratio < thresholds.warning) return { level: '🔵可接受', color: '#3b82f6', score: 3, desc: '財務結構一般', contScore };
+  if (ratio < 90) return { level: '⚠️ 需注意', color: '#f97316', score: 2, desc: '負債較高，需監控', contScore };
+  return { level: '🔴高風險', color: '#ef4444', score: 1, desc: '負債過高，風險大', contScore };
 }
 
-// 綜合評分函數
+// 綜合評分函數（原本用4個bucket斷崖分數(1~5)平均，星等邊界會因為斷崖產生跳變；
+// 改用連續分數(0~100)平均，邊界門檻等比例換算：(x-1)/4*100 → 87.5/62.5/37.5/12.5）
 function calculateHealthScore(roe, operatingMargin, netMargin, debtRatio, industry) {
-  const roeScore = evaluateROE(roe).score;
-  const opMarginScore = evaluateOperatingMargin(operatingMargin, industry).score;
-  const netMarginScore = evaluateNetMargin(netMargin, industry).score;
-  const debtScore = evaluateDebtRatio(debtRatio, industry).score;
+  const roeScore = evaluateROE(roe).contScore;
+  const opMarginScore = evaluateOperatingMargin(operatingMargin, industry).contScore;
+  const netMarginScore = evaluateNetMargin(netMargin, industry).contScore;
+  const debtScore = evaluateDebtRatio(debtRatio, industry).contScore;
 
   const avgScore = (roeScore + opMarginScore + netMarginScore + debtScore) / 4;
 
-  if (avgScore >= 4.5) return { level: '★★★★★ 一流企業', color: '#10b981' };
-  if (avgScore >= 3.5) return { level: '★★★★ 優質企業', color: '#16a34a' };
-  if (avgScore >= 2.5) return { level: '★★★ 普通企業', color: '#3b82f6' };
-  if (avgScore >= 1.5) return { level: '★★ 問題企業', color: '#eab308' };
+  if (avgScore >= 87.5) return { level: '★★★★★ 一流企業', color: '#10b981' };
+  if (avgScore >= 62.5) return { level: '★★★★ 優質企業', color: '#16a34a' };
+  if (avgScore >= 37.5) return { level: '★★★ 普通企業', color: '#3b82f6' };
+  if (avgScore >= 12.5) return { level: '★★ 問題企業', color: '#eab308' };
 
   return { level: '★ 風險企業', color: '#ef4444' };
 }
@@ -26508,11 +26528,11 @@ function calculateHealthScore(roe, operatingMargin, netMargin, debtRatio, indust
 function calcCompositeScore(latestFinancial, vals, tech, price, indKey) {
   let fundaScore = null;
   if (latestFinancial && latestFinancial.roe !== null && latestFinancial.roe !== undefined) {
-    const roeS = evaluateROE(latestFinancial.roe).score;
-    const opS = evaluateOperatingMargin(latestFinancial.operatingMargin || 0, indKey).score;
-    const nmS = evaluateNetMargin(latestFinancial.netMargin || 0, indKey).score;
-    const drS = evaluateDebtRatio(latestFinancial.debtRatio || 0, indKey).score;
-    fundaScore = (roeS + opS + nmS + drS - 4) / 16 * 100; // 4項1~5分平均 → 0~100
+    const roeS = evaluateROE(latestFinancial.roe).contScore;
+    const opS = evaluateOperatingMargin(latestFinancial.operatingMargin || 0, indKey).contScore;
+    const nmS = evaluateNetMargin(latestFinancial.netMargin || 0, indKey).contScore;
+    const drS = evaluateDebtRatio(latestFinancial.debtRatio || 0, indKey).contScore;
+    fundaScore = (roeS + opS + nmS + drS) / 4;
   }
 
   const scoredVals = vals.filter(v => v.score != null);
