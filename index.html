@@ -26795,6 +26795,15 @@ function setGranularity(g){
   document.getElementById('granDay').classList.toggle('active', g==='day');
   document.getElementById('granWeek').classList.toggle('active', g==='week');
   document.getElementById('granMonth').classList.toggle('active', g==='month');
+
+  // 週/月線聚合後根數會比原始天數少很多（約1/5、1/20），期間選太短聚合完
+  // 剩沒幾根，均線（尤其MA60）常常畫不出來。切到週/月時若目前期間不夠長，
+  // 自動跳去足夠長的期間；切回日線則不動，保留使用者原本選的期間。
+  const minPd = g==='week' ? 250 : g==='month' ? 9999 : null;
+  if (minPd!=null && curPd < minPd) {
+    const btn = document.querySelector(`button[onclick="setPd(${minPd},this)"]`);
+    if (btn) { if(apb) apb.classList.remove('active'); btn.classList.add('active'); apb=btn; curPd=minPd; }
+  }
   renderCurrentPeriod();
 }
 function setChartMode(mode){
