@@ -177,6 +177,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .pt-neu{color:var(--muted)}
 .pt-nearest{background:var(--al)}
 .pt-nearest-tag{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);padding:1px 6px;border-radius:10px;vertical-align:middle}
+.pt-note{font-size:.72rem;font-weight:400;color:var(--muted);margin-top:2px}
 /* 財金報告分頁原本整段用inline style手刻白色卡片，border-radius是12px，
    跟估值分頁.card/.health-metric的8px不一致、且會隨每次編輯各自漂移，統一成一個class */
 .report-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:20px}
@@ -27321,8 +27322,8 @@ ${vals.length?vals.map(v=>`<tr><td><strong>${v.m}</strong></td><td style="font-s
 </div>
 
 ${ptRows.length?`<div class="sec" id="sec-price"><div class="st2">📍 買賣參考價位</div><div style="overflow-x:auto">
-<table class="vt vt-price"><thead><tr><th>類型</th><th>價格</th><th>參考說明</th></tr></thead><tbody>
-${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">${r.icon} ${r.label}${r.nearest?' <span class="pt-nearest-tag">最接近現價</span>':''}</td><td><strong class="${r.cls}">${r.val}</strong></td><td style="font-size:.8rem;color:var(--muted)">${r.note}</td></tr>`).join('')}
+<table class="vt vt-price"><thead><tr><th>類型</th><th>價格</th></tr></thead><tbody>
+${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">${r.icon} ${r.label}${r.nearest?' <span class="pt-nearest-tag">最接近現價</span>':''}<div class="pt-note">${r.note}</div></td><td><strong class="${r.cls}">${r.val}</strong></td></tr>`).join('')}
 </tbody></table></div>
 <p style="font-size:.75rem;color:var(--muted);margin-top:8px">⚠️ 以上價位僅供參考，操作前請搭配完整研究判斷。</p>
 </div>`:''}
