@@ -1736,6 +1736,41 @@ function emaVal(a,n){ const c=a.filter(v=>v!=null); if(c.length<n)return null; c
 function rsiVal(a,n=14){ const c=a.filter(v=>v!=null); if(c.length<n+1)return null; let g=0,l=0; for(let i=c.length-n;i<c.length;i++){const d=c[i]-c[i-1];if(d>0)g+=d;else l-=d;} return 100-100/(1+(g/(l||1e-9))); }
 function macdVal(a){ const c=a.filter(v=>v!=null); if(c.length<35)return null; const st=Math.max(0,c.length-70); const difs=[]; for(let i=st;i<c.length;i++){const sub=c.slice(0,i+1);const e12=emaVal(sub,12),e26=emaVal(sub,26);if(e12&&e26)difs.push(e12-e26);} if(difs.length<9)return null; const dif=difs[difs.length-1],dea=emaVal(difs,9); return{dif,dea,hist:dif-(dea||0)}; }
 function kdVal(hi,lo,cl,n=9){ const h=hi.filter(v=>v!=null).slice(-n),l=lo.filter(v=>v!=null).slice(-n),last=cl.filter(v=>v!=null).slice(-1)[0]; const hh=Math.max(...h),ll=Math.min(...l); const rsv=hh===ll?50:(last-ll)/(hh-ll)*100; return{k:rsv*(2/3)+50*(1/3),d:rsv*(2/9)+50*(7/9)}; }
+
+// 整段時間序列版本（畫圖用）：emaVal/macdVal/kdVal只算最新一筆快照，
+// 圖表需要每一天的值才能畫線，另外寫，不動原本卡片用的函式。
+function emaSeries(a,n){
+  const out=new Array(a.length).fill(null);
+  let start=0; while(start<a.length && a[start]==null) start++;
+  if(a.length-start<n) return out;
+  const k=2/(n+1);
+  let sum=0; for(let i=start;i<start+n;i++) sum+=a[i];
+  let e=sum/n; out[start+n-1]=e;
+  for(let i=start+n;i<a.length;i++){ e=a[i]*k+e*(1-k); out[i]=e; }
+  return out;
+}
+function macdSeries(closes){
+  const e12=emaSeries(closes,12), e26=emaSeries(closes,26);
+  const dif=closes.map((_,i)=>(e12[i]!=null&&e26[i]!=null)?e12[i]-e26[i]:null);
+  const dea=emaSeries(dif,9);
+  const hist=closes.map((_,i)=>(dif[i]!=null&&dea[i]!=null)?dif[i]-dea[i]:null);
+  return {dif,dea,hist};
+}
+function kdSeries(highs,lows,closes,n=9){
+  const len=closes.length;
+  const kArr=new Array(len).fill(null), dArr=new Array(len).fill(null);
+  let k=50,d=50;
+  for(let i=n-1;i<len;i++){
+    const h=highs.slice(i-n+1,i+1).filter(v=>v!=null), l=lows.slice(i-n+1,i+1).filter(v=>v!=null);
+    if(h.length<n || l.length<n || closes[i]==null) continue;
+    const hh=Math.max(...h), ll=Math.min(...l);
+    const rsv=hh===ll?50:(closes[i]-ll)/(hh-ll)*100;
+    k=k*(2/3)+rsv*(1/3);
+    d=d*(2/3)+k*(1/3);
+    kArr[i]=k; dArr[i]=d;
+  }
+  return {k:kArr,d:dArr};
+}
 function bollVal(a,n=20){ const c=a.filter(v=>v!=null); if(c.length<n)return null; const sl=c.slice(-n),mid=sl.reduce((s,v)=>s+v,0)/n,std=Math.sqrt(sl.reduce((s,v)=>s+(v-mid)**2,0)/n); return{upper:mid+2*std,mid,lower:mid-2*std,bw:(4*std)/mid}; }
 
 // ════════════════════════════════════════════════════════
@@ -26512,6 +26547,7 @@ function calcFinancialTrend(data) {
 // ════════════════════════════════════════════════════════
 let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[];let apb=null;let curPd=-1,chartMode='line';
 let ptTargetV=null, ptStopV=null;
+let macdChart=null, kdChart=null, AMacdDif=[], AMacdDea=[], AMacdHist=[], AKdK=[], AKdD=[];
 let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
 function renderFinancialChart(financialData){
   if (!financialData || financialData.length === 0) return;
@@ -26644,6 +26680,45 @@ function renderCandleChart(dates,opens,highs,lows,closes){
     }
   });
 }
+
+function renderMacdChart(dates,dif,dea,hist){
+  const ctx=document.getElementById('pmacd');
+  if(!ctx) return;
+  if(macdChart) macdChart.destroy();
+  const n=dates.length;
+  macdChart=new Chart(ctx.getContext('2d'),{
+    data:{labels:dates,datasets:[
+      {type:'bar',label:'柱狀(DIF-DEA)',data:hist,backgroundColor:hist.map(v=>v==null?'rgba(0,0,0,0)':(v>=0?'rgba(220,38,38,0.6)':'rgba(22,163,74,0.6)'))},
+      {type:'line',label:'DIF',data:dif,borderColor:'#2563eb',borderWidth:1.5,pointRadius:0,tension:0,spanGaps:true},
+      {type:'line',label:'DEA',data:dea,borderColor:'#f59e0b',borderWidth:1.5,pointRadius:0,tension:0,spanGaps:true},
+      {type:'line',label:'零軸',data:Array(n).fill(0),borderColor:'#9ca3af',borderWidth:1,borderDash:[4,4],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw)}}},
+      scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
+    }
+  });
+}
+
+function renderKdChart(dates,k,d){
+  const n=dates.length;
+  const ctx=document.getElementById('pkd');
+  if(!ctx) return;
+  if(kdChart) kdChart.destroy();
+  kdChart=new Chart(ctx.getContext('2d'),{
+    data:{labels:dates,datasets:[
+      {type:'line',label:'K',data:k,borderColor:'#2563eb',borderWidth:1.5,pointRadius:0,tension:0,spanGaps:true},
+      {type:'line',label:'D',data:d,borderColor:'#f59e0b',borderWidth:1.5,pointRadius:0,tension:0,spanGaps:true},
+      {type:'line',label:'超買(80)',data:Array(n).fill(80),borderColor:'#dc2626',borderWidth:1,borderDash:[4,4],pointRadius:0},
+      {type:'line',label:'超賣(20)',data:Array(n).fill(20),borderColor:'#16a34a',borderWidth:1,borderDash:[4,4],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+f(c.raw,1)}}},
+      scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',min:0,max:100,ticks:{font:{size:10}}}}
+    }
+  });
+}
+
 function setPd(n,b){
   if(apb)apb.classList.remove('active');
   b.classList.add('active');
@@ -26666,6 +26741,8 @@ function renderCurrentPeriod(){
     renderCandleChart(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s));
   }
   renderVolChartOnly(AD.slice(s),AV.slice(s));
+  renderMacdChart(AD.slice(s),AMacdDif.slice(s),AMacdDea.slice(s),AMacdHist.slice(s));
+  renderKdChart(AD.slice(s),AKdK.slice(s),AKdD.slice(s));
 }
 function setChartMode(mode){
   chartMode = mode;
@@ -26786,6 +26863,12 @@ async function go(){
     AL=idx.map(i=>lows[i]||closes[i]);
     AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
+
+    // MACD/KD整段序列（畫圖用，算一次存起來，切換天期時直接slice不用重算）
+    const macdS = macdSeries(AP);
+    AMacdDif = macdS.dif; AMacdDea = macdS.dea; AMacdHist = macdS.hist;
+    const kdS = kdSeries(AH, AL, AP);
+    AKdK = kdS.k; AKdD = kdS.d;
 
     // 52週高低：chartResult本來就有2年K線(AH/AL)，不用再多打一次Yahoo quoteSummary
     // 去要這兩個數字——之前完全沒接本地資料，台股(走Fugle)永遠拿不到，只能靠
@@ -27250,6 +27333,12 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
 <div class="cw"><canvas id="pc"></canvas><canvas id="pck" style="display:none"></canvas></div>
 <div class="cw-vol"><canvas id="pcv"></canvas></div>
 <p id="chartCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）</p>
+<details id="sec-macdkd"><summary>📉 MACD / KD 指標圖（展開查看）</summary>
+<div class="trend-chart-box" style="height:200px;margin-top:10px"><canvas id="pmacd"></canvas></div>
+<p class="term-help">柱狀由綠轉紅、DIF由下往上穿越DEA通常是轉強訊號；零軸之上為多頭、之下為空頭</p>
+<div class="trend-chart-box" style="height:200px"><canvas id="pkd"></canvas></div>
+<p class="term-help">K、D在80以上為超買、20以下為超賣；K由下往上穿越D為黃金交叉，反之為死亡交叉</p>
+</details>
 </div>
 
 <hr class="divhr">
