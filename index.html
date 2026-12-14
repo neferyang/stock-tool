@@ -1792,8 +1792,10 @@ const fp = (n,d=1) => {try{if(n==null||isNaN(n)||!isFinite(n))return'N/A';return
 function fB(n){if(!n||isNaN(n))return'N/A';const a=Math.abs(n);if(a>=1e12)return(n/1e12).toFixed(2)+' T';if(a>=1e9)return(n/1e9).toFixed(2)+' B';if(a>=1e6)return(n/1e6).toFixed(2)+' M';return n.toFixed(0);}
 function bdg(est,cur){ if(est==='N/A'||!cur||isNaN(parseFloat(est)))return'<span class="badge bn">資料不足</span>'; const r=cur/parseFloat(est); if(r<0.88)return'<span class="badge bl">偏低 ✓</span>'; if(r>1.15)return'<span class="badge bh">偏高 !</span>'; return'<span class="badge bf">合理</span>'; }
 function clamp01to100(x){ return Math.max(0, Math.min(100, x)); }
-// 目標價vs現價的連續分數：目標價越高於現價＝越低估＝分數越高，50分=目標價等於現價，給綜合評分用
-function tgtScore(tgt, price){ return clamp01to100(50 + (tgt-price)/price*150); }
+// 目標價vs現價的連續分數：原本用固定±33%當0~100的滿分範圍，跟bdg()判斷badge用的
+// ±12%/15%門檻對不起來，會出現「badge已經喊偏高!，但分數只掉到40分」的不一致。
+// 改成直接用bdg()的r=price/tgt門檻(0.88低估✓/1.15偏高!)當內插兩端點，跟badge同一把尺。
+function tgtScore(tgt, price){ if(!tgt||tgt<=0||!price) return 50; const r=price/tgt; return lerpScore(r, [[0.88,100],[1.15,0]]); }
 
 function calcVals(price, m, indKey, indObj) {
   const pe = m.pe, pb = m.pb, div = m.div, divYield = m.divYield;
