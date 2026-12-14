@@ -37,6 +37,7 @@ window.addEventListener('error', function(event) {
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js" integrity="sha512-Ibogzrxtf8eGSvoVawY26L8Hr0cpct7whyaei0R9/DBN/ZwlLbI3+rDYbBwu2u1FRQQQNy3s9Y0wLdlXaFwApQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{--bg:#fff;--text:#1a1a1a;--muted:#666;--border:#ddd;--accent:#2563eb;--al:#eff6ff;--green:#16a34a;--red:#dc2626;--yel:#d97706;--sbg:#f9fafb;--grad1:#2563eb;--grad2:#1d4ed8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -140,6 +141,10 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .health-summary-title{font-weight:700;margin-bottom:4px}
 .health-summary-desc{font-size:.8rem;color:#666;line-height:1.4}
 .trend-chart-box{position:relative;height:320px;margin-bottom:24px;background:#f9fafb;border-radius:12px;padding:12px;border:1px solid var(--border)}
+.ohlc-header{font-size:.8rem;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.ohlc-header b{color:var(--text)}
+.ohlc-header .chg-up{color:var(--red);font-weight:700}
+.ohlc-header .chg-down{color:var(--green);font-weight:700}
 .vd.sell{border-color:var(--green);background:#f0fdf4}
 .vdtit{font-weight:700;font-size:1.1rem;margin-bottom:6px}.vdbod{font-size:.875rem;line-height:1.8}
 .major-news-alert{margin-top:8px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;font-weight:700;color:#9a3412}
@@ -26505,17 +26510,16 @@ function calcFinancialTrend(data) {
 // ════════════════════════════════════════════════════════
 // 走勢圖
 // ════════════════════════════════════════════════════════
-let chart=null, chartVol=null, AD=[], AP=[], AV=[];let apb=null;
-let fchart=null, fchart2=null; // 財報圖表（EPS / ROE+淨利率，拆兩張圖避免雙軸）
+let chart=null, chartVol=null, AD=[], AP=[], AV=[], AO=[], AH=[], AL=[];let apb=null;let curPd=-1,chartMode='line';
+let ptTargetV=null, ptStopV=null;
+let fchart=null; // 財報圖表（EPS 左軸、ROE%/淨利率% 右軸，雙軸合併顯示）
 function renderFinancialChart(financialData){
   if (!financialData || financialData.length === 0) return;
 
   const ctx = document.getElementById('fc');
-  const ctx2 = document.getElementById('fc2');
-  if (!ctx || !ctx2) return;
+  if (!ctx) return;
 
   if(fchart) fchart.destroy();
-  if(fchart2) fchart2.destroy();
 
   // 準備數據（從新到舊反轉為舊到新）
   const data = [...financialData].reverse();
@@ -26529,86 +26533,52 @@ function renderFinancialChart(financialData){
   const estimatePointRadius = (c) => (data[c.dataIndex] && data[c.dataIndex].isEstimate) ? 6 : 3;
   const estimateSegmentDash = (c) => (data[c.p1DataIndex] && data[c.p1DataIndex].isEstimate) ? [6, 4] : undefined;
 
-  const commonOpts = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {mode: 'index', intersect: false},
-    plugins: {
-      legend: { labels: { boxWidth: 12, font: {size: 11}, usePointStyle: true }, position: 'top' }
-    },
-    scales: {
-      x: { ticks: {font: {size: 10}}, grid: {display: true, drawBorder: false, color: 'rgba(0,0,0,0.05)'} }
-    }
-  };
-
-  // EPS（絕對值，與下方%指標單位不同，拆成獨立圖表避免雙軸製造假相關）
   fchart = new Chart(ctx.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [{
-        label: 'EPS',
-        data: eps,
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37,99,235,0.1)',
-        borderWidth: 2,
-        fill: true,
-        tension: 0.4,
-        pointStyle: estimatePointStyle,
-        pointRadius: estimatePointRadius,
-        segment: { borderDash: estimateSegmentDash }
-      }]
-    },
-    options: {
-      ...commonOpts,
-      plugins: {
-        ...commonOpts.plugins,
-        tooltip: { callbacks: { label: (ctx) => {
-          const v = ctx.parsed.y;
-          return 'EPS: ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(2):v));
-        } } }
-      },
-      scales: { ...commonOpts.scales, y: { title: {display:true,text:'EPS',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(37,99,235,0.1)'} } }
-    }
-  });
-
-  // ROE% / 淨利率%：同為百分比單位，共用單一y軸不算雙軸違規
-  fchart2 = new Chart(ctx2.getContext('2d'), {
     type: 'line',
     data: {
       labels: years,
       datasets: [
         {
+          label: 'EPS', data: eps, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)',
+          borderWidth: 2, fill: true, tension: 0.4, yAxisID: 'y',
+          pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
+        },
+        {
           label: 'ROE %', data: roe, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.05)',
-          borderWidth: 2, fill: false, tension: 0.4,
+          borderWidth: 2, fill: false, tension: 0.4, yAxisID: 'y1',
           pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
         },
         {
           label: '淨利率 %', data: margin, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.05)',
-          borderWidth: 2, fill: false, tension: 0.4,
+          borderWidth: 2, fill: false, tension: 0.4, yAxisID: 'y1',
           pointStyle: estimatePointStyle, pointRadius: estimatePointRadius, segment: { borderDash: estimateSegmentDash }
         }
       ]
     },
     options: {
-      ...commonOpts,
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {mode: 'index', intersect: false},
       plugins: {
-        ...commonOpts.plugins,
+        legend: { labels: { boxWidth: 12, font: {size: 11}, usePointStyle: true }, position: 'top' },
         tooltip: { callbacks: { label: (ctx) => {
           const v = ctx.parsed.y;
-          return (ctx.dataset.label||'') + ': ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(1):v)) + '%';
+          const isPct = ctx.dataset.yAxisID === 'y1';
+          return (ctx.dataset.label||'') + ': ' + (v==null ? 'N/A' : (typeof v==='number'?v.toFixed(isPct?1:2):v)) + (isPct?'%':'');
         } } }
       },
-      scales: { ...commonOpts.scales, y: { title: {display:true,text:'比率 (%)',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(0,0,0,0.05)'} } }
+      scales: {
+        x: { ticks: {font: {size: 10}}, grid: {display: true, drawBorder: false, color: 'rgba(0,0,0,0.05)'} },
+        y: { position: 'left', title: {display:true,text:'EPS',font:{size:10}}, ticks: {font: {size: 10}}, grid: {color: 'rgba(37,99,235,0.1)'} },
+        y1: { position: 'right', title: {display:true,text:'比率 (%)',font:{size:10}}, ticks: {font: {size: 10}}, grid: {drawOnChartArea: false} }
+      }
     }
   });
 }
 
 function renderChart(dates,prices,vols){
   const ctx=document.getElementById('pc').getContext('2d');
-  const ctxVol=document.getElementById('pcv').getContext('2d');
   if(chart)chart.destroy();
-  if(chartVol)chartVol.destroy();
 
   // 價格 + MA20 + MA60：同為股價單位，共用單一y軸
   chart=new Chart(ctx,{
@@ -26622,9 +26592,14 @@ function renderChart(dates,prices,vols){
       scales:{x:{ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
     }
   });
+}
 
-  // 成交量：與股價單位、量級都不同，拆成獨立座標軸圖表（共用x軸刻度），
-  // 不跟價格疊在同一張圖裡用雙y軸硬湊視覺對齊（那樣的對齊是任意的，會暗示不存在的相關性）
+// 成交量：與股價/K線單位、量級都不同，拆成獨立座標軸圖表（共用x軸刻度），
+// 不跟價格疊在同一張圖裡用雙y軸硬湊視覺對齊（那樣的對齊是任意的，會暗示不存在的相關性）。
+// 走勢線/K線切換共用這張圖，不用各自重複畫一次。
+function renderVolChartOnly(dates,vols){
+  const ctxVol=document.getElementById('pcv').getContext('2d');
+  if(chartVol)chartVol.destroy();
   chartVol=new Chart(ctxVol,{
     type:'bar',
     data:{labels:dates,datasets:[
@@ -26636,22 +26611,84 @@ function renderChart(dates,prices,vols){
     }
   });
 }
+
+let candleChart=null;
+function renderCandleChart(dates,opens,highs,lows,closes){
+  const ctx=document.getElementById('pck');
+  if(!ctx) return;
+  if(candleChart) candleChart.destroy();
+  const n=dates.length;
+  const ohlc=dates.map((d,i)=>({x:i,o:opens[i],h:highs[i],l:lows[i],c:closes[i]}));
+  const toXY=arr=>arr.map((v,i)=>({x:i,y:v}));
+  const datasets=[
+    {type:'candlestick',label:'K線',data:ohlc,
+      color:{up:'#dc2626',down:'#16a34a',unchanged:'#9ca3af'},
+      borderColor:{up:'#dc2626',down:'#16a34a',unchanged:'#9ca3af'}},
+    {type:'line',label:'5MA',data:toXY(maLine(closes,5)),borderColor:'#2563eb',borderWidth:1.3,pointRadius:0,tension:0,spanGaps:true},
+    {type:'line',label:'月線(MA20)',data:toXY(maLine(closes,20)),borderColor:'#1e3a8a',borderWidth:1.3,pointRadius:0,tension:0,spanGaps:true},
+    {type:'line',label:'季線(MA60)',data:toXY(maLine(closes,60)),borderColor:'#7c3aed',borderWidth:1.3,pointRadius:0,tension:0,spanGaps:true}
+  ];
+  // 目標/停損虛線：重用價位參考表已算好的「最接近現價」上下兩檔，不另外問使用者
+  if (ptTargetV!=null) datasets.push({type:'line',label:'目標 '+f(ptTargetV),data:toXY(Array(n).fill(ptTargetV)),borderColor:'#dc2626',borderWidth:1.3,borderDash:[6,4],pointRadius:0});
+  if (ptStopV!=null) datasets.push({type:'line',label:'停損 '+f(ptStopV),data:toXY(Array(n).fill(ptStopV)),borderColor:'#16a34a',borderWidth:1.3,borderDash:[6,4],pointRadius:0});
+
+  candleChart=new Chart(ctx.getContext('2d'),{
+    type:'candlestick', // 混合圖表若不設頂層type，candlestick資料集的parsing設定解析會出錯（o/h/l/c被誤判成y欄位，Y軸範圍塌縮成0~1）
+    data:{labels:dates,datasets},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:c=>{
+        if (c.dataset.type==='candlestick') { const p=c.raw; return ['開 '+f(p.o),'高 '+f(p.h),'低 '+f(p.l),'收 '+f(p.c)]; }
+        return c.dataset.label+': '+f(c.raw.y);
+      }}}},
+      scales:{x:{type:'category',labels:dates,ticks:{maxTicksLimit:8,font:{size:10}},grid:{display:false}},y:{position:'left',ticks:{font:{size:10}}}}
+    }
+  });
+}
 function setPd(n,b){
   if(apb)apb.classList.remove('active');
   b.classList.add('active');
   apb=b;
+  curPd=n;
 
   // 當日走勢提示：Yahoo Finance 無分鐘線數據
   // 當日按鈕選中時顯示 5 日走勢作為替代
-  const s = (n === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - n);
-
-  // 若當日模式，添加提示
   if(n === -1 && AD.length > 0) {
-    const tooltip = `ⓘ 無分鐘線數據，顯示 5 日走勢`;
-    console.log(tooltip);
+    console.log('ⓘ 無分鐘線數據，顯示 5 日走勢');
   }
 
-  renderChart(AD.slice(s),AP.slice(s),AV.slice(s));
+  renderCurrentPeriod();
+}
+function renderCurrentPeriod(){
+  const s = (curPd === -1) ? Math.max(0, AP.length - 5) : Math.max(0, AP.length - curPd);
+  if (chartMode === 'line') {
+    renderChart(AD.slice(s),AP.slice(s),AV.slice(s));
+  } else {
+    renderCandleChart(AD.slice(s),AO.slice(s),AH.slice(s),AL.slice(s),AP.slice(s));
+  }
+  renderVolChartOnly(AD.slice(s),AV.slice(s));
+}
+function setChartMode(mode){
+  chartMode = mode;
+  document.getElementById('modeLine').classList.toggle('active', mode==='line');
+  document.getElementById('modeCandle').classList.toggle('active', mode==='candle');
+  document.getElementById('pc').style.display = mode==='line' ? 'block' : 'none';
+  document.getElementById('pck').style.display = mode==='candle' ? 'block' : 'none';
+  document.getElementById('chartCaption').textContent = mode==='line'
+    ? '藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）'
+    : '紅漲／綠跌｜藍=5MA｜深藍=月線(MA20)｜紫=季線(MA60)｜虛線=最接近現價的壓力(紅)/支撐(綠)｜下圖灰柱=成交量';
+  renderCurrentPeriod();
+}
+function renderOhlcHeader(){
+  const el = document.getElementById('ohlcHeader');
+  if (!el || AP.length===0) return;
+  const i = AP.length-1;
+  const prevClose = AP.length>1 ? AP[i-1] : AP[i];
+  const chg = AP[i]-prevClose;
+  const chgPct = prevClose ? (chg/prevClose*100) : 0;
+  const cls = chg>0?'chg-up':chg<0?'chg-down':'';
+  el.innerHTML = `<span>${AD[i]}</span><span>開 <b>${f(AO[i])}</b></span><span>高 <b>${f(AH[i])}</b></span>`
+    + `<span>低 <b>${f(AL[i])}</b></span><span>收 <b>${f(AP[i])}</b> <span class="${cls}">${chg>=0?'+':''}${f(chgPct,2)}%</span></span>`
+    + `<span>量 <b>${fB(AV[i])}</b></span>`;
 }
 
 // ════════════════════════════════════════════════════════
@@ -26745,8 +26782,9 @@ async function go(){
 
     AD=idx.map(i=>{const d=new Date(ts[i]*1000);return`${d.getMonth()+1}/${d.getDate()}`;});
     AP=idx.map(i=>closes[i]);
-    const AH=idx.map(i=>highs[i]||closes[i]);
-    const AL=idx.map(i=>lows[i]||closes[i]);
+    AH=idx.map(i=>highs[i]||closes[i]);
+    AL=idx.map(i=>lows[i]||closes[i]);
+    AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
 
     // 52週高低：chartResult本來就有2年K線(AH/AL)，不用再多打一次Yahoo quoteSummary
@@ -26968,6 +27006,8 @@ async function go(){
     const vals = calcVals(price, m, indKey, indObj);
     const vd = mkVerdict(price, vals, tech, indKey, indObj, m);
     const ptRows = calcPriceTargets(price, m, tech, indKey);
+    ptTargetV = (ptRows.find(r=>r.nearest&&r.v>price)||{}).v ?? null;
+    ptStopV = (ptRows.find(r=>r.nearest&&r.v<price)||{}).v ?? null;
 
     // 財報趨勢計算
     let financialTrend = [];
@@ -27135,7 +27175,6 @@ ${latestFinancial && latestFinancial.isEstimate ? `<p style="font-size:.75rem;co
 ${financialTrend.some(f => f.eps && f.eps.val !== null) ? `
 <div class="sec"><div class="st2">📈 財報趨勢</div>
 <div class="trend-chart-box"><canvas id="fc"></canvas></div>
-<div class="trend-chart-box"><canvas id="fc2"></canvas></div>
 ${financialTrend.some(f => f.isEstimate) ? `<p style="font-size:.75rem;color:var(--muted);margin-top:8px">◆ 菱形標記／虛線段為本年度推估值，依已公布季度財報年化推算，非正式年報數字</p>` : ''}
 </div>
 
@@ -27194,7 +27233,11 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
 </div></div>
 </details>
 
-<div class="sec" id="sec-chart"><div class="st2">價格走勢圖（MA20 / MA60 / 成交量）</div>
+<div class="sec" id="sec-chart"><div class="st2">價格走勢圖</div>
+<div class="pb">
+  <button class="pbtn active" id="modeLine" onclick="setChartMode('line')">走勢線</button>
+  <button class="pbtn" id="modeCandle" onclick="setChartMode('candle')">K線</button>
+</div>
 <div class="pb">
   <button class="pbtn" onclick="setPd(-1,this)">五日</button>
   <button class="pbtn" onclick="setPd(20,this)">1個月</button>
@@ -27203,9 +27246,10 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
   <button class="pbtn" onclick="setPd(250,this)">1年</button>
   <button class="pbtn" onclick="setPd(9999,this)">全部</button>
 </div>
-<div class="cw"><canvas id="pc"></canvas></div>
+<div id="ohlcHeader" class="ohlc-header"></div>
+<div class="cw"><canvas id="pc"></canvas><canvas id="pck" style="display:none"></canvas></div>
 <div class="cw-vol"><canvas id="pcv"></canvas></div>
-<p style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）</p>
+<p id="chartCaption" style="font-size:.75rem;color:var(--muted);margin-top:6px">藍=收盤價｜橘=MA20｜綠=MA60｜下圖灰柱=成交量（獨立座標軸）</p>
 </div>
 
 <hr class="divhr">
@@ -27222,7 +27266,9 @@ ${ptRows.map(r=>`<tr class="${r.nearest?'pt-nearest':''}"><td class="${r.cls}">$
       }
     }, 100);
 
-    // 初始化為當日走勢
+    // 初始化為當日走勢（每次新查詢都重置回走勢線模式，避免沿用上一檔股票的K線模式）
+    renderOhlcHeader();
+    setChartMode('line');
     const dailyBtn = document.querySelector('button[onclick="setPd(-1,this)"]');
     if(dailyBtn) {
       apb=dailyBtn;
