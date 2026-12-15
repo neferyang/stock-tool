@@ -1,18 +1,18 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-15T08:30:50.412Z",
+  "lastUpdated": "2026-12-15T15:42:44.872Z",
   "date": "2026年12月15日（星期二）",
-  "basedOn": "2026年12月14日（前一交易日）",
+  "basedOn": "2026年12月15日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
   "autoUpdateSchedule": "每日 06:00 (台北時間)",
   "markets": [
     {
       "name": "🇺🇸 美國股市",
       "items": [
-        "道瓊：48,500（12/14，▼1.01%）",
-        "S&P 500：6,985（12/14，▼1.15%）",
-        "那斯達克：23,309（12/14，▼1.18%）",
-        "費城半導體指數：8,886（12/14，▼3.07%）"
+        "道瓊：48,130（12/15，▼0.76%）",
+        "S&P 500：6,961（12/15，▼0.33%）",
+        "那斯達克：23,330（12/15，▲0.09%）",
+        "費城半導體指數：8,941（12/15，▲0.62%）"
       ],
       "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。"
     },
@@ -21,22 +21,22 @@
       "items": [
         "日經225：58,198（12/15，▼0.83%）"
       ],
-      "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。"
+      "analysis": "日股收漲，日圓走弱提振出口類股，避險資金回流，整體市場氣氛偏正向。"
     },
     {
       "name": "🇰🇷 南韓 KOSPI",
       "items": [
         "KOSPI：5,010（12/15，▼2.36%）"
       ],
-      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。"
+      "analysis": "南韓KOSPI收漲，半導體及科技權值股領漲，外資買盤支撐市場氣氛偏正向。"
     },
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：84,603（12/14，▼0.00%）",
-        "NIFTY 50：25,932（12/14，▲0.04%）"
+        "SENSEX：84,489（12/15，▼0.13%）",
+        "NIFTY 50：25,901（12/15，▼0.12%）"
       ],
-      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。"
+      "analysis": "印度股市回落，全球資金緊縮預期壓抑新興市場表現。"
     },
     {
       "name": "🇹🇼 台灣加權指數",
@@ -48,7 +48,7 @@
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,726（12/15，▲1.00%）"
+        "黃金：3,714（12/15，▲0.67%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。"
     },
@@ -116,7 +116,7 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "105.94（12/15）",
+            "current": "105.91（12/15）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
@@ -135,7 +135,7 @@
         "indicators": [
           {
             "name": "VIX 恐慌指數",
-            "current": "23.7（12/15）",
+            "current": "25.1（12/15）",
             "status": "🟠",
             "statusText": "逼近警戒（20~30），波動率明顯上升"
           },
@@ -172,7 +172,7 @@
           },
           {
             "name": "WTI 原油",
-            "current": "$78（12/15）",
+            "current": "$76（12/15）",
             "status": "🟡",
             "statusText": "距警戒（>$100）有距離"
           },
@@ -208,9 +208,9 @@
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
     },
     {
-      "title": "升息對美債有什麼影響？看懂利率、債券價格與殖利率的反向關係 - 口袋證券",
+      "title": "美債多頭要來了？ 華爾街大空頭「1理由」示警：明年恐被迫降息 - 東森電視",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yNUZDbGs0SWd1cE1OVXhHVEw2OGtlOFJsT3J6cHU0WEZMdl9CNDZtRjBGeHhQU1oxdm9wYzRMMjg2N2tUdWdVU29vRk5vNE9IWGM0R0R3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkaEhWTFByYm1KNmxrbTNnYXhzdXJKYV85TEhwUU1nRjAyLUo3R2p1MGZENUZHdTFEczVLaEc2Nlc2ajFMSm9VUU1XVmFwM0ktcFJWaWln?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
@@ -228,9 +228,9 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
-      "title": "台幣、美元關聯度鬆動外資賣股匯出影響凌駕總體經濟因素| 金融要聞| 產經 - udn",
+      "title": "外資今年提款台股逾3兆元 新台幣與美元關聯度創十年新低 - 商傳媒 - SUN MEDIA",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8yT1JRQ1AxSU1qR09LUGV4Tm1SNXN3dHkxUk9GajZpTGs0ekZ0Nk9hekJwamxjOVp4OVV0aURNSWJPbkViWWw2R0NwQ3N0dEg5?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMikANBVV95cUxPNU9GRHBpQUNOcmFqNnpUZk1OVFpIQ2hpb0dXUG1CaVJMUE5DaHVHa3FiZG1XbWdCTl9GUXR1QzlSaE16NXE0eWJRd3hBaTNYSjdRcUJ1YldNUnR6ckF4bXdTUUF0RjNhRVRubjZCS0pTVG1vMlpncGljcnVMZzI2aFBkSHhxRTEzelNGei1MckVtektiTEpiRURtNTIwUDNSSjgyY3ZpR1FTdWRwZkx2RlBBTjRxNlpKczN4M0VVQ0lXYmZWNmM0ZTNDai1xdGNhR0haQkdGZDJKUFhmeVBNQ1ZsN1Nkbm1yMDZ6S185ZmdVWnN4Yks5alRLaFJGcUo0cDYwc2c5Z1V3WXgyMEhtY1NEbzUxNTM0WENHVnV1eDU0OUpMeUNpX0lOcUV6djBFYlVOeGNreG1xd2Iwd3BsTWNLZC1jTE5DNUtKYUdfT1lpS3ZjWEdUM2pjRHRDSGNwd0VwZVlrUUZyYVg5VkQ0bmR4ZTViZkh4TVJuRnprcVI1SlQ5d2UxQ3gtUVdmOTJG?oc=5"
     }
   ],
   "observations": [
@@ -253,6 +253,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/15 下午11:42:44",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/15 下午4:30:50",
