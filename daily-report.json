@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-15T02:34:12.486Z",
+  "lastUpdated": "2026-12-15T08:03:59.081Z",
   "date": "2026年12月15日（星期二）",
   "basedOn": "2026年12月14日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -19,45 +19,45 @@
     {
       "name": "🇯🇵 日經225",
       "items": [
-        "日經225：58,684（12/14，▲1.94%）"
+        "日經225：58,198（12/15，▼0.83%）"
       ],
-      "analysis": "受聯準會政策擔憂影響，亞洲市場避險情緒升溫，日經225指數今日重挫3.76%，反向ETF買盤顯著增加。"
+      "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。"
     },
     {
       "name": "🇰🇷 南韓 KOSPI",
       "items": [
-        "KOSPI：5,131（12/14，▲1.32%）"
+        "KOSPI：5,010（12/15，▼2.36%）"
       ],
-      "analysis": "受AI回檔與槓桿ETF平倉踩踏影響，韓股觸發熔斷重挫5.36%，當局已研擬平準基金以防恐慌蔓延。"
+      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。"
     },
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：84,605（12/11，▲0.91%）",
-        "NIFTY 50：25,922（12/11，▲0.79%）"
+        "SENSEX：84,603（12/14，▼0.00%）",
+        "NIFTY 50：25,932（12/14，▲0.04%）"
       ],
-      "analysis": "印度股市上漲，經濟成長動能強勁，外資持續流入新興市場。"
+      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。"
     },
     {
       "name": "🇹🇼 台灣加權指數",
       "items": [
-        "台灣加權指數：36,277（12/15，▼2.03%）"
+        "台灣加權指數：36,102（12/15，▼2.50%）"
       ],
-      "analysis": "受外資單日大幅提款千億影響，台股重挫2.03%。主要反映地緣政治與短線資金獲利了結賣壓，市場情緒趨於謹慎。"
+      "analysis": "台股收跌，外資賣超壓抑，高檔獲利了結賣壓出現，技術面短線需整理。"
     },
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,695（12/14，▼1.30%）"
+        "黃金：3,733（12/15，▲1.17%）"
       ],
-      "analysis": "受美元強勢及聯準會決策前的升息擔憂打壓，黃金今日跌逾1.3%，市場避險情緒降溫，短線面臨回檔壓力。"
+      "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。"
     },
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,661（12/15，▼0.06%）"
+        "VN-Index：1,656（12/15，▼0.38%）"
       ],
-      "analysis": "越南市場持平整理，觀望情緒主導，靜待外部環境明朗化。"
+      "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。"
     }
   ],
   "riskDashboard": {
@@ -116,13 +116,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "105.94（12/14）",
+            "current": "105.97（12/15）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.06（12/15）",
+            "current": "33.10（12/15）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -172,7 +172,7 @@
           },
           {
             "name": "WTI 原油",
-            "current": "$78（12/14）",
+            "current": "$78（12/15）",
             "status": "🟡",
             "statusText": "距警戒（>$100）有距離"
           },
@@ -223,12 +223,12 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "英國央行警告：AI估值面臨劇烈修正風險 恐衝擊全球經濟與主權債市場 - 鉅亨網",
+      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAwYUxqZXppa2VJeTRBVl9uQ3FHODlUSDNBeTFPUGFyNFZtSXJQZHk0TVBvREYzWnZ4TTUtVG1zSDc4THRMZk83Zm5kajYtNGc?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
-      "title": "台幣、美元關聯度鬆動外資賣股匯出影響凌駕總體經濟因素| 金融要聞| 產經 - UDN",
+      "title": "台幣、美元關聯度鬆動外資賣股匯出影響凌駕總體經濟因素| 金融要聞| 產經 - udn",
       "description": "",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8yT1JRQ1AxSU1qR09LUGV4Tm1SNXN3dHkxUk9GajZpTGs0ekZ0Nk9hekJwamxjOVp4OVV0aURNSWJPbkViWWw2R0NwQ3N0dEg5?oc=5"
     }
@@ -253,6 +253,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/15 下午4:03:59",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/15 上午10:34:12",
@@ -3568,49 +3573,49 @@
     {
       "code": "2330",
       "name": "台積電",
-      "price": 2005,
-      "change": -45,
-      "changePct": -2.2,
+      "price": 2000,
+      "change": -50,
+      "changePct": -2.44,
       "arrow": "▼"
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "price": 206.5,
-      "change": -2.5,
-      "changePct": -1.2,
+      "price": 206,
+      "change": -3,
+      "changePct": -1.44,
       "arrow": "▼"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3400,
-      "change": -50,
-      "changePct": -1.45,
+      "price": 3355,
+      "change": -95,
+      "changePct": -2.75,
       "arrow": "▼"
     },
     {
       "code": "2308",
       "name": "台達電",
-      "price": 913,
-      "change": -27,
-      "changePct": -2.87,
+      "price": 919,
+      "change": -21,
+      "changePct": -2.23,
       "arrow": "▼"
     },
     {
       "code": "2382",
       "name": "廣達",
-      "price": 264,
-      "change": -1,
-      "changePct": -0.38,
+      "price": 258.5,
+      "change": -6.5,
+      "changePct": -2.45,
       "arrow": "▼"
     },
     {
       "code": "2881",
       "name": "富邦金",
-      "price": 119,
-      "change": -1.5,
-      "changePct": -1.24,
+      "price": 117.5,
+      "change": -3,
+      "changePct": -2.49,
       "arrow": "▼"
     }
   ]
