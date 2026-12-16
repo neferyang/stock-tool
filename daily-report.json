@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-15T16:22:41.497Z",
+  "lastUpdated": "2026-12-16T02:42:01.722Z",
   "date": "2026年12月16日（星期三）",
   "basedOn": "2026年12月15日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -9,12 +9,12 @@
     {
       "name": "🇺🇸 美國股市",
       "items": [
-        "道瓊：48,112（12/15，▼0.80%）",
-        "S&P 500：6,969（12/15，▼0.23%）",
-        "那斯達克：23,396（12/15，▲0.37%）",
-        "費城半導體指數：9,014（12/15，▲1.44%）"
+        "道瓊：47,714（12/15，▼1.62%）",
+        "S&P 500：6,893（12/15，▼1.30%）",
+        "那斯達克：23,106（12/15，▼0.87%）",
+        "費城半導體指數：8,840（12/15，▼0.52%）"
       ],
-      "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。"
+      "analysis": "受聯準會鷹派立場、公債殖利率攀升衝擊，輝達等AI科技權值股遭拋售，引發高估值修正，美股重挫1.62%。"
     },
     {
       "name": "🇯🇵 日經225",
@@ -36,33 +36,33 @@
         "SENSEX：84,489（12/15，▼0.13%）",
         "NIFTY 50：25,901（12/15，▼0.12%）"
       ],
-      "analysis": "印度股市回落，全球資金緊縮預期壓抑新興市場表現。"
+      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。"
     },
     {
       "name": "🇹🇼 台灣加權指數",
       "items": [
-        "台灣加權指數：36,102（12/15，▼2.50%）"
+        "台灣加權指數：35,596（12/16，▼1.40%）"
       ],
-      "analysis": "台股收跌，外資賣超壓抑，高檔獲利了結賣壓出現，技術面短線需整理。"
+      "analysis": "今日台股受外資單日大舉提款逾千億元衝擊，權值股承壓，拖累指數收跌1.40%，市場短線避險情緒升溫。"
     },
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,717（12/15，▲0.74%）"
+        "黃金：3,695（12/15，▲0.14%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。"
     },
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,659（12/15，▼0.17%）"
+        "VN-Index：1,650（12/16，▼0.53%）"
       ],
       "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。"
     }
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "date": "2026年12月15日",
+    "date": "2026年12月16日",
     "rating": "高度警戒",
     "summary": "🔴×7　🟠×1　🟡×3　🟢×4",
     "layers": [
@@ -91,7 +91,7 @@
           },
           {
             "name": "台股年乖離率",
-            "current": "約-8%（12/14，加權指數 vs 240日均線）",
+            "current": "約-11%（12/16，加權指數 vs 240日均線）",
             "status": "🟢",
             "statusText": "乖離率溫和，未過熱"
           }
@@ -104,7 +104,7 @@
         "indicators": [
           {
             "name": "美10年期公債殖利率",
-            "current": "4.88%（12/11）",
+            "current": "4.86%（12/14）",
             "status": "🔴",
             "statusText": "突破警戒（>4.80%），資金環境緊縮"
           },
@@ -116,13 +116,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "105.89（12/15）",
+            "current": "105.96（12/15）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.09（12/15）",
+            "current": "33.14（12/16）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -135,19 +135,19 @@
         "indicators": [
           {
             "name": "VIX 恐慌指數",
-            "current": "24.9（12/15）",
+            "current": "25.4（12/15）",
             "status": "🟠",
             "statusText": "逼近警戒（20~30），波動率明顯上升"
           },
           {
             "name": "美債10Y－2Y利差",
-            "current": "+0.14%（10Y 4.88% - 2Y 4.74%，12/11）",
+            "current": "+0.14%（10Y 4.86% - 2Y 4.72%，12/14）",
             "status": "🟡",
             "statusText": "正值但幅度小，曲線仍顯壓抑"
           },
           {
             "name": "高收益債信用利差",
-            "current": "380 bps（3.80%，12/11）",
+            "current": "385 bps（3.85%，12/14）",
             "status": "🟡",
             "statusText": "信用利差略升，留意風險定價"
           }
@@ -208,9 +208,9 @@
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
     },
     {
-      "title": "美債多頭要來了？ 華爾街大空頭「1理由」示警：明年恐被迫降息 - 東森電視",
+      "title": "升息對美債有什麼影響？看懂利率、債券價格與殖利率的反向關係 - 口袋證券",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkaEhWTFByYm1KNmxrbTNnYXhzdXJKYV85TEhwUU1nRjAyLUo3R2p1MGZENUZHdTFEczVLaEc2Nlc2ajFMSm9VUU1XVmFwM0ktcFJWaWln?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yNUZDbGs0SWd1cE1OVXhHVEw2OGtlOFJsT3J6cHU0WEZMdl9CNDZtRjBGeHhQU1oxdm9wYzRMMjg2N2tUdWdVU29vRk5vNE9IWGM0R0R3?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
@@ -253,6 +253,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/16 上午10:42:01",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/16 上午12:22:41",
@@ -3588,49 +3593,49 @@
     {
       "code": "2330",
       "name": "台積電",
-      "price": 2000,
-      "change": -50,
-      "changePct": -2.44,
+      "price": 1990,
+      "change": -10,
+      "changePct": -0.5,
       "arrow": "▼"
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "price": 206,
-      "change": -3,
-      "changePct": -1.44,
+      "price": 205,
+      "change": -1,
+      "changePct": -0.49,
       "arrow": "▼"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3355,
-      "change": -95,
-      "changePct": -2.75,
+      "price": 3330,
+      "change": -25,
+      "changePct": -0.75,
       "arrow": "▼"
     },
     {
       "code": "2308",
       "name": "台達電",
-      "price": 919,
-      "change": -21,
-      "changePct": -2.23,
-      "arrow": "▼"
+      "price": 921,
+      "change": 2,
+      "changePct": 0.22,
+      "arrow": "▲"
     },
     {
       "code": "2382",
       "name": "廣達",
-      "price": 258.5,
-      "change": -6.5,
-      "changePct": -2.45,
-      "arrow": "▼"
+      "price": 261,
+      "change": 2.5,
+      "changePct": 0.97,
+      "arrow": "▲"
     },
     {
       "code": "2881",
       "name": "富邦金",
-      "price": 117.5,
-      "change": -3,
-      "changePct": -2.49,
+      "price": 115.5,
+      "change": -2,
+      "changePct": -1.7,
       "arrow": "▼"
     }
   ]
