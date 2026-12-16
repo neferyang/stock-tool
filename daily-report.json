@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-16T09:42:17.870Z",
+  "lastUpdated": "2026-12-16T10:02:34.805Z",
   "date": "2026年12月16日（星期三）",
   "basedOn": "2026年12月14日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -48,7 +48,7 @@
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,677（12/16，▼1.65%）"
+        "黃金：3,680（12/16，▼1.57%）"
       ],
       "analysis": "金價下跌，美元走強或風險偏好回升壓抑金價，市場需求降溫。"
     },
@@ -57,7 +57,7 @@
       "items": [
         "VN-Index：1,658（12/16，▼0.10%）"
       ],
-      "analysis": "越南VN-Index微跌0.10%，主因投資人獲利了結與外資調節賣壓，市場追價意願保守，呈現高檔震盪整理。"
+      "analysis": "越南市場持平整理，觀望情緒主導，靜待外部環境明朗化。"
     }
   ],
   "riskDashboard": {
@@ -116,13 +116,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.24（12/16）",
+            "current": "106.21（12/16）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.07（12/16）",
+            "current": "33.09（12/16）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -135,7 +135,7 @@
         "indicators": [
           {
             "name": "VIX 恐慌指數",
-            "current": "24.2（12/16）",
+            "current": "24.3（12/16）",
             "status": "🟠",
             "statusText": "逼近警戒（20~30），波動率明顯上升"
           },
@@ -204,30 +204,55 @@
   "news": [
     {
       "title": "Sorry...",
-      "description": "標題資訊不足，無法評估市場意涵與投資影響。",
+      "description": "",
       "url": ""
+    },
+    {
+      "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uVG9iR0VJUTFMUGlJY3BKbnk3aENNd1RUbmtZdVJFV3VNWkFkMlRGMFptU3dRTEhfQzdheDNDMWZJMS00Ym01SFVnVzhKbHM?oc=5"
+    },
+    {
+      "title": "市場快訊｜聯準會升息近尾聲，股市投資機會來了嗎？ - 鉅亨買基金",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
+    },
+    {
+      "title": "英國央行：AI 借貸激增 提高金融體系風險 | 國際焦點 | 國際 - 經濟日報",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54WFBtcTFHQ0JvWmtUNEY4VG51bWNJREZMY3pMTG5jc0hDTUdqV2tUWU9VUUpwVHBrWTRhcVV2LWpySGJ0WUJ4dy1lR193Wmlqc3FpbVZWOTE4dw?oc=5"
+    },
+    {
+      "title": "靜待央行決策！台股震盪逾千點、新台幣早盤下探33.19元 - 自由時報",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9rMC1CS09kUlUxbTJSTzNMY1FwRFVfb1BaWURnMV85dkFMM0VyNVJlVF90MXV2VXpTVDZxcEdtdkJoWU5fUm12am9ibGtWZUVqUUc0eXBlUy0?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "台股逆勢暴漲",
-      "content": "費半重挫逾3%且美亞股普遍收黑，台股卻逆勢大漲超2%。"
+      "title": "美股回檔調整",
+      "content": "美股出現調整，投資人謹慎情緒升溫，避險資金流入。"
     },
     {
       "emoji": "2️⃣",
-      "title": "避險資產失靈",
-      "content": "國際股市全面走跌之際，黃金未獲買盤反而同步下挫1.65%。"
+      "title": "亞股跟風美股",
+      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
     },
     {
       "emoji": "3️⃣",
-      "title": "半導體賣壓驟升",
-      "content": "費半跌幅達3.07%遠超大盤，晶片板塊領跌加劇市場回檔隱憂。"
+      "title": "貴金屬波動",
+      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/16 下午6:02:34",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/16 下午5:42:17",
