@@ -1,42 +1,42 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-16T10:02:34.805Z",
+  "lastUpdated": "2026-12-16T14:54:56.567Z",
   "date": "2026年12月16日（星期三）",
-  "basedOn": "2026年12月14日（前一交易日）",
+  "basedOn": "2026年12月16日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
   "autoUpdateSchedule": "每日 06:00 (台北時間)",
   "markets": [
     {
       "name": "🇺🇸 美國股市",
       "items": [
-        "道瓊：47,714（12/15，▼1.62%）",
-        "S&P 500：6,893（12/15，▼1.30%）",
-        "那斯達克：23,106（12/15，▼0.87%）",
-        "費城半導體指數：8,840（12/15，▼0.52%）"
+        "道瓊：47,608（12/16，▼0.22%）",
+        "S&P 500：6,914（12/16，▲0.30%）",
+        "那斯達克：23,287（12/16，▲0.78%）",
+        "費城半導體指數：9,215（12/16，▲4.24%）"
       ],
       "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。"
     },
     {
       "name": "🇯🇵 日經225",
       "items": [
-        "日經225：58,033（12/16，▼1.11%）"
+        "日經225：58,033（12/16，▼0.28%）"
       ],
       "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。"
     },
     {
       "name": "🇰🇷 南韓 KOSPI",
       "items": [
-        "KOSPI：5,040（12/16，▼1.78%）"
+        "KOSPI：5,040（12/16，▲0.59%）"
       ],
-      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。"
+      "analysis": "南韓KOSPI收漲，半導體及科技權值股領漲，外資買盤支撐市場氣氛偏正向。"
     },
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：84,489（12/15，▼0.13%）",
-        "NIFTY 50：25,901（12/15，▼0.12%）"
+        "SENSEX：83,528（12/16，▼1.10%）",
+        "NIFTY 50：25,667（12/16，▼0.90%）"
       ],
-      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。"
+      "analysis": "印度股市回落，全球資金緊縮預期壓抑新興市場表現。"
     },
     {
       "name": "🇹🇼 台灣加權指數",
@@ -48,7 +48,7 @@
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,680（12/16，▼1.57%）"
+        "黃金：3,658（12/16，▼2.14%）"
       ],
       "analysis": "金價下跌，美元走強或風險偏好回升壓抑金價，市場需求降溫。"
     },
@@ -116,13 +116,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.21（12/16）",
+            "current": "106.35（12/16）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.09（12/16）",
+            "current": "33.10（12/16）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -172,7 +172,7 @@
           },
           {
             "name": "WTI 原油",
-            "current": "$76（12/16）",
+            "current": "$78（12/16）",
             "status": "🟡",
             "statusText": "距警戒（>$100）有距離"
           },
@@ -203,9 +203,14 @@
   ],
   "news": [
     {
-      "title": "Sorry...",
+      "title": "川普要求降息遭Fed沃勒無視！警告：過早降息恐推高美債殖利率、反增借貸成本 - 鉅亨網",
       "description": "",
-      "url": ""
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
+    },
+    {
+      "title": "升息對美債有什麼影響？看懂利率、債券價格與殖利率的反向關係 - 口袋證券",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yNUZDbGs0SWd1cE1OVXhHVEw2OGtlOFJsT3J6cHU0WEZMdl9CNDZtRjBGeHhQU1oxdm9wYzRMMjg2N2tUdWdVU29vRk5vNE9IWGM0R0R3?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
@@ -218,9 +223,9 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "英國央行：AI 借貸激增 提高金融體系風險 | 國際焦點 | 國際 - 經濟日報",
+      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54WFBtcTFHQ0JvWmtUNEY4VG51bWNJREZMY3pMTG5jc0hDTUdqV2tUWU9VUUpwVHBrWTRhcVV2LWpySGJ0WUJ4dy1lR193Wmlqc3FpbVZWOTE4dw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
       "title": "靜待央行決策！台股震盪逾千點、新台幣早盤下探33.19元 - 自由時報",
@@ -231,8 +236,8 @@
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "美股回檔調整",
-      "content": "美股出現調整，投資人謹慎情緒升溫，避險資金流入。"
+      "title": "美股全面上漲",
+      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
     },
     {
       "emoji": "2️⃣",
@@ -248,6 +253,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/16 下午10:54:56",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/16 下午6:02:34",
