@@ -261,6 +261,7 @@ function buildMarketOverview(indices, overviewRaw) {
     weightedHistory: (overviewRaw && overviewRaw.weightedHistory) || null,
     marginBalance: (overviewRaw && overviewRaw.marginBalance) || null,
     futuresOi: (overviewRaw && overviewRaw.futuresOi) || null,
+    otcMarket: (overviewRaw && overviewRaw.otcMarket) || null,
   };
 }
 
