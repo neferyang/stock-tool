@@ -235,6 +235,10 @@ function buildMarketOverview(indices, overviewRaw) {
     otc: (indices && indices['^TPEX']) || null,
     institutional: (overviewRaw && overviewRaw.institutional) || null,
     advanceDecline: (overviewRaw && overviewRaw.advanceDecline) || null,
+    turnover: (overviewRaw && overviewRaw.turnover) || null,
+    futuresOi: (overviewRaw && overviewRaw.futuresOi) || null,
+    marginBalance: (overviewRaw && overviewRaw.marginBalance) || null,
+    txNightSession: (overviewRaw && overviewRaw.txNightSession) || null,
   };
 }
 
