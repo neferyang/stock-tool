@@ -54,6 +54,17 @@ function loadHotStocks() {
   }
 }
 
+function loadMarketOverviewRaw() {
+  const p = path.join(__dirname, 'market-data.json');
+  if (!fs.existsSync(p)) return null;
+  try {
+    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return raw.marketOverview || null;
+  } catch (e) {
+    return null;
+  }
+}
+
 function loadAnalysisData() {
   const p = path.join(__dirname, 'market-analysis.json');
   if (!fs.existsSync(p)) {
@@ -215,6 +226,18 @@ function updateMarkets(markets, indices) {
   }
 }
 
+// 大盤總覽：加權指數/櫃買指數沿用 indices 既有物件，三大法人、漲跌家數是
+// market-data.json 另外一塊全市場統計（非個別指數），缺值保持 null 不補 0，
+// 由 index.html 畫面自行顯示「資料暫缺」。
+function buildMarketOverview(indices, overviewRaw) {
+  return {
+    weighted: (indices && indices['^TWII']) || null,
+    otc: (indices && indices['^TPEX']) || null,
+    institutional: (overviewRaw && overviewRaw.institutional) || null,
+    advanceDecline: (overviewRaw && overviewRaw.advanceDecline) || null,
+  };
+}
+
 async function main() {
   const reportPath = path.join(__dirname, 'daily-report.json');
   console.log('🚀 財金報告自動更新開始\n');
@@ -278,6 +301,11 @@ async function main() {
   } else {
     console.warn('⚠️ 無市場數據，僅更新版本和日期');
   }
+
+  // 大盤總覽（加權/櫃買/三大法人/漲跌家數）
+  const overviewRaw = loadMarketOverviewRaw();
+  reportData.marketOverview = buildMarketOverview(indices, overviewRaw);
+  console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 
   // 台股焦點個股（Fugle 即時報價，沒資料就保留原值不覆蓋）
   const hotStocks = loadHotStocks();
