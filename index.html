@@ -320,6 +320,8 @@ function ptrRefreshTarget() {
   if (onReport) return loadDailyReport;
   const onValuation = !document.getElementById('tab-valuation').classList.contains('hidden');
   if (onValuation && !document.getElementById('res').classList.contains('hidden')) return go;
+  const onWatchlist = !document.getElementById('tab-watchlist').classList.contains('hidden');
+  if (onWatchlist) return renderWatchlist;
   return null;
 }
 (function initPullToRefresh() {
