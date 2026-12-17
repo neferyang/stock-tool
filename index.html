@@ -86,6 +86,17 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sn{font-size:1.4rem;font-weight:700}.sy{font-size:.9rem;color:var(--muted)}
 .sp{font-size:2rem;font-weight:700}.pc{font-size:1rem;font-weight:600}
+.wl-btn{font-size:1.3rem;line-height:1;background:none;border:none;cursor:pointer;color:var(--muted);padding:0 2px;vertical-align:middle}
+.wl-btn.active{color:#f59e0b}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.wl-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;text-align:left;position:relative}
+.wl-card:hover{border-color:var(--accent)}
+.wl-card .wl-name{font-weight:700;font-size:1.05rem}
+.wl-card .wl-code{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.wl-card .wl-price{font-size:1.3rem;font-weight:700}
+.wl-card .wl-chg{font-size:.85rem;font-weight:600}
+.wl-card .wl-remove{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.wl-empty{text-align:center;color:var(--muted);padding:40px 16px}
 .up{color:var(--red)}.dn{color:var(--green)}
 .itag{background:var(--al);color:var(--accent);padding:2px 10px;border-radius:20px;font-size:.8rem;font-weight:600}
 .itag-conf{display:inline-block;margin-left:6px;font-size:.7rem;color:var(--muted)}
@@ -265,7 +276,7 @@ renderAppHeader({
 // 財金報告改lazy load：只有使用者真的點進去才fetch daily-report.json）
 let reportLoaded = false;
 function switchTab(tab) {
-  const panels = { valuation: 'tab-valuation', report: 'tab-report' };
+  const panels = { valuation: 'tab-valuation', report: 'tab-report', watchlist: 'tab-watchlist' };
   Object.entries(panels).forEach(([key, id]) => {
     document.getElementById(id).classList.toggle('hidden', key !== tab);
   });
@@ -281,9 +292,14 @@ function switchTab(tab) {
     reportLoaded = true;
     loadDailyReport();
   }
+  // 追蹤清單每次切進來都重抓報價(不是lazy-load-once)：使用者可能離開一段時間
+  // 再回來看，舊報價沒有意義，寧可每次重打一輪API。
+  if (tab === 'watchlist') {
+    renderWatchlist();
+  }
 }
 document.addEventListener('DOMContentLoaded', () => {
-  switchTab(location.hash === '#report' ? 'report' : 'valuation');
+  switchTab(location.hash === '#report' ? 'report' : location.hash === '#watchlist' ? 'watchlist' : 'valuation');
   renderRecentTickers();
 });
 
@@ -383,6 +399,11 @@ function ptrRefreshTarget() {
 <!-- ═══════════════ 財金報告分頁（合併自 index_v6_ai.html） ═══════════════ -->
 <div id="tab-report" class="hidden" role="tabpanel">
   <div id="market-report"></div>
+</div>
+
+<!-- ═══════════════ 追蹤清單分頁 ═══════════════ -->
+<div id="tab-watchlist" class="hidden" role="tabpanel">
+  <div id="watchlist-container"></div>
 </div>
 </div>
 
@@ -27295,7 +27316,7 @@ async function go(){
 
     document.getElementById('res').innerHTML = `
 <div class="sh">
-  <div><div class="sn">${m.name||ticker}</div><div class="sy">${ticker}${meta.exchangeName?' · '+meta.exchangeName:''}</div></div>
+  <div><div class="sn">${m.name||ticker}<button type="button" class="wl-btn${isInWatchlist(ticker)?' active':''}" id="wlBtn" onclick="toggleWatchlistBtn('${ticker.replace(/'/g,"\\'")}','${String(m.name||ticker).replace(/'/g,"\\'")}')" title="加入/移除追蹤清單" aria-pressed="${isInWatchlist(ticker)}">${isInWatchlist(ticker)?'★':'☆'}</button></div><div class="sy">${ticker}${meta.exchangeName?' · '+meta.exchangeName:''}</div></div>
   <div><div class="sp">${f(price)}</div><div class="pc ${cc}">${cs}${f(chg)} (${cs}${f(chgPct,2)}%)</div></div>
   <span class="itag" title="分類方法：${indResult.details.method}｜置信度：${indResult.confidence}">${indName}</span>${indResult.confidence!=='high'?`<span class="itag-conf">分類信心：${indResult.confidence==='low'?'較低':'中等'}</span>`:''}
 </div>
@@ -27552,6 +27573,98 @@ function renderRecentTickers() {
   el.innerHTML = '<span class="recent-label">最近查詢：</span>' + list.map(x =>
     `<button type="button" class="recent-pill" onclick="document.getElementById('ti').value='${x.code.replace(/'/g,"\\'")}';go()">${escapeHtml(x.name)}</button>`
   ).join('');
+}
+
+// 追蹤清單：使用者自己手動加/移除的清單(不像最近查詢會被自動擠掉)，獨立分頁
+// 直接看每檔目前報價，不用一個個點進去查。
+const WATCHLIST_KEY = 'stocktool_watchlist';
+function getWatchlist() {
+  try { return JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]'); } catch(e) { return []; }
+}
+function isInWatchlist(code) {
+  return getWatchlist().some(x => x.code === code);
+}
+function toggleWatchlist(code, name) {
+  if (!code) return false;
+  try {
+    const list = getWatchlist();
+    const exists = list.some(x => x.code === code);
+    const next = exists ? list.filter(x => x.code !== code) : [...list, {code, name: name || code}];
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(next));
+    return !exists; // true=剛加入, false=剛移除
+  } catch(e) { return isInWatchlist(code); }
+}
+function toggleWatchlistBtn(code, name) {
+  const added = toggleWatchlist(code, name);
+  const btn = document.getElementById('wlBtn');
+  if (btn) {
+    btn.textContent = added ? '★' : '☆';
+    btn.classList.toggle('active', added);
+    btn.setAttribute('aria-pressed', String(added));
+  }
+}
+function removeFromWatchlistAndRerender(code) {
+  toggleWatchlist(code); // code已在清單中，呼叫一次就是移除
+  renderWatchlist();
+}
+function openWatchlistTicker(code) {
+  switchTab('valuation');
+  document.getElementById('ti').value = code;
+  go();
+}
+// 輕量報價：追蹤清單只需要現價/漲跌%，不用go()那整套財報+新聞+技術指標，
+// 台股優先Fugle(快)，抓不到或非台股代號才退回yfFetch(查Yahoo chart meta)。
+async function fetchWatchlistQuote(code) {
+  const isNumericTW = /^\d{4,6}$/.test(code);
+  if (isNumericTW) {
+    const q = await fugleFetch(code);
+    if (q && q.lastPrice != null) {
+      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0 };
+    }
+  }
+  const sym = isNumericTW ? code+'.TW' : code;
+  const chart = await yfFetch(sym);
+  const meta = chart && chart.meta;
+  if (!meta || meta.regularMarketPrice == null) return null;
+  const price = meta.regularMarketPrice;
+  const prevClose = meta.previousClose || meta.chartPreviousClose;
+  const change = prevClose ? price - prevClose : 0;
+  const changePct = prevClose ? change/prevClose*100 : 0;
+  return { price, change, changePct };
+}
+async function renderWatchlist() {
+  const container = document.getElementById('watchlist-container');
+  if (!container) return;
+  const list = getWatchlist();
+  if (!list.length) {
+    container.innerHTML = '<div class="wl-empty">還沒有追蹤任何股票。查詢個股後，點名稱旁邊的☆即可加入追蹤清單。</div>';
+    return;
+  }
+  container.innerHTML = `<div class="wl-grid">${list.map(x => `
+    <div class="wl-card" data-code="${x.code}">
+      <button type="button" class="wl-remove" title="移除" onclick="event.stopPropagation();removeFromWatchlistAndRerender('${x.code.replace(/'/g,"\\'")}')">✕</button>
+      <div class="wl-name">${escapeHtml(x.name)}</div>
+      <div class="wl-code">${escapeHtml(x.code)}</div>
+      <div class="wl-price">載入中…</div>
+    </div>`).join('')}</div>`;
+  container.querySelectorAll('.wl-card').forEach(card => {
+    card.addEventListener('click', () => openWatchlistTicker(card.dataset.code));
+  });
+  await Promise.all(list.map(async x => {
+    const card = container.querySelector(`.wl-card[data-code="${CSS.escape(x.code)}"]`);
+    if (!card) return;
+    try {
+      const q = await fetchWatchlistQuote(x.code);
+      if (!q) { card.querySelector('.wl-price').textContent = '查無報價'; return; }
+      const up = q.change > 0, down = q.change < 0;
+      const cls = up ? 'up' : down ? 'dn' : '';
+      const arrow = up ? '▲' : down ? '▼' : '';
+      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>`;
+    } catch(e) {
+      const el = card.querySelector('.wl-price');
+      if (el) el.textContent = '查無報價';
+    }
+  }));
 }
 
 // jump-nav是橫向捲動列表，沒有任何「還有更多」的提示，使用者容易以為看到的
