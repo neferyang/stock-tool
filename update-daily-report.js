@@ -251,7 +251,8 @@ function updateMarkets(markets, indices) {
 // 大盤總覽：加權指數/櫃買指數沿用 indices 既有物件，三大法人、漲跌家數是
 // market-data.json 另外一塊全市場統計（非個別指數），缺值保持 null 不補 0，
 // 由 index.html 畫面自行顯示「資料暫缺」。
-function buildMarketOverview(indices, overviewRaw) {
+function buildMarketOverview(indices, overviewRaw, previous) {
+  const prevOverview = previous || {};
   return {
     weighted: (indices && indices['^TWII']) || null,
     otc: (indices && indices['^TPEX']) || null,
@@ -260,7 +261,9 @@ function buildMarketOverview(indices, overviewRaw) {
     turnover: (overviewRaw && overviewRaw.turnover) || null,
     weightedHistory: (overviewRaw && overviewRaw.weightedHistory) || null,
     marginBalance: (overviewRaw && overviewRaw.marginBalance) || null,
-    futuresOi: (overviewRaw && overviewRaw.futuresOi) || null,
+    // 外資台指期未平倉：TAIFEX常態性查不到當天資料(非交易日/尚未公布)，
+    // 抓不到時保留前一輪的有效值，不要直接變「資料暫缺」。
+    futuresOi: (overviewRaw && overviewRaw.futuresOi) || prevOverview.futuresOi || null,
     otcMarket: (overviewRaw && overviewRaw.otcMarket) || null,
   };
 }
@@ -331,7 +334,8 @@ async function main() {
 
   // 大盤總覽（加權/櫃買/三大法人/漲跌家數）
   const overviewRaw = loadMarketOverviewRaw();
-  reportData.marketOverview = buildMarketOverview(indices, overviewRaw);
+  const prevOverview = reportData.marketOverview;
+  reportData.marketOverview = buildMarketOverview(indices, overviewRaw, prevOverview);
   console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 
   // 台股焦點個股（Fugle 即時報價，沒資料就保留原值不覆蓋）
