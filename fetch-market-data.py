@@ -241,68 +241,11 @@ def fetch_market_turnover():
         return None
 
 
-def fetch_futures_oi():
-    """
-    外資三大法人期貨未平倉(臺股期貨TX)：TAIFEX沒有像openapi.twse.com.tw那樣規整
-    的JSON API，只有CSV/HTML下載頁，欄位與編碼都未經驗證(sandbox連不到taifex.com.tw)。
-    試多個候選URL，失敗就印出內容開頭供除錯，不讓pipeline掛掉。
-    """
-    candidates = [
-        'https://www.taifex.com.tw/cht/3/futContractsDateDown',
-        'https://www.taifex.com.tw/cht/3/futContractsDateExcel',
-    ]
-    today = datetime.now().strftime('%Y/%m/%d')
-    params = {'queryStartDate': today, 'queryEndDate': today, 'commodityId': 'TX'}
-    for url in candidates:
-        try:
-            r = requests.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-            r.raise_for_status()
-            # TAIFEX舊式下載頁常見Big5編碼，UTF-8解不出來就退回Big5
-            try:
-                text = r.content.decode('utf-8')
-            except UnicodeDecodeError:
-                text = r.content.decode('big5', errors='replace')
-            if not text.strip():
-                print(f'[DEBUG] 外資期貨未平倉 {url} 回應為空')
-                continue
-            print(f'[DEBUG] 外資期貨未平倉 {url} 原始內容開頭(前300字): {text[:300]}')
-
-            import csv
-            import io
-            reader = csv.reader(io.StringIO(text))
-            rows = list(reader)
-            foreign_row = None
-            for row in rows:
-                joined = ''.join(row)
-                if '外資' in joined and ('臺股期貨' in joined or 'TX' in joined):
-                    foreign_row = row
-                    break
-            if not foreign_row:
-                print('[WARN] 外資期貨未平倉: 找不到外資列，請依上面 DEBUG 內容修正解析邏輯')
-                continue
-
-            # 欄位順序未經驗證，嘗試從數字欄位找多單/空單口數(常見格式：...,多方口數,多方金額,空方口數,空方金額,...)
-            nums = [c.replace(',', '') for c in foreign_row if c.replace(',', '').replace('-', '').isdigit()]
-            if len(nums) < 2:
-                print(f'[WARN] 外資期貨未平倉: 數字欄位不足，原始列={foreign_row}')
-                continue
-            long_oi = int(nums[0])
-            short_oi = int(nums[2]) if len(nums) > 2 else int(nums[1])
-            net_oi = long_oi - short_oi
-            result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
-            print(f'[OK] 外資期貨未平倉: 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
-            return result
-        except Exception as e:
-            print(f'[WARN] 外資期貨未平倉 {url}: {e}')
-            continue
-    print('[WARN] 外資期貨未平倉: 所有候選URL皆失敗')
-    return None
-
-
 def fetch_margin_balance():
     """
-    上市融資餘額：試openapi.twse.com.tw同系列命名(MI_MARGN)，跟FMTQIK/STOCK_DAY_ALL
-    同一個host，欄位名稱未經驗證，失敗印DEBUG供下一輪修正。
+    上市融資餘額：openapi.twse.com.tw的MI_MARGN回傳的是「每檔股票各一列」的融資
+    融券資料(欄位含股票代號/股票名稱/融資今日餘額等，已實測確認)，不是單一全市場
+    合計列，要把所有列的「融資今日餘額」加總才是大盤融資餘額。
     """
     try:
         r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN',
@@ -314,80 +257,25 @@ def fetch_margin_balance():
             return None
         print(f'[DEBUG] 上市融資餘額 原始資料第一列: {rows[0]}')
 
-        # 找全市場合計列(通常是最後一列或有「合計」字樣)，不是個股融資資料
-        total_row = None
+        total = 0.0
+        counted = 0
         for row in rows:
-            joined = ''.join(str(v) for v in row.values())
-            if '合計' in joined or 'Total' in joined:
-                total_row = row
-                break
-        if not total_row:
-            total_row = rows[-1]
-
-        raw = (total_row.get('MarginPurchaseTodayBalance') or total_row.get('融資今日餘額')
-               or total_row.get('融資餘額') or total_row.get('MarginBalance'))
-        if raw is None:
+            raw = row.get('融資今日餘額')
+            if raw is None or raw == '':
+                continue
+            try:
+                total += float(str(raw).replace(',', ''))
+                counted += 1
+            except ValueError:
+                continue
+        if counted == 0:
             print('[WARN] 上市融資餘額: 欄位解析失敗，請依上面 DEBUG 原始資料修正 key 名稱')
             return None
-        balance = float(str(raw).replace(',', ''))
-        result = {'balance': round(balance / 1e8, 2), 'unit': '億元'}
-        print(f'[OK] 上市融資餘額: {result["balance"]}億元')
+        result = {'balance': round(total / 1e8, 2), 'unit': '億元'}
+        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔）')
         return result
     except Exception as e:
         print(f'[WARN] 上市融資餘額: {e}')
-        return None
-
-
-def fetch_tx_night_session():
-    """
-    台指期夜盤：TAIFEX每日交易行情下載頁，CSV/Big5編碼，同一天內日盤/夜盤是分開的
-    列，用「交易時段」或類似欄位篩選夜盤那列。欄位與篩選條件都未經驗證。
-    """
-    try:
-        today = datetime.now().strftime('%Y/%m/%d')
-        r = requests.get('https://www.taifex.com.tw/cht/3/dlFutDailyMarketView',
-                         params={'queryStartDate': today, 'queryEndDate': today, 'commodity_id': 'TX'},
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-        r.raise_for_status()
-        try:
-            text = r.content.decode('utf-8')
-        except UnicodeDecodeError:
-            text = r.content.decode('big5', errors='replace')
-        if not text.strip():
-            print('[WARN] 台指期夜盤: 回應為空')
-            return None
-        print(f'[DEBUG] 台指期夜盤 原始內容開頭(前300字): {text[:300]}')
-
-        import csv
-        import io
-        reader = csv.reader(io.StringIO(text))
-        rows = list(reader)
-        night_row = None
-        for row in rows:
-            joined = ''.join(row)
-            if '夜盤' in joined or 'AH' in joined:
-                night_row = row
-                break
-        if not night_row:
-            print('[WARN] 台指期夜盤: 找不到夜盤列，請依上面 DEBUG 內容修正解析邏輯')
-            return None
-
-        nums = []
-        for c in night_row:
-            c2 = c.replace(',', '').strip()
-            try:
-                nums.append(float(c2))
-            except ValueError:
-                continue
-        if not nums:
-            print(f'[WARN] 台指期夜盤: 找不到數字欄位，原始列={night_row}')
-            return None
-        close = nums[0]
-        result = {'close': close}
-        print(f'[OK] 台指期夜盤: {close}')
-        return result
-    except Exception as e:
-        print(f'[WARN] 台指期夜盤: {e}')
         return None
 
 
@@ -715,15 +603,14 @@ def main():
     # 台股焦點個股（Fugle 即時報價，沒設 Key 就是空陣列）
     hot_stocks = fetch_hot_stocks()
 
-    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、期貨未平倉、融資餘額、夜盤
-    # （整體市場統計，不屬於個別指數）
+    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、融資餘額（整體市場統計，不屬於
+    # 個別指數）。外資期貨未平倉、台指期夜盤評估後放棄：TAIFEX沒有像
+    # openapi.twse.com.tw那樣規整的JSON API，舊式ASP下載頁猜不出正確GET參數組合。
     market_overview = {
         'institutional': fetch_institutional_flows(),
         'advanceDecline': fetch_advance_decline(),
         'turnover': fetch_market_turnover(),
-        'futuresOi': fetch_futures_oi(),
         'marginBalance': fetch_margin_balance(),
-        'txNightSession': fetch_tx_night_session(),
     }
 
     # 儲存結果

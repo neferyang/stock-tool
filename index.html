@@ -27940,9 +27940,7 @@ function renderMarketReport(data) {
       const flow = ov.institutional;
       const ad = ov.advanceDecline;
       const turnover = ov.turnover;
-      const futuresOi = ov.futuresOi;
       const marginBalance = ov.marginBalance;
-      const txNight = ov.txNightSession;
 
       // 漲跌家數：segmented bar(一條完整的bar依比例分段)，8px細bar+圓角+段間2px surface gap，
       // 比純文字「漲861 跌386 平153」更快看出漲跌家數的相對比例。
@@ -28006,14 +28004,6 @@ function renderMarketReport(data) {
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市成交金額</div>
           ${turnover ? `<div style="font-size:1.2rem;font-weight:700">${turnover.value.toLocaleString()}億</div><div style="font-size:.8rem;color:#666">較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
-        </div>
-        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">台指期夜盤</div>
-          ${txNight && txNight.close!=null ? `<div style="font-size:1.2rem;font-weight:700">${txNight.close.toLocaleString()}</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
-        </div>
-        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">外資期貨未平倉</div>
-          ${futuresOi ? `<div style="font-size:.9rem">多單 ${futuresOi.longOi.toLocaleString()}　空單 ${futuresOi.shortOi.toLocaleString()}</div><div style="font-size:.85rem;font-weight:600">淨${futuresOi.netOi>=0?'多':'空'} ${Math.abs(futuresOi.netOi).toLocaleString()}口</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
