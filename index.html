@@ -96,7 +96,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .wl-card .wl-code{font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .wl-card .wl-price{font-size:1.3rem;font-weight:700}
 .wl-card .wl-chg{font-size:.85rem;font-weight:600}
-.wl-card .wl-hl,.wl-card .wl-vol{font-size:.75rem;color:var(--muted);margin-top:4px}
+.wl-card .wl-hl,.wl-card .wl-vol,.wl-card .wl-asof{font-size:.75rem;color:var(--muted);margin-top:4px}
 .wl-card .wl-remove{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
 .wl-empty{text-align:center;color:var(--muted);padding:40px 16px}
 .up{color:var(--red)}.dn{color:var(--green)}
@@ -27640,7 +27640,10 @@ async function fetchWatchlistQuote(code) {
       const high = q.highPrice ?? q.high;
       const low = q.lowPrice ?? q.low;
       const volume = q.total?.tradeVolume ?? q.total?.volume ?? q.volume;
-      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0, high, low, volume };
+      // q.date是唯一確認過的日期欄位(fetch-market-data.py的fugle_quote已驗證過格式)，
+      // 只給日期沒有到秒，但足夠讓使用者判斷「這是今天的還是前一天沒更新」。
+      const asOf = q.date || null;
+      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0, high, low, volume, asOf };
     }
   }
   const sym = isNumericTW ? bareCode+'.TW' : code;
@@ -27648,12 +27651,13 @@ async function fetchWatchlistQuote(code) {
   const meta = chart && chart.meta;
   const quote = chart?.indicators?.quote?.[0];
   const closes = quote?.close;
+  const timestamps = chart?.timestamp;
   if (!meta || meta.regularMarketPrice == null) return null;
   const price = meta.regularMarketPrice;
   // 漲跌：用K線最後兩日計算，不用meta.previousClose/chartPreviousClose——
   // chartPreviousClose是「整個查詢區間開始前」的收盤價，yfFetch用range=5y，
   // 算出來的其實是5年前的價格，拿來當「前一天」會算出離譜的漲跌%(已實測踩到)。
-  let change = 0, chgPct = 0, high, low, volume;
+  let change = 0, chgPct = 0, high, low, volume, asOf;
   if (Array.isArray(closes)) {
     let lastIdx = -1;
     for (let i = closes.length-1; i >= 0; i--) { if (closes[i] != null) { lastIdx = i; break; } }
@@ -27669,9 +27673,12 @@ async function fetchWatchlistQuote(code) {
       high = quote?.high?.[lastIdx];
       low = quote?.low?.[lastIdx];
       volume = quote?.volume?.[lastIdx];
+      if (Array.isArray(timestamps) && timestamps[lastIdx] != null) {
+        asOf = new Date(timestamps[lastIdx]*1000).toISOString().slice(0,10);
+      }
     }
   }
-  return { price, change, changePct: chgPct, high, low, volume };
+  return { price, change, changePct: chgPct, high, low, volume, asOf };
 }
 async function renderWatchlist() {
   const container = document.getElementById('watchlist-container');
@@ -27702,7 +27709,8 @@ async function renderWatchlist() {
       const arrow = up ? '▲' : down ? '▼' : '';
       const hl = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
       const vol = q.volume!=null ? `<div class="wl-vol">量 ${fB(q.volume)}</div>` : '';
-      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}`;
+      const asOf = q.asOf ? `<div class="wl-asof">資料日期 ${escapeHtml(q.asOf)}</div>` : '';
+      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}${asOf}`;
     } catch(e) {
       const el = card.querySelector('.wl-price');
       if (el) el.textContent = '查無報價';
