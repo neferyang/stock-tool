@@ -1083,6 +1083,36 @@ async function fugleFetch(code) {
   }
 }
 
+// 台股ETF淨值/折溢價：TWSE MIS「ETF發行單位變動及淨值揭露」全市場單一檔案
+// (/api/etf-nav代理mis.twse.com.tw/stock/data/all_etf.txt，免key免額度)，
+// 欄位對應依官方介接格式v1.5：a=代號 b=名稱 c=已發行單位數 d=較前日增減
+// e=市價 f=預估淨值 g=預估折溢價% h=前一營業日淨值 i=資料日期 j=資料時間
+async function fetchEtfNav(code) {
+  if (!code) return null;
+  try {
+    const r = await fetch('/api/etf-nav', {signal: AbortSignal.timeout(8000), cache: 'no-store'});
+    if (!r.ok) return null;
+    const d = await r.json();
+    const groups = d?.a1 || [];
+    const num = v => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? null : n; };
+    for (const g of groups) {
+      for (const item of (g.msgArray || [])) {
+        if (String(item.a).trim() === code) {
+          return {
+            price: num(item.e), estNav: num(item.f), premium: num(item.g),
+            priorNav: num(item.h), units: num(item.c), change: num(item.d),
+            date: item.i || null, time: item.j || null,
+          };
+        }
+      }
+    }
+    return null;
+  } catch (e) {
+    console.log('[fetchEtfNav] error:', e.message);
+    return null;
+  }
+}
+
 // 台股歷史K線：Fugle 富果，取代原本靠 CORS_PROXIES 競速抓 Yahoo Finance chart API
 // 當台股主要圖表來源。回傳格式轉成跟 Yahoo chart 相容的 {meta, timestamp, indicators}
 // 形狀，下游 K 線解析邏輯不用改；另外帶一個 market 欄位供呼叫端判斷上市/上櫃。
@@ -26996,7 +27026,7 @@ async function go(){
     // 永遠顯示不出企業健康診斷卡跟財報歷史表格、產業分類也永遠掉回「其他業」。
     // 改用正則一次處理兩種後綴，不管後綴是 .TW 還是 .TWO 都能正確去掉。
     const code = ticker.replace(/\.TWO?$/, '');
-    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult, taiexResult] = await Promise.all([
+    const [twseArr, tpexArr, summaryResult, newsResult, finnhubResult, financialResult, fugleResult, finmindFundResult, taiexResult, etfNavResult] = await Promise.all([
       (!isOTC && isTW) ? twseFetch() : Promise.resolve(null),  // 上市 TWSE
       isOTC ? tpexFetch(code) : Promise.resolve(null),          // 上櫃：FinMind TaiwanStockPER（TPEX官方API目前502）
       !isTW ? yfSummary(ticker) : Promise.resolve(null),        // 美股才用；台股FinMind+TWSE/TPEX+本地52週高低已覆蓋，不用再賭proxy race
@@ -27005,7 +27035,8 @@ async function go(){
       isTW ? getFinancialData(code, isTW) : Promise.resolve(null),  // v4.22：歷年財報數據
       isTW ? fugleFetch(code) : Promise.resolve(null),          // 台股即時報價，優先於 Yahoo
       isTW ? finmindFundamentalsFetch(code) : Promise.resolve(null),  // ROE/毛利率/市值/PEG成長率，不用賭yfSummary的proxy race
-      isTW ? finmindTaiexFetch() : Promise.resolve(null)        // 算Beta用的大盤日收盤，台股才需要（美股beta仍走summaryResult的ks.beta）
+      isTW ? finmindTaiexFetch() : Promise.resolve(null),       // 算Beta用的大盤日收盤，台股才需要（美股beta仍走summaryResult的ks.beta）
+      isTW ? fetchEtfNav(code) : Promise.resolve(null)          // 台股ETF淨值/折溢價：不確定是不是ETF也先打，反正是全市場單一檔案、免key免額度
     ]);
 
     // P2：法人數據（暫時禁用，使用默認值避免超時）
@@ -27472,6 +27503,13 @@ ${indKey==='etf' && (m.totalAssets!=null||m.ytdReturn!=null||m.y3return!=null||m
   ${sc2('3年平均年報酬', m.y3return!=null?f(m.y3return*100,2)+'%':'N/A')}
   ${sc2('費用率', m.expRatio!=null?f(m.expRatio*100,3)+'%':'N/A')}
 </div></div>`:''}
+
+${indKey==='etf' && isTW && etfNavResult?`<div class="sec"><div class="st2">ETF 淨值與折溢價</div><div class="grid">
+  ${sc2('市價', etfNavResult.price!=null?f(etfNavResult.price):'N/A')}
+  ${sc2('預估淨值', etfNavResult.estNav!=null?f(etfNavResult.estNav,4):(etfNavResult.priorNav!=null?f(etfNavResult.priorNav,4)+'（前日）':'待更新'))}
+  ${sc2('折溢價', etfNavResult.premium!=null?(etfNavResult.premium>=0?'+':'')+f(etfNavResult.premium,2)+'%':'待更新')}
+  ${sc2('已發行單位數', etfNavResult.units!=null?fB(etfNavResult.units):'N/A')}
+</div>${etfNavResult.date?`<p style="font-size:.7rem;color:var(--muted);margin-top:6px">資料時間 ${etfNavResult.date} ${etfNavResult.time||''}</p>`:''}</div>`:''}
 
 </details>
 

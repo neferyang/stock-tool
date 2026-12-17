@@ -55,6 +55,8 @@
 !api/fugle-quote.js
 # Fugle 歷史K線 API 代理
 !api/fugle-candles.js
+# 台股ETF淨值/折溢價 API 代理（TWSE MIS公開資料）
+!api/etf-nav.js
 
 # ════════════════════════════════════════════
 # 自動化和數據
