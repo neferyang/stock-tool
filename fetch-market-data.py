@@ -492,7 +492,8 @@ def fetch_otc_market_history():
                 continue
 
             fields = tables[0].get('fields', [])
-            date_idx = next((i for i, f in enumerate(fields) if '日期' in f), None)
+            # 實測欄位名稱是「日 期」(中間有空格)，不是「日期」，比對時先去除所有空白
+            date_idx = next((i for i, f in enumerate(fields) if '日' in f.replace(' ', '') and '期' in f.replace(' ', '')), None)
             amt_idx = next((i for i, f in enumerate(fields) if '金額' in f), None)
             idx_idx = next((i for i, f in enumerate(fields) if '櫃買指數' in f), None)
             if date_idx is None or amt_idx is None or idx_idx is None:
