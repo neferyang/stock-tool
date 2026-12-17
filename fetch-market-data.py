@@ -14,8 +14,6 @@ import pytz
 import sys
 import time
 import re
-import csv
-import io
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -353,91 +351,117 @@ def fetch_tpex_index():
 
 def fetch_futures_oi():
     """
-    外資台指期(臺股期貨)未平倉：改用官方CSV下載取代原本爬futContractsDate HTML頁
-    (原頁面462KB，遇TAIFEX對雲端IP限流或非交易日就回傳空殼頁，已實測連續失敗)。
-    主路徑：futContractsDateDown CSV下載(1.3KB，cp950編碼，當天最快更新)。
-    備援路徑：openapi.taifex.com.tw JSON(不同網域，不怕www站被限流，但更新較慢)。
-    兩者皆已於2026/12/17實測確認可用，身份別實際欄位值為「外資及陸資」。
+    外資台指期(臺股期貨)未平倉：改用官方OpenAPI為主，資料日期落後時改查官網指定
+    日期報表。前一版誤判「限流回傳空殼頁」，實測後發現其實是查到非交易日(查無
+    資料頁，非錯誤)或CSV欄位用錯(抓到成交口數不是未平倉口數)，不是真的被擋。
+    - OpenAPI(MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate)：
+      ContractCode=='臺股期貨'、Item=='外資及陸資'，取OpenInterest(Long/Short/Net)，
+      不是成交口數欄位；但這組API資料常落後一天。
+    - 官網備援(?queryDate=YYYY/MM/DD查指定日期)：臺股期貨跨三列(自營商/投信/外資)，
+      外資那列本身沒有商品名(rowspan續接)；非交易日是HTTP 200+「查無資料」，要跟
+      解析失敗分開判斷，不要誤判成錯誤。
+    兩路都拿不到當天資料時回傳None，交給上層保留前一輪有效值。
     """
     tz = pytz.timezone('Asia/Taipei')
     now_local = datetime.now(pytz.UTC).astimezone(tz)
-    start = now_local - timedelta(days=7)
+    today_str = now_local.strftime('%Y%m%d')
 
-    try:
-        r = requests.post('https://www.taifex.com.tw/cht/3/futContractsDateDown',
-                          data={
-                              'queryStartDate': start.strftime('%Y/%m/%d'),
-                              'queryEndDate': now_local.strftime('%Y/%m/%d'),
-                              'commodityId': 'TXF',
-                          },
-                          headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        r.raise_for_status()
-        text = r.content.decode('cp950', errors='replace')
-        rows = list(csv.DictReader(io.StringIO(text)))
-        if not rows:
-            print('[WARN] 外資台指期未平倉(CSV): 回傳內容為空')
-        else:
-            name_field = next((f for f in rows[0] if '商品名稱' in f), None)
-            identity_field = next((f for f in rows[0] if '身份別' in f), None)
-            if not name_field or not identity_field:
-                print(f'[WARN] 外資台指期未平倉(CSV): 找不到商品名稱/身份別欄位，欄位清單={list(rows[0].keys())}')
-            else:
-                matched = [row for row in rows
-                          if row.get(name_field, '').strip() == '臺股期貨' and '外資' in row.get(identity_field, '')]
-                if not matched:
-                    print(f'[WARN] 外資台指期未平倉(CSV): 無「臺股期貨」+「外資」資料列，共{len(rows)}列')
-                else:
-                    last = matched[-1]
-                    long_field = next((f for f in last if '多方未平倉' in f and '口數' in f), None)
-                    short_field = next((f for f in last if '空方未平倉' in f and '口數' in f), None)
-                    net_field = next((f for f in last if '多空未平倉' in f and '口數' in f and '淨額' in f), None)
-                    if long_field and short_field:
-                        long_oi = int(str(last[long_field]).replace(',', ''))
-                        short_oi = int(str(last[short_field]).replace(',', ''))
-                        net_raw = last.get(net_field) if net_field else None
-                        net_oi = int(str(net_raw).replace(',', '')) if net_raw not in (None, '') else long_oi - short_oi
-                        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
-                        print(f'[OK] 外資台指期未平倉(CSV): 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
-                        return result
-                    print(f'[WARN] 外資台指期未平倉(CSV): 找不到多方/空方未平倉口數欄位，欄位清單={list(last.keys())}')
-    except Exception as e:
-        print(f'[WARN] 外資台指期未平倉(CSV): {e}')
-
-    try:
-        r = requests.get('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        r.raise_for_status()
-        data = r.json()
-        matched = [row for row in data if row.get('ContractCode') == '臺股期貨' and '外資' in str(row.get('Item', ''))]
-        if not matched:
-            print(f'[WARN] 外資台指期未平倉(OpenAPI備援): 找不到「臺股期貨」+「外資」資料，共{len(data)}筆')
-            return None
-        last = matched[-1]
+    def fetch_openapi():
         try:
-            long_oi = int(str(last.get('OpenInterest(Long)', '')).replace(',', ''))
-            short_oi = int(str(last.get('OpenInterest(Short)', '')).replace(',', ''))
-            net_raw = last.get('OpenInterest(Net)')
+            r = requests.get('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate',
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+            r.raise_for_status()
+            data = r.json()
+            matched = [row for row in data if row.get('ContractCode') == '臺股期貨' and row.get('Item') == '外資及陸資']
+            if not matched:
+                return None, f'OpenAPI: 找不到「臺股期貨」+「外資及陸資」資料，共{len(data)}筆'
+            latest = max(matched, key=lambda row: str(row.get('Date', '')))
+            date_raw = str(latest.get('Date', '')).replace('/', '').replace('-', '')
+            long_oi = int(str(latest.get('OpenInterest(Long)', '')).replace(',', ''))
+            short_oi = int(str(latest.get('OpenInterest(Short)', '')).replace(',', ''))
+            net_raw = latest.get('OpenInterest(Net)')
             net_oi = int(str(net_raw).replace(',', '')) if net_raw not in (None, '') else long_oi - short_oi
-        except ValueError:
-            print(f'[WARN] 外資台指期未平倉(OpenAPI備援): 數值解析失敗，原始列={last}')
-            return None
-        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
-        print(f'[OK] 外資台指期未平倉(OpenAPI備援): 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
-        return result
-    except Exception as e:
-        print(f'[WARN] 外資台指期未平倉(OpenAPI備援): {e}')
-        return None
+            return {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi, 'date': date_raw}, None
+        except Exception as e:
+            return None, f'OpenAPI: {e}'
+
+    def fetch_website(query_date_str):
+        try:
+            r = requests.get('https://www.taifex.com.tw/cht/3/futContractsDate',
+                             params={'queryDate': query_date_str},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+            final_url = r.url
+            if r.status_code != 200:
+                return None, f'官網: HTTP {r.status_code}, url={final_url}'
+            html = r.text
+            if '查無資料' in html:
+                return None, f'官網: 查無資料(非交易日或尚未公布)，queryDate={query_date_str}, url={final_url}'
+
+            rows_html = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
+            current_product = None
+            target_cells = None
+            for row_html in rows_html:
+                cells = [re.sub(r'<[^>]+>', '', c).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S)]
+                if len(cells) >= 15:
+                    current_product, identity, data = cells[1], cells[2], cells[3:15]
+                elif len(cells) >= 13:
+                    identity, data = cells[0], cells[1:13]
+                else:
+                    continue
+                if current_product == '臺股期貨' and '外資' in identity:
+                    target_cells = data
+                    break
+            if target_cells is None:
+                title_m = re.search(r'<title>(.*?)</title>', html, re.S)
+                title = title_m.group(1).strip() if title_m else '(無title)'
+                return None, f'官網: 解析失敗，共{len(rows_html)}個<tr>，title={title}, url={final_url}'
+
+            def to_int(s):
+                s = s.replace(',', '')
+                return int(s) if s.lstrip('-').isdigit() else None
+            long_oi = to_int(target_cells[6])
+            short_oi = to_int(target_cells[8])
+            if long_oi is None or short_oi is None:
+                return None, f'官網: 數值解析失敗，原始列={target_cells}'
+            net_oi = long_oi - short_oi
+            return {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi,
+                    'date': query_date_str.replace('/', '')}, None
+        except Exception as e:
+            return None, f'官網: {e}'
+
+    api_result, api_err = fetch_openapi()
+    if api_result and api_result['date'] == today_str:
+        print(f'[OK] 外資台指期未平倉(OpenAPI): 多單{api_result["longOi"]} 空單{api_result["shortOi"]} '
+              f'淨{"多" if api_result["netOi"]>=0 else "空"}{abs(api_result["netOi"])}（{api_result["date"]}）')
+        return api_result
+
+    # OpenAPI無資料或日期落後，查官網當天指定日期報表看是否已公布
+    web_result, web_err = fetch_website(now_local.strftime('%Y/%m/%d'))
+    if web_result:
+        print(f'[OK] 外資台指期未平倉(官網{web_result["date"]}): 多單{web_result["longOi"]} 空單{web_result["shortOi"]} '
+              f'淨{"多" if web_result["netOi"]>=0 else "空"}{abs(web_result["netOi"])}')
+        return web_result
+
+    if api_result:
+        print(f'[WARN] 外資台指期未平倉: 官網查{today_str}失敗（{web_err}），改用OpenAPI落後資料')
+        print(f'[OK] 外資台指期未平倉(OpenAPI落後資料{api_result["date"]}): 多單{api_result["longOi"]} 空單{api_result["shortOi"]} '
+              f'淨{"多" if api_result["netOi"]>=0 else "空"}{abs(api_result["netOi"])}')
+        return api_result
+
+    print(f'[WARN] 外資台指期未平倉: 兩路皆失敗。OpenAPI: {api_err}；官網: {web_err}')
+    return None
 
 
 def fetch_otc_market_history():
     """
-    櫃買指數歷史+上櫃成交金額：改用tradingIndex端點，一次回傳整月資料(不用逐日查60次)。
-    date參數是西元年/月/日(不是民國年)，給該月任一天即可回傳整月交易日資料，
-    往前抓4個月合併去重即可湊滿近60個交易日。2026/12/17實測確認：
+    櫃買指數歷史+上櫃成交金額：改用tradingIndexRpk端點(較完整口徑，含鉅額/權證/ETF等，
+    跟早報數字對得上；tradingIndex只有上櫃股票口徑，數字較小，兩者不要混用)。
+    一次回傳整月資料(不用逐日查60次)，date參數是西元年/月/日(不是民國年)，
+    給該月任一天即可回傳整月交易日資料，往前抓4個月合併去重即可湊滿近60個交易日。
+    2026/12/17實測確認：
     - stat欄位是小寫'ok'
-    - tables[0]['fields'] = ['日期','成交張數','金額（仟元）','筆數','櫃買指數','漲/跌']
-    - data列範例：['115/12/01','848,673','186,850,043','785,490',317.46,14.37]
-      （日期是民國年字串，金額是仟元含逗號字串，指數/漲跌已經是數值）
+    - tables[0]['fields'] 含「日期」「櫃買指數」「金額（仟元）」
+    - 金額單位是仟元含逗號字串，指數/漲跌可能是數值或字串，兩種都要能解析
     """
     tz = pytz.timezone('Asia/Taipei')
     now_local = datetime.now(pytz.UTC).astimezone(tz)
@@ -454,7 +478,7 @@ def fetch_otc_market_history():
             y -= 1
         date_str = f'{y}/{m:02d}/01'
         try:
-            r = requests.get('https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex',
+            r = requests.get('https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndexRpk',
                              params={'date': date_str, 'response': 'json'},
                              headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
             r.raise_for_status()
