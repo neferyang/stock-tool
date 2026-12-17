@@ -408,60 +408,69 @@ def fetch_futures_oi():
 
 def fetch_margin_balance():
     """
-    上市融資餘額：改用exchangeReport/MI_MARGN(個股明細，跟openapi.twse.com.tw
-    v1版是同一份資料但走舊版主站端點)，加總所有股票的「融資今日餘額」。
-    上一輪用openapi.twse.com.tw v1版+*1000仟元換算，加總後跟參考值(4196億)
-    差了近50倍，懷疑是v1版欄位單位跟這個舊版不同，這次改抓舊版重新驗證換算。
+    上市融資餘額：改用rwd/zh/marginTrading/MI_MARGN + selectType=MS(信用交易統計表，
+    全市場單一彙總列，非個股明細)。前兩輪誤用個股明細加總(單位是張/股數不是金額)，
+    第三輪用錯selectType=ALL導致data為空；本輪實測確認資料在payload['tables']裡，
+    不是頂層data，表格含「融資金額(仟元)」列的「今日餘額」欄，即為全市場融資餘額。
     """
-    try:
-        today = datetime.now().strftime('%Y%m%d')
-        r = requests.get('https://www.twse.com.tw/exchangeReport/MI_MARGN',
-                         params={'response': 'json', 'date': today, 'selectType': 'ALL'},
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        r.raise_for_status()
-        payload = r.json()
-        fields = payload.get('fields', [])
-        data = payload.get('data', [])
-        if not data:
-            print('[WARN] 上市融資餘額: TWSE API 無數據')
-            return None
-        print(f'[DEBUG] 上市融資餘額 欄位: {fields}')
-        print(f'[DEBUG] 上市融資餘額 原始資料第一列: {data[0]}')
+    tz = pytz.timezone('Asia/Taipei')
+    now_local = datetime.now(pytz.UTC).astimezone(tz)
+    last_err = None
+    last_debug = None
+    for back in range(7):
+        day = now_local - timedelta(days=back)
+        date_str = day.strftime('%Y%m%d')
+        try:
+            r = requests.get('https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN',
+                             params={'date': date_str, 'selectType': 'MS', 'response': 'json'},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+            r.raise_for_status()
+            payload = r.json()
+            stat = payload.get('stat')
+            if stat != 'OK':
+                last_debug = f'date={date_str} stat={stat} keys={list(payload.keys())}'
+                continue
 
-        # 欄位名稱未經驗證，用「今日餘額」關鍵字找融資那一欄(融資區塊通常在融券前面)
-        balance_idx = None
-        for i, name in enumerate(fields):
-            if '融資' in name and '今日餘額' in name:
-                balance_idx = i
-                break
-        if balance_idx is None:
-            print('[WARN] 上市融資餘額: 找不到「融資...今日餘額」欄位，請依上面DEBUG欄位清單修正')
-            return None
+            tables = payload.get('tables', [])
+            target_table = None
+            for t in tables:
+                fields = t.get('fields', [])
+                title = str(t.get('title', ''))
+                if ('信用交易統計' in title) or (any('項目' in f for f in fields) and any('今日餘額' in f for f in fields)):
+                    target_table = t
+                    break
+            if target_table is None:
+                last_debug = f'date={date_str} stat=OK 但找不到信用交易統計表，tables數={len(tables)}'
+                continue
 
-        total = 0.0
-        counted = 0
-        for row in data:
-            if balance_idx >= len(row):
+            fields = target_table.get('fields', [])
+            rows = target_table.get('data', [])
+            item_idx = next((i for i, f in enumerate(fields) if '項目' in f), None)
+            balance_idx = next((i for i, f in enumerate(fields) if '今日餘額' in f), None)
+            if item_idx is None or balance_idx is None:
+                last_debug = f'date={date_str} stat=OK 欄位缺「項目」或「今日餘額」: {fields}'
                 continue
-            raw = row[balance_idx]
-            if raw is None or raw == '':
+
+            margin_row = next((row for row in rows if '融資金額' in str(row[item_idx])), None)
+            if margin_row is None:
+                last_debug = f'date={date_str} stat=OK 找不到「融資金額」列，項目欄內容: {[row[item_idx] for row in rows]}'
                 continue
-            try:
-                total += float(str(raw).replace(',', ''))
-                counted += 1
-            except ValueError:
-                continue
-        if counted == 0:
-            print('[WARN] 上市融資餘額: 數值解析失敗')
-            return None
-        # 單位沿用上一輪結論(仟元)，*1000轉元再除以1e8算億元；這次換了資料源，
-        # 數字對不對要靠下一輪log比對參考值(4196億)驗證，不是這裡能確定的。
-        result = {'balance': round(total * 1000 / 1e8, 2), 'unit': '億元'}
-        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔，欄位「{fields[balance_idx]}」）')
-        return result
-    except Exception as e:
-        print(f'[WARN] 上市融資餘額: {e}')
-        return None
+
+            raw = margin_row[balance_idx]
+            val_thousand = float(str(raw).replace(',', ''))
+            result = {
+                'balance': round(val_thousand / 100000, 2),
+                'unit': '億元',
+                'date': payload.get('date', date_str),
+            }
+            print(f'[OK] 上市融資餘額: {result["balance"]}億元（資料日期{result["date"]}，融資金額(仟元)今日餘額={raw}）')
+            return result
+        except (requests.exceptions.RequestException, ValueError) as e:
+            last_err = e
+            last_debug = f'date={date_str} exception={e}'
+
+    print(f'[WARN] 上市融資餘額: 近7天皆無資料。最後一次查詢: {last_debug}' + (f'（{last_err}）' if last_err else ''))
+    return None
 
 
 def fetch_institutional_flows():
