@@ -96,7 +96,8 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .wl-card .wl-code{font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .wl-card .wl-price{font-size:1.3rem;font-weight:700}
 .wl-card .wl-chg{font-size:.85rem;font-weight:600}
-.wl-card .wl-hl,.wl-card .wl-vol,.wl-card .wl-asof{font-size:.75rem;color:var(--muted);margin-top:4px}
+.wl-card .wl-hl,.wl-card .wl-vol{font-size:.75rem;color:var(--muted);margin-top:4px}
+.wl-asof-header{font-size:.8rem;color:var(--muted);margin-bottom:10px}
 .wl-card .wl-remove{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
 .wl-empty{text-align:center;color:var(--muted);padding:40px 16px}
 .up{color:var(--red)}.dn{color:var(--green)}
@@ -27641,9 +27642,10 @@ async function fetchWatchlistQuote(code) {
       const low = q.lowPrice ?? q.low;
       const volume = q.total?.tradeVolume ?? q.total?.volume ?? q.volume;
       // q.date是唯一確認過的日期欄位(fetch-market-data.py的fugle_quote已驗證過格式)，
-      // 只給日期沒有到秒，但足夠讓使用者判斷「這是今天的還是前一天沒更新」。
+      // 只給日期沒有到秒；Fugle這條路徑是即時報價，用「現在」當資料時間比較準確，
+      // 不是用這個只到日期的欄位(見renderWatchlist組合isLive卡片的時間戳)。
       const asOf = q.date || null;
-      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0, high, low, volume, asOf };
+      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0, high, low, volume, asOf, isLive: true };
     }
   }
   const sym = isNumericTW ? bareCode+'.TW' : code;
@@ -27678,7 +27680,25 @@ async function fetchWatchlistQuote(code) {
       }
     }
   }
-  return { price, change, changePct: chgPct, high, low, volume, asOf };
+  return { price, change, changePct: chgPct, high, low, volume, asOf, isLive: false };
+}
+// 清單裡每檔資料時間通常都一樣，分開印在每張卡片很多餘，改成整頁共用一行：
+// 有任何一檔走到即時報價(Fugle)就顯示「現在」的月/日 時:分；全部都是EOD後援
+// 資料才顯示到日期(月/日)，不假裝有時分那麼準。
+function formatAsOfLabel(results) {
+  const anyLive = results.some(q => q && q.isLive);
+  if (anyLive) {
+    const now = new Date();
+    const mm = String(now.getMonth()+1).padStart(2,'0');
+    const dd = String(now.getDate()).padStart(2,'0');
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mi = String(now.getMinutes()).padStart(2,'0');
+    return `${mm}/${dd} ${hh}:${mi}`;
+  }
+  const dates = results.filter(q => q && q.asOf).map(q => q.asOf).sort();
+  if (!dates.length) return null;
+  const [, mm, dd] = dates[dates.length-1].split('-');
+  return `${mm}/${dd}`;
 }
 async function renderWatchlist() {
   const container = document.getElementById('watchlist-container');
@@ -27688,7 +27708,7 @@ async function renderWatchlist() {
     container.innerHTML = '<div class="wl-empty">還沒有追蹤任何股票。查詢個股後，點名稱旁邊的☆即可加入追蹤清單。</div>';
     return;
   }
-  container.innerHTML = `<div class="wl-grid">${list.map(x => `
+  container.innerHTML = `<div class="wl-asof-header" id="wl-asof-header"></div><div class="wl-grid">${list.map(x => `
     <div class="wl-card" data-code="${x.code}">
       <button type="button" class="wl-remove" title="移除" onclick="event.stopPropagation();removeFromWatchlistAndRerender('${x.code.replace(/'/g,"\\'")}')">✕</button>
       <div class="wl-name">${escapeHtml(x.name)}</div>
@@ -27698,24 +27718,28 @@ async function renderWatchlist() {
   container.querySelectorAll('.wl-card').forEach(card => {
     card.addEventListener('click', () => openWatchlistTicker(card.dataset.code));
   });
-  await Promise.all(list.map(async x => {
+  const results = await Promise.all(list.map(async x => {
     const card = container.querySelector(`.wl-card[data-code="${CSS.escape(x.code)}"]`);
-    if (!card) return;
+    if (!card) return null;
     try {
       const q = await fetchWatchlistQuote(x.code);
-      if (!q) { card.querySelector('.wl-price').textContent = '查無報價'; return; }
+      if (!q) { card.querySelector('.wl-price').textContent = '查無報價'; return null; }
       const up = q.change > 0, down = q.change < 0;
       const cls = up ? 'up' : down ? 'dn' : '';
       const arrow = up ? '▲' : down ? '▼' : '';
       const hl = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
       const vol = q.volume!=null ? `<div class="wl-vol">量 ${fB(q.volume)}</div>` : '';
-      const asOf = q.asOf ? `<div class="wl-asof">資料日期 ${escapeHtml(q.asOf)}</div>` : '';
-      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}${asOf}`;
+      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}`;
+      return q;
     } catch(e) {
       const el = card.querySelector('.wl-price');
       if (el) el.textContent = '查無報價';
+      return null;
     }
   }));
+  const asOfLabel = formatAsOfLabel(results);
+  const header = document.getElementById('wl-asof-header');
+  if (header) header.textContent = asOfLabel ? `資料時間 ${asOfLabel}` : '';
 }
 
 // jump-nav是橫向捲動列表，沒有任何「還有更多」的提示，使用者容易以為看到的
