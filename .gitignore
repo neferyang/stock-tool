@@ -93,6 +93,8 @@
 !generate-news-highlights.py
 # 市場指數抓取腳本
 !fetch-market-data.py
+# TAIFEX一次性診斷腳本(手動觸發，不接入正式流程)
+!taifex_diagnostic.py
 # 市場指數數據
 !market-data.json
 # 市場分析結果
@@ -119,6 +121,8 @@
 !.github/workflows/daily-report-update.yml
 # 排程補跑監控工作流
 !.github/workflows/schedule-watchdog.yml
+# TAIFEX一次性診斷工作流(手動觸發)
+!.github/workflows/taifex-diagnostic.yml
 # Dependabot：監控 GitHub Actions 版本更新
 !.github/dependabot.yml
 

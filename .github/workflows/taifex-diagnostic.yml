@@ -1,0 +1,27 @@
+name: TAIFEX Diagnostic (manual, one-off)
+
+# 一次性診斷用：手動觸發，不排程、不寫入任何正式資料檔案。目的是用無頭瀏覽器
+# 實際打開TAIFEX查詢頁，把頁面結構/網路請求印到workflow log，供人工讀log後
+# 再寫正式的資料擷取邏輯。不是長期保留的排程workflow，事情辦完可以整個刪掉。
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Run TAIFEX diagnostic
+        run: python taifex_diagnostic.py
