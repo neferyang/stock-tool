@@ -5,6 +5,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store'); // 即時報價，沒明講不快取的話邊緣節點/瀏覽器可能把舊報價當成還沒過期繼續回傳
 
   if (req.method === 'OPTIONS') {
     res.status(200).end();
