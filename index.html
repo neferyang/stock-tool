@@ -27738,6 +27738,20 @@ function formatAsOfLabel(results) {
   const [, mm, dd] = dates[dates.length-1].split('-');
   return `${mm}/${dd}`;
 }
+// ETF代號慣例：00開頭(0050/00878/00981A)，跟一般個股(2330/2317等4位數字不以00
+// 開頭)區分，追蹤清單用這個把兩類分開顯示、ETF卡片另外補淨值/折溢價。
+function isEtfCode(code) {
+  const bare = code.replace(/\.TWO?$/, '');
+  return /^00\d{2,5}[A-Z]?$/.test(bare);
+}
+function watchlistCardSkeleton(x) {
+  return `<div class="wl-card" data-code="${x.code}">
+    <button type="button" class="wl-remove" title="移除" onclick="event.stopPropagation();removeFromWatchlistAndRerender('${x.code.replace(/'/g,"\\'")}')">✕</button>
+    <div class="wl-name">${escapeHtml(x.name)}</div>
+    <div class="wl-code">${escapeHtml(x.code)}</div>
+    <div class="wl-price">載入中…</div>
+  </div>`;
+}
 async function renderWatchlist() {
   const container = document.getElementById('watchlist-container');
   if (!container) return;
@@ -27746,13 +27760,10 @@ async function renderWatchlist() {
     container.innerHTML = '<div class="wl-empty">還沒有追蹤任何股票。查詢個股後，點名稱旁邊的☆即可加入追蹤清單。</div>';
     return;
   }
-  container.innerHTML = `<div class="wl-asof-header" id="wl-asof-header"></div><div class="wl-grid">${list.map(x => `
-    <div class="wl-card" data-code="${x.code}">
-      <button type="button" class="wl-remove" title="移除" onclick="event.stopPropagation();removeFromWatchlistAndRerender('${x.code.replace(/'/g,"\\'")}')">✕</button>
-      <div class="wl-name">${escapeHtml(x.name)}</div>
-      <div class="wl-code">${escapeHtml(x.code)}</div>
-      <div class="wl-price">載入中…</div>
-    </div>`).join('')}</div>`;
+  const stocks = list.filter(x => !isEtfCode(x.code));
+  const etfs = list.filter(x => isEtfCode(x.code));
+  const section = (title, items) => items.length ? `<div class="st2" style="margin:16px 0 10px">${title}</div><div class="wl-grid">${items.map(watchlistCardSkeleton).join('')}</div>` : '';
+  container.innerHTML = `<div class="wl-asof-header" id="wl-asof-header"></div>${section('個股', stocks)}${section('ETF', etfs)}`;
   container.querySelectorAll('.wl-card').forEach(card => {
     card.addEventListener('click', () => openWatchlistTicker(card.dataset.code));
   });
@@ -27760,14 +27771,27 @@ async function renderWatchlist() {
     const card = container.querySelector(`.wl-card[data-code="${CSS.escape(x.code)}"]`);
     if (!card) return null;
     try {
-      const q = await fetchWatchlistQuote(x.code);
+      const isEtf = isEtfCode(x.code);
+      const bareCode = x.code.replace(/\.TWO?$/, '');
+      const [q, nav] = await Promise.all([
+        fetchWatchlistQuote(x.code),
+        isEtf ? fetchEtfNav(bareCode) : Promise.resolve(null),
+      ]);
       if (!q) { card.querySelector('.wl-price').textContent = '查無報價'; return null; }
       const up = q.change > 0, down = q.change < 0;
       const cls = up ? 'up' : down ? 'dn' : '';
       const arrow = up ? '▲' : down ? '▼' : '';
-      const hl = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
+      // ETF卡片優先顯示淨值/折溢價(對ETF投資人更有意義)，查不到才退回高/低
+      let extra;
+      if (isEtf && nav) {
+        const estNav = nav.estNav!=null ? f(nav.estNav,4) : (nav.priorNav!=null ? f(nav.priorNav,4)+'（前日）' : '待更新');
+        const premium = nav.premium!=null ? `<span style="color:${nav.premium>0?'var(--red)':nav.premium<0?'var(--green)':'var(--muted)'}">${nav.premium>0?'+':''}${f(nav.premium,2)}%</span>` : '待更新';
+        extra = `<div class="wl-hl">淨值 ${estNav}　折溢價 ${premium}</div>`;
+      } else {
+        extra = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
+      }
       const vol = q.volume!=null ? `<div class="wl-vol">量 ${fB(q.volume)}</div>` : '';
-      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}`;
+      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${extra}${vol}`;
       return q;
     } catch(e) {
       const el = card.querySelector('.wl-price');
