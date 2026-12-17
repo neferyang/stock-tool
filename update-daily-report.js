@@ -146,6 +146,11 @@ function shouldUpdate(market, newItems) {
   return true;
 }
 
+// 排行長條圖用的結構化數字列(跟items文字並存，不取代)：{name, price, changePct, arrow, date}
+function toRow(label, d) {
+  return d ? { name: label, price: d.price, changePct: d.changePct, arrow: d.arrow, date: d.date } : null;
+}
+
 function updateMarkets(markets, indices) {
   if (!markets || !Array.isArray(markets)) return;
 
@@ -165,6 +170,7 @@ function updateMarkets(markets, indices) {
       if (sox) items.push(`費城半導體指數：${buildDisplayStr(sox)}`);
       if (items.length > 0 && shouldUpdate(market, items)) {
         market.items = items;
+        market.rows = [toRow('道瓊', dji), toRow('標普500', sp), toRow('那斯達克', nasdaq), toRow('費半', sox)].filter(Boolean);
         console.log(`✅ 美國股市更新 (${items.length} 項)`);
       }
     }
@@ -174,7 +180,7 @@ function updateMarkets(markets, indices) {
       const d = findIndexData(indices, ['日經', 'N225', 'JP']);
       if (d) {
         const items = [`日經225：${buildDisplayStr(d)}`];
-        if (shouldUpdate(market, items)) { market.items = items; console.log('✅ 日經225 更新'); }
+        if (shouldUpdate(market, items)) { market.items = items; market.rows = [toRow('日經225', d)]; console.log('✅ 日經225 更新'); }
       }
     }
 
@@ -183,7 +189,7 @@ function updateMarkets(markets, indices) {
       const d = findIndexData(indices, ['KOSPI', 'KR']);
       if (d) {
         const items = [`KOSPI：${buildDisplayStr(d)}`];
-        if (shouldUpdate(market, items)) { market.items = items; console.log('✅ 南韓 KOSPI 更新'); }
+        if (shouldUpdate(market, items)) { market.items = items; market.rows = [toRow('KOSPI', d)]; console.log('✅ 南韓 KOSPI 更新'); }
       }
     }
 
@@ -192,16 +198,28 @@ function updateMarkets(markets, indices) {
       const d = findIndexData(indices, ['台灣加權', 'TWII', 'TW']);
       if (d) {
         const items = [`台灣加權指數：${buildDisplayStr(d)}`];
-        if (shouldUpdate(market, items)) { market.items = items; console.log('✅ 台灣加權指數更新'); }
+        if (shouldUpdate(market, items)) { market.items = items; market.rows = [toRow('加權指數', d)]; console.log('✅ 台灣加權指數更新'); }
       }
     }
 
-    // 黃金
-    if (name.includes('黃金') || name.includes('商品')) {
-      const d = findIndexData(indices, ['黃金', 'GOLD', 'GC=F']);
-      if (d) {
-        const items = [`黃金：${buildDisplayStr(d)}`];
-        if (shouldUpdate(market, items)) { market.items = items; console.log('✅ 黃金更新'); }
+    // 匯率商品(黃金/美元指數/美元兌新台幣/布蘭特/WTI原油)：原本只有黃金，擴充進
+    // 美元指數/匯率/原油，比照Grok版參考報告把這幾項放同一區塊。
+    if (name.includes('黃金') || name.includes('商品') || name.includes('匯率')) {
+      const gold = findIndexData(indices, ['黃金', 'GOLD', 'GC=F']);
+      const dxy = findIndexData(indices, ['美元指數', 'DX-Y']);
+      const twd = findIndexData(indices, ['新台幣', 'TWD']);
+      const brent = findIndexData(indices, ['布蘭特', 'BZ=F']);
+      const wti = findIndexData(indices, ['WTI', 'CL=F']);
+      const items = [];
+      if (gold) items.push(`黃金：${buildDisplayStr(gold)}`);
+      if (dxy) items.push(`美元指數：${buildDisplayStr(dxy)}`);
+      if (twd) items.push(`美元兌新台幣：${buildDisplayStr(twd)}`);
+      if (brent) items.push(`布蘭特原油：${buildDisplayStr(brent)}`);
+      if (wti) items.push(`WTI原油：${buildDisplayStr(wti)}`);
+      if (items.length > 0 && shouldUpdate(market, items)) {
+        market.items = items;
+        market.rows = [toRow('黃金', gold), toRow('美元指數', dxy), toRow('美元兌新台幣', twd), toRow('布蘭特原油', brent), toRow('WTI原油', wti)].filter(Boolean);
+        console.log(`✅ 匯率商品更新 (${items.length} 項)`);
       }
     }
 
@@ -212,7 +230,11 @@ function updateMarkets(markets, indices) {
       const items = [];
       if (sensex) items.push(`SENSEX：${buildDisplayStr(sensex)}`);
       if (nifty) items.push(`NIFTY 50：${buildDisplayStr(nifty)}`);
-      if (items.length > 0 && shouldUpdate(market, items)) { market.items = items; console.log('✅ 印度市場更新'); }
+      if (items.length > 0 && shouldUpdate(market, items)) {
+        market.items = items;
+        market.rows = [toRow('SENSEX', sensex), toRow('NIFTY 50', nifty)].filter(Boolean);
+        console.log('✅ 印度市場更新');
+      }
     }
 
     // 越南（正確 ticker 為 ^VNINDEX.VN，先前漏了開頭的 ^ 才誤判無資料）
@@ -220,7 +242,7 @@ function updateMarkets(markets, indices) {
       const vnindex = findIndexData(indices, ['VN-Index', 'VN']);
       if (vnindex) {
         const items = [`VN-Index：${buildDisplayStr(vnindex)}`];
-        if (shouldUpdate(market, items)) { market.items = items; console.log('✅ 越南市場更新'); }
+        if (shouldUpdate(market, items)) { market.items = items; market.rows = [toRow('VN-Index', vnindex)]; console.log('✅ 越南市場更新'); }
       }
     }
   }

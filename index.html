@@ -28105,6 +28105,43 @@ function renderMarketReport(data) {
     </div>`;
     })()}
 
+    <!-- 市場概況：先給一條快速掃視用的排行長條圖(全部市場按漲跌%排序)，詳細分析
+         文字保留在下面各市場卡片，不是互相取代。 -->
+    ${(() => {
+      const allRows = [];
+      (data.markets || []).forEach(m => (m.rows || []).forEach(r => allRows.push(r)));
+      if (!allRows.length) return '';
+      const fxNames = new Set(['黃金', '美元指數', '美元兌新台幣', '布蘭特原油', 'WTI原油']);
+      const stockRows = allRows.filter(r => !fxNames.has(r.name));
+      const fxRows = allRows.filter(r => fxNames.has(r.name));
+
+      // 排行長條圖：依漲跌%排序(高到低)，bar從0開始(漲跌%本身就是以0為中心的
+      // 量值，不是像指數那種非0起跳的絕對值，跟加權指數用折線圖是不同情況)，
+      // 寬度依整組最大絕對值等比例縮放。
+      const renderRankedBars = (rows) => {
+        if (!rows.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const sorted = [...rows].sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0));
+        const maxAbs = Math.max(1, ...sorted.map(r => Math.abs(r.changePct ?? 0)));
+        return sorted.map(r => {
+          const pct = r.changePct ?? 0;
+          const color = pct > 0 ? 'var(--red)' : pct < 0 ? 'var(--green)' : 'var(--muted)';
+          const width = Math.abs(pct) / maxAbs * 100;
+          return `<div style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px">
+            <div style="flex:0 0 76px;color:#666">${escapeHtml(r.name)}</div>
+            <div style="flex:1;background:#e5e7eb;border-radius:4px;overflow:hidden;height:10px"><div style="width:${width}%;height:100%;background:${color}"></div></div>
+            <div style="flex:0 0 60px;text-align:right;color:${color};font-weight:600">${pct>=0?'+':''}${pct.toFixed(2)}%</div>
+          </div>`;
+        }).join('');
+      };
+
+      return `
+    <div class="report-card" style="padding:20px;">
+      <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📊 全球市場漲跌排行</h3>
+      ${renderRankedBars(stockRows)}
+      ${fxRows.length ? `<div style="font-size:.85rem;color:#666;font-weight:700;margin:16px 0 10px">匯率商品</div>${renderRankedBars(fxRows)}` : ''}
+    </div>`;
+    })()}
+
     <!-- 市場概況 -->
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">🌍 全球市場概況</h3>
