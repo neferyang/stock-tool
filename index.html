@@ -215,6 +215,14 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* 分頁列(shared-header.js產生)：3個分頁等寬平分，手機窄螢幕縮小padding/gap/字體
+   避免文字換成兩行(原本2個分頁時夠寬，加到3個後擠壓造成每個標籤斷行) */
+.apptab{flex:1;padding:14px 12px;text-decoration:none;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .3s;white-space:nowrap;overflow:hidden}
+@media(max-width:480px){
+  .apptab{padding:10px 2px;gap:3px;font-size:.78rem}
+  .apptab svg{width:15px;height:15px;flex-shrink:0}
+}
+
 /* ═══════════════ 響應式設計 ═══════════════ */
 @media(max-width:640px){
   .header{padding:24px 20px;margin-bottom:20px}

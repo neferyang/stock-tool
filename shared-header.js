@@ -14,7 +14,7 @@ function renderAppHeader({ containerSelector, activeTab, icon, title, version, s
   const tabsHtml = tabs.map(t => {
     const active = t.key === activeTab;
     const hoverAttrs = active ? '' : ` onmouseover="this.style.color='var(--text)';this.style.background='#fff'" onmouseout="this.style.color='var(--muted)';this.style.background='#f9fafb'"`;
-    return `<a href="#${t.key}" data-tab-link="${t.key}" role="tab" aria-selected="${active}" aria-controls="${t.panel}" onclick="event.preventDefault();switchTab('${t.key}')" style="flex:1;padding:14px 20px;text-decoration:none;color:${active ? 'var(--text)' : 'var(--muted)'};font-weight:600;border-bottom:3px solid ${active ? 'var(--accent)' : 'transparent'};background:${active ? '#fff' : '#f9fafb'};text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .3s;"${hoverAttrs}>${t.icon} ${t.label}</a>`;
+    return `<a href="#${t.key}" data-tab-link="${t.key}" role="tab" aria-selected="${active}" aria-controls="${t.panel}" onclick="event.preventDefault();switchTab('${t.key}')" class="apptab" style="color:${active ? 'var(--text)' : 'var(--muted)'};border-bottom:3px solid ${active ? 'var(--accent)' : 'transparent'};background:${active ? '#fff' : '#f9fafb'};"${hoverAttrs}>${t.icon} ${t.label}</a>`;
   }).join('');
 
   const progressHtml = showProgress ? `
