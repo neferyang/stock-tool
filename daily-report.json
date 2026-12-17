@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-17T07:52:21.719Z",
+  "lastUpdated": "2026-12-17T08:05:20.391Z",
   "date": "2026年12月17日（星期四）",
   "basedOn": "2026年12月16日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -48,14 +48,14 @@
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,704（12/17，▲1.80%）"
+        "黃金：3,702（12/17，▲1.72%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。"
     },
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,651（12/17，▼0.43%）"
+        "VN-Index：1,649（12/17，▼0.54%）"
       ],
       "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。"
     }
@@ -122,7 +122,7 @@
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.08（12/17）",
+            "current": "33.10（12/17）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -228,31 +228,36 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54WFBtcTFHQ0JvWmtUNEY4VG51bWNJREZMY3pMTG5jc0hDTUdqV2tUWU9VUUpwVHBrWTRhcVV2LWpySGJ0WUJ4dy1lR193Wmlqc3FpbVZWOTE4dw?oc=5"
     },
     {
-      "title": "台股強彈1400點、台幣卻走貶 外資期貨淨空單再破10萬口 - Newtalk新聞",
+      "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9WTjhZempoU2ZISi1kcmhHcHlFcWx5VE1yOXc2eXNlY1BNbTNhNjI4VXRCY2xkWEUwX3NyTE5HQllSWm1rZFJEak1WbEJNZEZEQVFreXNVc0FVZlk?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EVzQxQWRfc3NtSzg2aVNuYUNqVkI3YkVkSHRYWG5wV3FXUDZrYUZibXVZem9uaWJjRldfV1VoQWRYRFFqeWJ0a2FrV1FEbFRsT1pSOVo1ZnZJQdIBX0FVX3lxTFBKQ29maEp2MHdVbzZDbDFlY1Zud0hCREY3czNxbU5hOXBJQU9CMHZsQTd5Yy1HNUJ5QlVmZmpzbklFUFhWR3kyU1ROOTBzZVUycFNpMVZHenFUeG1yaWZ3?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "美股全面上漲",
-      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
+      "title": "股金罕見齊揚",
+      "content": "費半飆近6%帶動股市大漲之際，避險黃金亦漲逾1.7%，呈現風險與防禦並進的背離現象。"
     },
     {
       "emoji": "2️⃣",
-      "title": "亞股跟風美股",
-      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
+      "title": "政治施壓央行",
+      "content": "川普要求降息遭聯準會官員無視，市場需警惕過早放寬恐推升美債殖利率並加重借貸成本。"
     },
     {
       "emoji": "3️⃣",
-      "title": "貴金屬波動",
-      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
+      "title": "降息預期分歧",
+      "content": "CPI回落但通膨壓力未解，華爾街對明年政策現升息四次與衰退擔憂的極端分歧。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/17 下午4:05:20",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/17 下午3:52:21",
@@ -3745,11 +3750,57 @@
       "value": 8955.45,
       "avg20": 7507.37,
       "vsAvgPct": 19.3,
-      "unit": "億元"
-    },
-    "marginBalance": {
-      "balance": 84.97,
-      "unit": "億元"
+      "unit": "億元",
+      "history": [
+        {
+          "date": "12/01",
+          "value": 10428.33
+        },
+        {
+          "date": "12/02",
+          "value": 10224.53
+        },
+        {
+          "date": "12/03",
+          "value": 7834.12
+        },
+        {
+          "date": "12/04",
+          "value": 8833.72
+        },
+        {
+          "date": "12/07",
+          "value": 6914.08
+        },
+        {
+          "date": "12/08",
+          "value": 6299.35
+        },
+        {
+          "date": "12/09",
+          "value": 5667.31
+        },
+        {
+          "date": "12/10",
+          "value": 6063.75
+        },
+        {
+          "date": "12/11",
+          "value": 6196.79
+        },
+        {
+          "date": "12/14",
+          "value": 6390.77
+        },
+        {
+          "date": "12/15",
+          "value": 6280.26
+        },
+        {
+          "date": "12/16",
+          "value": 8955.45
+        }
+      ]
     }
   }
 }
