@@ -28068,10 +28068,17 @@ function renderMarketReport(data) {
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;display:flex;align-items:baseline;gap:8px;">📈 大盤總覽${ovDate?`<span style="font-size:.75rem;font-weight:400;color:var(--muted)">資料時間 ${escapeHtml(ovDate)}</span>`:''}</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">加權指數</div>${idxCard(ov.weighted)}
           ${ov.weightedHistory ? `<div style="margin-top:8px">${renderLineSpark(ov.weightedHistory,'var(--accent)')}</div>` : ''}
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <div style="font-size:.78rem;color:#666;">上市成交金額（近30交易日）</div>
+              ${turnover ? `<div style="font-size:.75rem;color:#666">今日${turnover.value.toLocaleString()}億・較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : ''}
+            </div>
+            ${turnoverChart}
+          </div>
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">櫃買指數</div>${idxCard(ov.otc)}
@@ -28085,14 +28092,7 @@ function renderMarketReport(data) {
           <div style="font-size:.85rem;color:#666;margin-bottom:8px;">三大法人買賣超</div>${flowChart}
         </div>
       </div>
-      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-          <div style="font-size:.85rem;color:#666;">上市成交金額（近30交易日）</div>
-          ${turnover ? `<div style="font-size:.8rem;color:#666">今日${turnover.value.toLocaleString()}億・較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : ''}
-        </div>
-        ${turnoverChart}
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
           ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
