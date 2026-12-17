@@ -370,6 +370,7 @@ def fetch_futures_oi():
         rows_html = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
         current_product = None
         target_cells = None
+        seen = []
         for row_html in rows_html:
             cells = [re.sub(r'<[^>]+>', '', c).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S)]
             if len(cells) >= 15:
@@ -378,11 +379,13 @@ def fetch_futures_oi():
                 identity, data = cells[0], cells[1:13]
             else:
                 continue
+            seen.append((current_product, identity, len(cells)))
             if current_product == '臺股期貨' and identity == '外資':
                 target_cells = data
                 break
         if target_cells is None:
-            print('[WARN] 外資台指期未平倉: 找不到「臺股期貨」「外資」那一列，頁面結構可能變了')
+            print(f'[WARN] 外資台指期未平倉: 找不到「臺股期貨」「外資」那一列，頁面結構可能變了')
+            print(f'[DEBUG] 外資台指期未平倉: 共解析{len(rows_html)}個<tr>，有效資料列(商品,身份別,欄數)前20個: {seen[:20]}')
             return None
 
         def to_int(s):
