@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-17T08:05:20.391Z",
+  "lastUpdated": "2026-12-17T08:15:22.837Z",
   "date": "2026年12月17日（星期四）",
   "basedOn": "2026年12月16日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -48,7 +48,7 @@
     {
       "name": "🥇 黃金",
       "items": [
-        "黃金：3,702（12/17，▲1.72%）"
+        "黃金：3,699（12/17，▲1.66%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。"
     },
@@ -116,7 +116,7 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.47（12/17）",
+            "current": "106.50（12/17）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
@@ -228,31 +228,36 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54WFBtcTFHQ0JvWmtUNEY4VG51bWNJREZMY3pMTG5jc0hDTUdqV2tUWU9VUUpwVHBrWTRhcVV2LWpySGJ0WUJ4dy1lR193Wmlqc3FpbVZWOTE4dw?oc=5"
     },
     {
-      "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
+      "title": "台股強彈1400點、台幣卻走貶 外資期貨淨空單再破10萬口 - Newtalk新聞",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EVzQxQWRfc3NtSzg2aVNuYUNqVkI3YkVkSHRYWG5wV3FXUDZrYUZibXVZem9uaWJjRldfV1VoQWRYRFFqeWJ0a2FrV1FEbFRsT1pSOVo1ZnZJQdIBX0FVX3lxTFBKQ29maEp2MHdVbzZDbDFlY1Zud0hCREY3czNxbU5hOXBJQU9CMHZsQTd5Yy1HNUJ5QlVmZmpzbklFUFhWR3kyU1ROOTBzZVUycFNpMVZHenFUeG1yaWZ3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9WTjhZempoU2ZISi1kcmhHcHlFcWx5VE1yOXc2eXNlY1BNbTNhNjI4VXRCY2xkWEUwX3NyTE5HQllSWm1rZFJEak1WbEJNZEZEQVFreXNVc0FVZlk?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "股金罕見齊揚",
-      "content": "費半飆近6%帶動股市大漲之際，避險黃金亦漲逾1.7%，呈現風險與防禦並進的背離現象。"
+      "title": "美股全面上漲",
+      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
     },
     {
       "emoji": "2️⃣",
-      "title": "政治施壓央行",
-      "content": "川普要求降息遭聯準會官員無視，市場需警惕過早放寬恐推升美債殖利率並加重借貸成本。"
+      "title": "亞股跟風美股",
+      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
     },
     {
       "emoji": "3️⃣",
-      "title": "降息預期分歧",
-      "content": "CPI回落但通膨壓力未解，華爾街對明年政策現升息四次與衰退擔憂的極端分歧。"
+      "title": "貴金屬波動",
+      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/17 下午4:15:22",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/17 下午4:05:20",
@@ -3747,11 +3752,79 @@
       "flat": 153
     },
     "turnover": {
-      "value": 8955.45,
-      "avg20": 7507.37,
-      "vsAvgPct": 19.3,
+      "value": 7566.73,
+      "avg20": 8030.66,
+      "vsAvgPct": -5.8,
       "unit": "億元",
       "history": [
+        {
+          "date": "11/06",
+          "value": 13210.72
+        },
+        {
+          "date": "11/09",
+          "value": 8770.26
+        },
+        {
+          "date": "11/10",
+          "value": 10340.12
+        },
+        {
+          "date": "11/11",
+          "value": 8762.95
+        },
+        {
+          "date": "11/12",
+          "value": 10568.42
+        },
+        {
+          "date": "11/13",
+          "value": 9515.8
+        },
+        {
+          "date": "11/16",
+          "value": 9031.15
+        },
+        {
+          "date": "11/17",
+          "value": 10128.68
+        },
+        {
+          "date": "11/18",
+          "value": 10751.74
+        },
+        {
+          "date": "11/19",
+          "value": 9429.89
+        },
+        {
+          "date": "11/20",
+          "value": 9353.1
+        },
+        {
+          "date": "11/23",
+          "value": 11137.43
+        },
+        {
+          "date": "11/24",
+          "value": 4325.6
+        },
+        {
+          "date": "11/25",
+          "value": 12297.62
+        },
+        {
+          "date": "11/26",
+          "value": 8453.37
+        },
+        {
+          "date": "11/27",
+          "value": 6946.61
+        },
+        {
+          "date": "11/30",
+          "value": 10444.33
+        },
         {
           "date": "12/01",
           "value": 10428.33
@@ -3799,8 +3872,135 @@
         {
           "date": "12/16",
           "value": 8955.45
+        },
+        {
+          "date": "12/17",
+          "value": 7566.73
         }
       ]
-    }
+    },
+    "weightedHistory": [
+      {
+        "date": "11/06",
+        "value": 39701.64
+      },
+      {
+        "date": "11/09",
+        "value": 41661.7
+      },
+      {
+        "date": "11/10",
+        "value": 42711.92
+      },
+      {
+        "date": "11/11",
+        "value": 44257.15
+      },
+      {
+        "date": "11/12",
+        "value": 43091.87
+      },
+      {
+        "date": "11/13",
+        "value": 43675.12
+      },
+      {
+        "date": "11/16",
+        "value": 41040.08
+      },
+      {
+        "date": "11/17",
+        "value": 40092.11
+      },
+      {
+        "date": "11/18",
+        "value": 40194.91
+      },
+      {
+        "date": "11/19",
+        "value": 38426.89
+      },
+      {
+        "date": "11/20",
+        "value": 36033.29
+      },
+      {
+        "date": "11/23",
+        "value": 36811.89
+      },
+      {
+        "date": "11/24",
+        "value": 40122.35
+      },
+      {
+        "date": "11/25",
+        "value": 38195.43
+      },
+      {
+        "date": "11/26",
+        "value": 39151.81
+      },
+      {
+        "date": "11/27",
+        "value": 39308.08
+      },
+      {
+        "date": "11/30",
+        "value": 41119.55
+      },
+      {
+        "date": "12/01",
+        "value": 41540.04
+      },
+      {
+        "date": "12/02",
+        "value": 41252.01
+      },
+      {
+        "date": "12/03",
+        "value": 42043.09
+      },
+      {
+        "date": "12/04",
+        "value": 40963.46
+      },
+      {
+        "date": "12/07",
+        "value": 38886.28
+      },
+      {
+        "date": "12/08",
+        "value": 38976.81
+      },
+      {
+        "date": "12/09",
+        "value": 38633.29
+      },
+      {
+        "date": "12/10",
+        "value": 38880.12
+      },
+      {
+        "date": "12/11",
+        "value": 36814.39
+      },
+      {
+        "date": "12/14",
+        "value": 37028.17
+      },
+      {
+        "date": "12/15",
+        "value": 36102.06
+      },
+      {
+        "date": "12/16",
+        "value": 36866.52
+      },
+      {
+        "date": "12/17",
+        "value": 38267.23
+      }
+    ],
+    "marginBalance": null
   }
 }
