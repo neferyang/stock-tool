@@ -228,20 +228,38 @@ def fetch_tpex_index():
 
 def fetch_institutional_flows():
     """
-    三大法人買賣金額統計表（全市場，非個股）：TWSE OpenAPI BFI82U。
-    欄位名稱未經實際驗證（sandbox 連不到 openapi.twse.com.tw），失敗或欄位對不上
-    時印出原始第一列資料到 log，供下一輪依實際回傳修正，不讓整個腳本掛掉。
+    三大法人買賣金額統計表（全市場，非個股）：不在 openapi.twse.com.tw（第一輪實測
+    回傳空內容），改用 www.twse.com.tw 舊版 rwd 端點，格式是 {fields:[...], data:[[...]]}
+    （欄位名稱、資料分開兩個陣列，不是扁平物件），要用 dayDate 指定日期且今日資料
+    可能尚未公布，往前回看幾天找最近一個已公布的交易日。
     """
+    tz = pytz.timezone('Asia/Taipei')
+    now_local = datetime.now(pytz.UTC).astimezone(tz)
+    last_err = None
+    j = None
+    for back in range(5):
+        day = now_local - timedelta(days=back)
+        date_str = day.strftime('%Y%m%d')
+        try:
+            r = requests.get('https://www.twse.com.tw/rwd/zh/fund/BFI82U',
+                             params={'type': 'day', 'dayDate': date_str, 'response': 'json'},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+            r.raise_for_status()
+            candidate = r.json()
+            if candidate.get('stat') == 'OK' and candidate.get('data'):
+                j = candidate
+                break
+        except (requests.exceptions.RequestException, ValueError) as e:
+            last_err = e
+
     try:
-        r = requests.get('https://openapi.twse.com.tw/v1/fund/BFI82U',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-        r.raise_for_status()
-        rows = r.json()
-        if not rows:
-            print('[WARN] 三大法人買賣超: TWSE API 無數據')
+        if j is None:
+            print(f'[WARN] 三大法人買賣超: 近5天皆無資料' + (f'（{last_err}）' if last_err else ''))
             return None
 
-        print(f'[DEBUG] 三大法人買賣超 原始資料第一列: {rows[0]}')
+        fields = j.get('fields', [])
+        rows = [dict(zip(fields, row)) for row in j['data']]
+        print(f'[DEBUG] 三大法人買賣超 原始資料: fields={fields} rows={rows}')
 
         def find_row(keywords):
             for row in rows:
@@ -293,13 +311,14 @@ def fetch_institutional_flows():
 
 def fetch_advance_decline():
     """
-    漲跌家數：TWSE OpenAPI MI_INDEX（全部上市股票每日收盤行情），逐檔用 Change
+    漲跌家數：TWSE OpenAPI STOCK_DAY_ALL（全部上市股票每日收盤行情，第一輪實測
+    MI_INDEX 回傳的其實是各類子指數、不是個股漲跌，已改用這個），逐檔用 Change
     欄位正負號統計漲/跌/平家數。欄位名稱未經實際驗證，解析失敗印出第一列原始資料
     供下一輪修正。
     """
     try:
-        r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=25)
         r.raise_for_status()
         rows = r.json()
         if not rows:
