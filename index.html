@@ -28108,16 +28108,24 @@ function renderMarketReport(data) {
     <!-- 市場概況：先給一條快速掃視用的排行長條圖(全部市場按漲跌%排序)，詳細分析
          文字保留在下面各市場卡片，不是互相取代。 -->
     ${(() => {
-      const allRows = [];
-      (data.markets || []).forEach(m => (m.rows || []).forEach(r => allRows.push(r)));
-      if (!allRows.length) return '';
-      const fxNames = new Set(['黃金', '美元指數', '美元兌新台幣', '布蘭特原油', 'WTI原油']);
-      const stockRows = allRows.filter(r => !fxNames.has(r.name));
-      const fxRows = allRows.filter(r => fxNames.has(r.name));
+      // 按種類分組(美股/亞股/匯率商品)，不是全部攤平再依漲跌%硬排在一起——
+      // 同類之間才用漲跌%排序。台灣加權指數上面大盤總覽已經有獨立卡片(含
+      // 趨勢折線圖)，這裡不重複列。
+      const byName = {};
+      (data.markets || []).forEach(m => { byName[m.name] = m.rows || []; });
+      const usRows = byName['🇺🇸 美國股市'] || [];
+      const asiaRows = [
+        ...(byName['🇯🇵 日經225'] || []),
+        ...(byName['🇰🇷 南韓 KOSPI'] || []),
+        ...(byName['🇮🇳 印度'] || []),
+        ...(byName['🇻🇳 越南 VN-Index'] || []),
+      ];
+      const fxRows = byName['💱 匯率商品'] || [];
+      if (!usRows.length && !asiaRows.length && !fxRows.length) return '';
 
       // 排行長條圖：依漲跌%排序(高到低)，bar從0開始(漲跌%本身就是以0為中心的
       // 量值，不是像指數那種非0起跳的絕對值，跟加權指數用折線圖是不同情況)，
-      // 寬度依整組最大絕對值等比例縮放。
+      // 寬度依該組最大絕對值等比例縮放(每組各自scale，不同種類量級不互相影響)。
       const renderRankedBars = (rows) => {
         if (!rows.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
         const sorted = [...rows].sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0));
@@ -28133,12 +28141,14 @@ function renderMarketReport(data) {
           </div>`;
         }).join('');
       };
+      const section = (label, rows) => rows.length ? `<div style="font-size:.85rem;color:#666;font-weight:700;margin:16px 0 10px">${label}</div>${renderRankedBars(rows)}` : '';
 
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📊 全球市場漲跌排行</h3>
-      ${renderRankedBars(stockRows)}
-      ${fxRows.length ? `<div style="font-size:.85rem;color:#666;font-weight:700;margin:16px 0 10px">匯率商品</div>${renderRankedBars(fxRows)}` : ''}
+      ${section('美股', usRows)}
+      ${section('亞股', asiaRows)}
+      ${section('匯率商品', fxRows)}
     </div>`;
     })()}
 
