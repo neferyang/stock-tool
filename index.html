@@ -27959,8 +27959,10 @@ function renderMarketReport(data) {
         const down = idx.arrow === '▼';
         const color = up ? 'var(--red)' : (down ? 'var(--green)' : 'var(--muted)');
         return `<div style="font-size:1.2rem;font-weight:700">${escapeHtml(String(idx.price))}</div>
-          <div style="font-size:.85rem;color:${color};font-weight:600">${escapeHtml(idx.arrow||'')} ${Math.abs(idx.changePct??0).toFixed(2)}%（${escapeHtml(idx.date||'')}）</div>`;
+          <div style="font-size:.85rem;color:${color};font-weight:600">${escapeHtml(idx.arrow||'')} ${Math.abs(idx.changePct??0).toFixed(2)}%</div>`;
       };
+      // 資料時間放標題旁一次顯示，不用每張卡片各自重複(加權/櫃買同一批資料，日期理當相同)
+      const ovDate = (ov.weighted && ov.weighted.date) || (ov.otc && ov.otc.date) || null;
       const flow = ov.institutional;
       const ad = ov.advanceDecline;
       const turnover = ov.turnover;
@@ -28024,7 +28026,7 @@ function renderMarketReport(data) {
 
       return `
     <div class="report-card" style="padding:20px;">
-      <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📈 大盤總覽</h3>
+      <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;display:flex;align-items:baseline;gap:8px;">📈 大盤總覽${ovDate?`<span style="font-size:.75rem;font-weight:400;color:var(--muted)">資料時間 ${escapeHtml(ovDate)}</span>`:''}</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">加權指數</div>${idxCard(ov.weighted)}
