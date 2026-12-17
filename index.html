@@ -27985,15 +27985,26 @@ function renderMarketReport(data) {
       // 指數類資料(非從0起跳)用折線圖比長條圖更適合看出相對變動，長條圖從0開始
       // 畫會讓36000-39000這種窄幅波動看起來幾乎沒變化。純inline SVG，不用Chart.js
       // (財金報告頁本來沒載入這個庫，不為一張小圖多載一個依賴)。
-      const renderLineSpark = (hist, color) => {
+      // pctRange有給值時：改畫「相對首日漲跌幅(%)」而非原始點數/指數值，且縱軸
+      // 固定用±pctRange(由呼叫端算出、多張圖共用同一個值)，不是各自的min/max自動拉滿。
+      // 原本各自拉滿會讓波動幅度完全不同的兩個指數(如加權vs櫃買)看起來一樣誇張，
+      // 改固定縱軸後波動小的會自然比較平，才能反映真實振幅差異。
+      const renderLineSpark = (hist, color, pctRange) => {
         if (!hist || !hist.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
         const W = 300, H = 56, PAD = 4;
-        const vals = hist.map(h => h.value);
-        const minV = Math.min(...vals), maxV = Math.max(...vals);
+        let vals, minV, maxV;
+        if (pctRange) {
+          const base = hist[0].value;
+          vals = hist.map(h => base ? (h.value - base) / base * 100 : 0);
+          minV = -pctRange; maxV = pctRange;
+        } else {
+          vals = hist.map(h => h.value);
+          minV = Math.min(...vals); maxV = Math.max(...vals);
+        }
         const range = (maxV - minV) || 1;
         const pts = hist.map((h, i) => {
           const x = PAD + (i / Math.max(hist.length - 1, 1)) * (W - PAD * 2);
-          const y = PAD + (1 - (h.value - minV) / range) * (H - PAD * 2);
+          const y = PAD + (1 - (vals[i] - minV) / range) * (H - PAD * 2);
           return `${x.toFixed(1)},${y.toFixed(1)}`;
         });
         const last = hist[hist.length - 1];
@@ -28029,6 +28040,19 @@ function renderMarketReport(data) {
       const otcMarket = ov.otcMarket;
       const otcTurnover = otcMarket ? otcMarket.turnover : null;
       const otcTurnoverChart = renderTurnoverChart(otcTurnover);
+
+      // 加權指數/櫃買指數共用同一個%縱軸(以各自首日為基準算漲跌幅)，取兩者
+      // 波動較大者*1.15當餘裕，兩張圖才能直接比較真實振幅，不是各自拉滿看起來一樣。
+      const maxAbsPctChange = (hist) => {
+        if (!hist || !hist.length || !hist[0].value) return 0;
+        const base = hist[0].value;
+        return Math.max(...hist.map(h => Math.abs((h.value - base) / base * 100)));
+      };
+      const sharedIdxPctRange = Math.max(
+        maxAbsPctChange(ov.weightedHistory),
+        maxAbsPctChange(otcMarket && otcMarket.history),
+        3
+      ) * 1.15;
 
       // 漲跌家數：segmented bar(一條完整的bar依比例分段)，8px細bar+圓角+段間2px surface gap，
       // 比純文字「漲861 跌386 平153」更快看出漲跌家數的相對比例。
@@ -28075,7 +28099,7 @@ function renderMarketReport(data) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">加權指數</div>${idxCard(ov.weighted)}
-          ${ov.weightedHistory ? `<div style="margin-top:8px">${renderLineSpark(ov.weightedHistory,'var(--accent)')}</div>` : ''}
+          ${ov.weightedHistory ? `<div style="margin-top:8px">${renderLineSpark(ov.weightedHistory,'var(--accent)',sharedIdxPctRange)}</div>` : ''}
           <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
               <div style="font-size:.78rem;color:#666;">上市成交金額（近30交易日）</div>
@@ -28086,7 +28110,7 @@ function renderMarketReport(data) {
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">櫃買指數</div>${idxCard(ov.otc)}
-          ${otcMarket && otcMarket.history ? `<div style="margin-top:8px">${renderLineSpark(otcMarket.history,'var(--accent)')}</div>` : ''}
+          ${otcMarket && otcMarket.history ? `<div style="margin-top:8px">${renderLineSpark(otcMarket.history,'var(--accent)',sharedIdxPctRange)}</div>` : ''}
           <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
               <div style="font-size:.78rem;color:#666;">上櫃成交金額（近30交易日）</div>
