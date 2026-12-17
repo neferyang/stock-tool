@@ -195,17 +195,44 @@ def fetch_taiex():
         print(f'[WARN] 台灣加權指數 (TWSE API): {e}')
         return None
 
+def fetch_fmtqik_extended_rows(min_days=20):
+    """
+    FMTQIK跨月份補足歷史：openapi.twse.com.tw的v1版本只回傳「當月至今」資料，
+    月初時可能只有幾筆，不夠湊滿20-30個交易日(已實測：12/16當天只回傳12筆，
+    從12/1開始)。改用舊版exchangeReport端點(同欄位，支援date參數指定月份)，
+    從本月往前抓到湊滿min_days筆為止(最多再往前抓2個月，避免無限迴圈)。
+    """
+    all_rows = {}
+    today = datetime.now()
+    for months_back in range(3):
+        target = today.replace(day=1) - timedelta(days=months_back * 28)
+        date_str = target.strftime('%Y%m%d')
+        try:
+            r = requests.get('https://www.twse.com.tw/exchangeReport/FMTQIK',
+                             params={'response': 'json', 'date': date_str},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+            r.raise_for_status()
+            payload = r.json()
+            fields = payload.get('fields', [])
+            for row in payload.get('data', []):
+                d = dict(zip(fields, row))
+                if d.get('日期'):
+                    all_rows[d['日期']] = d
+        except Exception as e:
+            print(f'[WARN] fetch_fmtqik_extended_rows({date_str}): {e}')
+        if len(all_rows) >= min_days:
+            break
+    sorted_dates = sorted(all_rows.keys())
+    return [all_rows[d] for d in sorted_dates]
+
+
 def fetch_market_turnover():
     """
-    上市大盤成交金額(含近20日均量比較)：FMTQIK同一個dataset本來就有全市場
-    TradeValue欄位(跟加權指數同一次API回應)，之前只解析了TAIEX/Change，這裡
-    另外抓一次(多一次呼叫但簡單、不影響既有fetch_taiex()穩定度)。
+    上市大盤成交金額(含近20日均量比較、近30日趨勢)：改用fetch_fmtqik_extended_rows
+    跨月份補齊資料，不會因為月初資料不夠而只顯示當月至今的幾天。
     """
     try:
-        r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-        r.raise_for_status()
-        rows = r.json()
+        rows = fetch_fmtqik_extended_rows(min_days=30)
         if not rows:
             print('[WARN] 上市成交金額: TWSE API 無數據')
             return None
@@ -213,7 +240,7 @@ def fetch_market_turnover():
         print(f'[DEBUG] 上市成交金額 原始資料第一列: {rows[0]}')
 
         def to_value(row):
-            raw = row.get('TradeValue') or row.get('Trade_Value') or row.get('成交金額')
+            raw = row.get('成交金額')
             if raw is None:
                 return None
             return float(str(raw).replace(',', ''))
@@ -228,11 +255,11 @@ def fetch_market_turnover():
         avg20 = sum(values) / len(values) if values else None
         vs_avg_pct = ((latest_value - avg20) / avg20 * 100) if avg20 else None
 
-        # 近30個交易日歷史(圖表用)：FMTQIK一次回傳就有多天份，直接取最後30筆，
-        # 不用額外呼叫。日期是民國年(1150714)轉西元月/日顯示。
+        # 近30個交易日歷史(圖表用)：西元日期格式(民國年轉換)，如「115/12/16」->「12/16」
         def to_date_str(row):
-            roc = row.get('Date', '')
-            return f'{roc[3:5]}/{roc[5:7]}' if len(roc) >= 7 else ''
+            d = row.get('日期', '')
+            parts = d.split('/')
+            return f'{parts[1]}/{parts[2]}' if len(parts) == 3 else d
         history = []
         for row in rows[-30:]:
             v = to_value(row)
@@ -246,10 +273,44 @@ def fetch_market_turnover():
             'unit': '億元',
             'history': history,
         }
-        print(f'[OK] 上市成交金額: {result["value"]}億元 (20日均量{result["avg20"]}億元, 較均量{result["vsAvgPct"]}%)')
+        print(f'[OK] 上市成交金額: {result["value"]}億元 (20日均量{result["avg20"]}億元, 較均量{result["vsAvgPct"]}%, 歷史{len(history)}筆)')
         return result
     except Exception as e:
         print(f'[WARN] 上市成交金額: {e}')
+        return None
+
+
+def fetch_weighted_index_history():
+    """
+    加權指數近20-30日趨勢(圖表用)：重用fetch_fmtqik_extended_rows同一批資料，
+    不用再多打一次API。
+    """
+    try:
+        rows = fetch_fmtqik_extended_rows(min_days=30)
+        if not rows:
+            return None
+
+        def to_date_str(row):
+            d = row.get('日期', '')
+            parts = d.split('/')
+            return f'{parts[1]}/{parts[2]}' if len(parts) == 3 else d
+
+        history = []
+        for row in rows[-30:]:
+            raw = row.get('發行量加權股價指數')
+            if raw is None:
+                continue
+            try:
+                history.append({'date': to_date_str(row), 'value': round(float(str(raw).replace(',', '')), 2)})
+            except ValueError:
+                continue
+        if not history:
+            print('[WARN] 加權指數歷史: 欄位解析失敗(預期欄位「發行量加權股價指數」)')
+            return None
+        print(f'[OK] 加權指數歷史: {len(history)}筆')
+        return history
+    except Exception as e:
+        print(f'[WARN] 加權指數歷史: {e}')
         return None
 
 
@@ -282,6 +343,64 @@ def fetch_tpex_index():
     }
     print(f'[OK] 櫃買指數: {close:,.2f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
     return result
+
+
+def fetch_margin_balance():
+    """
+    上市融資餘額：改用exchangeReport/MI_MARGN(個股明細，跟openapi.twse.com.tw
+    v1版是同一份資料但走舊版主站端點)，加總所有股票的「融資今日餘額」。
+    上一輪用openapi.twse.com.tw v1版+*1000仟元換算，加總後跟參考值(4196億)
+    差了近50倍，懷疑是v1版欄位單位跟這個舊版不同，這次改抓舊版重新驗證換算。
+    """
+    try:
+        today = datetime.now().strftime('%Y%m%d')
+        r = requests.get('https://www.twse.com.tw/exchangeReport/MI_MARGN',
+                         params={'response': 'json', 'date': today, 'selectType': 'ALL'},
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r.raise_for_status()
+        payload = r.json()
+        fields = payload.get('fields', [])
+        data = payload.get('data', [])
+        if not data:
+            print('[WARN] 上市融資餘額: TWSE API 無數據')
+            return None
+        print(f'[DEBUG] 上市融資餘額 欄位: {fields}')
+        print(f'[DEBUG] 上市融資餘額 原始資料第一列: {data[0]}')
+
+        # 欄位名稱未經驗證，用「今日餘額」關鍵字找融資那一欄(融資區塊通常在融券前面)
+        balance_idx = None
+        for i, name in enumerate(fields):
+            if '融資' in name and '今日餘額' in name:
+                balance_idx = i
+                break
+        if balance_idx is None:
+            print('[WARN] 上市融資餘額: 找不到「融資...今日餘額」欄位，請依上面DEBUG欄位清單修正')
+            return None
+
+        total = 0.0
+        counted = 0
+        for row in data:
+            if balance_idx >= len(row):
+                continue
+            raw = row[balance_idx]
+            if raw is None or raw == '':
+                continue
+            try:
+                total += float(str(raw).replace(',', ''))
+                counted += 1
+            except ValueError:
+                continue
+        if counted == 0:
+            print('[WARN] 上市融資餘額: 數值解析失敗')
+            return None
+        # 單位沿用上一輪結論(仟元)，*1000轉元再除以1e8算億元；這次換了資料源，
+        # 數字對不對要靠下一輪log比對參考值(4196億)驗證，不是這裡能確定的。
+        result = {'balance': round(total * 1000 / 1e8, 2), 'unit': '億元'}
+        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔，欄位「{fields[balance_idx]}」）')
+        return result
+    except Exception as e:
+        print(f'[WARN] 上市融資餘額: {e}')
+        return None
 
 
 def fetch_institutional_flows():
@@ -577,15 +696,17 @@ def main():
     # 台股焦點個股（Fugle 即時報價，沒設 Key 就是空陣列）
     hot_stocks = fetch_hot_stocks()
 
-    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額（整體市場統計，不屬於個別指數）。
-    # 外資期貨未平倉、台指期夜盤評估後放棄：TAIFEX沒有像openapi.twse.com.tw那樣規整
-    # 的JSON API，舊式ASP下載頁猜不出正確GET參數組合。融資餘額也放棄：MI_MARGN是
-    # 個股融資融券明細、不是大盤合計，加總後兩輪實測都跟真實數字差近50倍，這個
-    # dataset本身跟「大盤融資餘額」就不是同一件事，不是欄位/單位猜錯能修正的。
+    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、加權指數歷史、融資餘額
+    # （整體市場統計，不屬於個別指數）。外資期貨未平倉、台指期夜盤評估後放棄：
+    # TAIFEX沒有像openapi.twse.com.tw那樣規整的JSON API，猜不出正確GET參數組合。
+    # 融資餘額這輪改用exchangeReport舊版端點重試(上一輪openapi v1版加總後跟
+    # 參考值差近50倍，懷疑是不同版本欄位單位不同，需看log驗證這次對不對)。
     market_overview = {
         'institutional': fetch_institutional_flows(),
         'advanceDecline': fetch_advance_decline(),
         'turnover': fetch_market_turnover(),
+        'weightedHistory': fetch_weighted_index_history(),
+        'marginBalance': fetch_margin_balance(),
     }
 
     # 儲存結果

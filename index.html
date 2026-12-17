@@ -27966,6 +27966,33 @@ function renderMarketReport(data) {
       const flow = ov.institutional;
       const ad = ov.advanceDecline;
       const turnover = ov.turnover;
+      const marginBalance = ov.marginBalance;
+
+      // 指數類資料(非從0起跳)用折線圖比長條圖更適合看出相對變動，長條圖從0開始
+      // 畫會讓36000-39000這種窄幅波動看起來幾乎沒變化。純inline SVG，不用Chart.js
+      // (財金報告頁本來沒載入這個庫，不為一張小圖多載一個依賴)。
+      const renderLineSpark = (hist, color) => {
+        if (!hist || !hist.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const W = 300, H = 56, PAD = 4;
+        const vals = hist.map(h => h.value);
+        const minV = Math.min(...vals), maxV = Math.max(...vals);
+        const range = (maxV - minV) || 1;
+        const pts = hist.map((h, i) => {
+          const x = PAD + (i / Math.max(hist.length - 1, 1)) * (W - PAD * 2);
+          const y = PAD + (1 - (h.value - minV) / range) * (H - PAD * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        const last = hist[hist.length - 1];
+        const lastPt = pts[pts.length - 1].split(',');
+        return `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px;display:block" preserveAspectRatio="none">
+            <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${color}"/>
+          </svg>
+          <div style="font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between">
+            <span>${hist[0].date}</span><span>${last.date}</span>
+          </div>`;
+      };
 
       // 上市成交金額：近30個交易日長條圖，高度依區間內最大值等比例縮放，
       // 8px細bar+圓角(segmented bar同款mark spec)，首尾標日期不用每天都標。
@@ -28030,6 +28057,7 @@ function renderMarketReport(data) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">加權指數</div>${idxCard(ov.weighted)}
+          ${ov.weightedHistory ? `<div style="margin-top:8px">${renderLineSpark(ov.weightedHistory,'var(--accent)')}</div>` : ''}
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">櫃買指數</div>${idxCard(ov.otc)}
@@ -28049,6 +28077,10 @@ function renderMarketReport(data) {
           ${turnover ? `<div style="font-size:.8rem;color:#666">今日${turnover.value.toLocaleString()}億・較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : ''}
         </div>
         ${turnoverChart}
+      </div>
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-top:12px;">
+        <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
+        ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
       </div>
     </div>`;
     })()}
