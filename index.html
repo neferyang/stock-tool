@@ -28142,23 +28142,6 @@ function renderMarketReport(data) {
     </div>`;
     })()}
 
-    <!-- 市場概況 -->
-    <div class="report-card" style="padding:20px;">
-      <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">🌍 全球市場概況</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
-        ${(data.markets || []).map(market => `
-          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px;">
-            <div style="font-weight:700;margin-bottom:8px;font-size:1rem;">${escapeHtml(market.name)}</div>
-            <div style="font-size:0.9rem;color:#444;margin-bottom:10px;line-height:1.8;">
-              ${(market.items || []).map(item => `<div>▸ ${escapeHtml(item)}</div>`).join('')}
-            </div>
-            <div style="font-size:0.8rem;color:#666;border-top:1px solid #e5e7eb;padding-top:8px;line-height:1.6;">
-              💡 ${escapeHtml(market.analysis)}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
 
     <!-- 台股焦點個股區塊已移除：內容跟「追蹤清單」分頁重複，使用者自己加想看的股票即可 -->
 
