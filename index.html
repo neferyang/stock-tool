@@ -27316,9 +27316,10 @@ async function go(){
 
     document.getElementById('res').innerHTML = `
 <div class="sh">
-  <div><div class="sn">${m.name||ticker}<button type="button" class="wl-btn${isInWatchlist(ticker)?' active':''}" id="wlBtn" onclick="toggleWatchlistBtn('${ticker.replace(/'/g,"\\'")}','${String(m.name||ticker).replace(/'/g,"\\'")}')" title="加入/移除追蹤清單" aria-pressed="${isInWatchlist(ticker)}">${isInWatchlist(ticker)?'★':'☆'}</button></div><div class="sy">${ticker}${meta.exchangeName?' · '+meta.exchangeName:''}</div></div>
+  <div><div class="sn">${m.name||ticker}</div><div class="sy">${ticker}${meta.exchangeName?' · '+meta.exchangeName:''}</div></div>
   <div><div class="sp">${f(price)}</div><div class="pc ${cc}">${cs}${f(chg)} (${cs}${f(chgPct,2)}%)</div></div>
   <span class="itag" title="分類方法：${indResult.details.method}｜置信度：${indResult.confidence}">${indName}</span>${indResult.confidence!=='high'?`<span class="itag-conf">分類信心：${indResult.confidence==='low'?'較低':'中等'}</span>`:''}
+  <button type="button" class="wl-btn${isInWatchlist(ticker)?' active':''}" id="wlBtn" style="margin-left:auto" onclick="toggleWatchlistBtn('${ticker.replace(/'/g,"\\'")}','${String(m.name||ticker).replace(/'/g,"\\'")}')" title="加入/移除追蹤清單" aria-pressed="${isInWatchlist(ticker)}">${isInWatchlist(ticker)?'★':'☆'}</button>
 </div>
 
 <div class="vd ${vd.t}"><div class="vdtit">${vd.ti}</div><div class="vdbod">${vd.bo}</div></div>
