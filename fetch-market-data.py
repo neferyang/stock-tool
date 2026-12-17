@@ -14,6 +14,8 @@ import pytz
 import sys
 import time
 import re
+import csv
+import io
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -351,133 +353,160 @@ def fetch_tpex_index():
 
 def fetch_futures_oi():
     """
-    外資台指期(臺股期貨)未平倉：TAIFEX的futContractsDate查詢頁是伺服器端直接
-    渲染表格(不需要JS/AJAX)，plain requests打得到(已用Playwright實測驗證過，
-    純requests拿到一模一樣的HTML，不需要背無頭瀏覽器的重量)。
-    表格每列欄位(已實測確認)：序號/商品名稱/身份別/
-    交易口數與契約金額(多方口數,多方契約金額,空方口數,空方契約金額,多空淨額口數,多空淨額契約金額)/
-    未平倉餘額(多方口數,多方契約金額,空方口數,空方契約金額,多空淨額口數,多空淨額契約金額)，共15欄。
-    """
-    try:
-        r = requests.get('https://www.taifex.com.tw/cht/3/futContractsDate',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        r.raise_for_status()
-        html = r.text
-
-        # 每個商品(如「臺股期貨」)只在該商品3列(自營商/投信/外資)的第一列出現，
-        # 用rowspan跨列合併，後面兩列的<td>直接從身份別開始，沒有序號/商品名稱
-        # 這兩欄(已用假資料測過會少2欄，不是每列都15欄)。要自己記住目前是哪個商品。
-        rows_html = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
-        current_product = None
-        target_cells = None
-        seen = []
-        for row_html in rows_html:
-            cells = [re.sub(r'<[^>]+>', '', c).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S)]
-            if len(cells) >= 15:
-                current_product, identity, data = cells[1], cells[2], cells[3:15]
-            elif len(cells) >= 13:
-                identity, data = cells[0], cells[1:13]
-            else:
-                continue
-            seen.append((current_product, identity, len(cells)))
-            if current_product == '臺股期貨' and identity == '外資':
-                target_cells = data
-                break
-        if target_cells is None:
-            print(f'[WARN] 外資台指期未平倉: 找不到「臺股期貨」「外資」那一列，頁面結構可能變了')
-            print(f'[DEBUG] 外資台指期未平倉: 共解析{len(rows_html)}個<tr>，有效資料列(商品,身份別,欄數)前20個: {seen[:20]}')
-            return None
-
-        def to_int(s):
-            s = s.replace(',', '')
-            return int(s) if s.lstrip('-').isdigit() else None
-
-        long_oi = to_int(target_cells[6])
-        short_oi = to_int(target_cells[8])
-        if long_oi is None or short_oi is None:
-            print(f'[WARN] 外資台指期未平倉: 數值解析失敗，原始列={target_cells}')
-            return None
-        net_oi = long_oi - short_oi
-        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
-        print(f'[OK] 外資台指期未平倉: 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
-        return result
-    except Exception as e:
-        print(f'[WARN] 外資台指期未平倉: {e}')
-        return None
-
-
-def fetch_otc_market_history(min_days=20):
-    """
-    櫃買指數歷史+上櫃成交金額：這個sandbox連不到tpex.org.tw，端點/參數格式完全沒驗證過，
-    比照TAIFEX futures OI的作法先寫最可能的版本，靠下一輪GH Actions log核對/修正。
-    猜測比照TWSE rwd系列端點風格(tables[]包fields/data)，端點猜測為
-    www.tpex.org.tw/www/zh-tw/afterTrading/dailyMkt，date用民國年+斜線格式(114/12/16)。
-    若格式猜錯，下面會印出完整DEBUG(keys/tables標題/fields)方便下一輪修正，不會整個中斷。
+    外資台指期(臺股期貨)未平倉：改用官方CSV下載取代原本爬futContractsDate HTML頁
+    (原頁面462KB，遇TAIFEX對雲端IP限流或非交易日就回傳空殼頁，已實測連續失敗)。
+    主路徑：futContractsDateDown CSV下載(1.3KB，cp950編碼，當天最快更新)。
+    備援路徑：openapi.taifex.com.tw JSON(不同網域，不怕www站被限流，但更新較慢)。
+    兩者皆已於2026/12/17實測確認可用，身份別實際欄位值為「外資及陸資」。
     """
     tz = pytz.timezone('Asia/Taipei')
     now_local = datetime.now(pytz.UTC).astimezone(tz)
-    rows = []
+    start = now_local - timedelta(days=7)
+
+    try:
+        r = requests.post('https://www.taifex.com.tw/cht/3/futContractsDateDown',
+                          data={
+                              'queryStartDate': start.strftime('%Y/%m/%d'),
+                              'queryEndDate': now_local.strftime('%Y/%m/%d'),
+                              'commodityId': 'TXF',
+                          },
+                          headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r.raise_for_status()
+        text = r.content.decode('cp950', errors='replace')
+        rows = list(csv.DictReader(io.StringIO(text)))
+        if not rows:
+            print('[WARN] 外資台指期未平倉(CSV): 回傳內容為空')
+        else:
+            name_field = next((f for f in rows[0] if '商品名稱' in f), None)
+            identity_field = next((f for f in rows[0] if '身份別' in f), None)
+            if not name_field or not identity_field:
+                print(f'[WARN] 外資台指期未平倉(CSV): 找不到商品名稱/身份別欄位，欄位清單={list(rows[0].keys())}')
+            else:
+                matched = [row for row in rows
+                          if row.get(name_field, '').strip() == '臺股期貨' and '外資' in row.get(identity_field, '')]
+                if not matched:
+                    print(f'[WARN] 外資台指期未平倉(CSV): 無「臺股期貨」+「外資」資料列，共{len(rows)}列')
+                else:
+                    last = matched[-1]
+                    long_field = next((f for f in last if '多方未平倉' in f and '口數' in f), None)
+                    short_field = next((f for f in last if '空方未平倉' in f and '口數' in f), None)
+                    net_field = next((f for f in last if '多空未平倉' in f and '口數' in f and '淨額' in f), None)
+                    if long_field and short_field:
+                        long_oi = int(str(last[long_field]).replace(',', ''))
+                        short_oi = int(str(last[short_field]).replace(',', ''))
+                        net_raw = last.get(net_field) if net_field else None
+                        net_oi = int(str(net_raw).replace(',', '')) if net_raw not in (None, '') else long_oi - short_oi
+                        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
+                        print(f'[OK] 外資台指期未平倉(CSV): 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
+                        return result
+                    print(f'[WARN] 外資台指期未平倉(CSV): 找不到多方/空方未平倉口數欄位，欄位清單={list(last.keys())}')
+    except Exception as e:
+        print(f'[WARN] 外資台指期未平倉(CSV): {e}')
+
+    try:
+        r = requests.get('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate',
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r.raise_for_status()
+        data = r.json()
+        matched = [row for row in data if row.get('ContractCode') == '臺股期貨' and '外資' in str(row.get('Item', ''))]
+        if not matched:
+            print(f'[WARN] 外資台指期未平倉(OpenAPI備援): 找不到「臺股期貨」+「外資」資料，共{len(data)}筆')
+            return None
+        last = matched[-1]
+        try:
+            long_oi = int(str(last.get('OpenInterest(Long)', '')).replace(',', ''))
+            short_oi = int(str(last.get('OpenInterest(Short)', '')).replace(',', ''))
+            net_raw = last.get('OpenInterest(Net)')
+            net_oi = int(str(net_raw).replace(',', '')) if net_raw not in (None, '') else long_oi - short_oi
+        except ValueError:
+            print(f'[WARN] 外資台指期未平倉(OpenAPI備援): 數值解析失敗，原始列={last}')
+            return None
+        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
+        print(f'[OK] 外資台指期未平倉(OpenAPI備援): 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
+        return result
+    except Exception as e:
+        print(f'[WARN] 外資台指期未平倉(OpenAPI備援): {e}')
+        return None
+
+
+def fetch_otc_market_history():
+    """
+    櫃買指數歷史+上櫃成交金額：改用tradingIndex端點，一次回傳整月資料(不用逐日查60次)。
+    date參數是西元年/月/日(不是民國年)，給該月任一天即可回傳整月交易日資料，
+    往前抓4個月合併去重即可湊滿近60個交易日。2026/12/17實測確認：
+    - stat欄位是小寫'ok'
+    - tables[0]['fields'] = ['日期','成交張數','金額（仟元）','筆數','櫃買指數','漲/跌']
+    - data列範例：['115/12/01','848,673','186,850,043','785,490',317.46,14.37]
+      （日期是民國年字串，金額是仟元含逗號字串，指數/漲跌已經是數值）
+    """
+    tz = pytz.timezone('Asia/Taipei')
+    now_local = datetime.now(pytz.UTC).astimezone(tz)
+    rows_by_date = {}
     last_err = None
     last_debug = None
 
-    for back in range(60):
-        if len(rows) >= min_days:
-            break
-        day = now_local - timedelta(days=back)
-        roc_date = f'{day.year - 1911}/{day.month:02d}/{day.day:02d}'
+    year, month = now_local.year, now_local.month
+    for month_back in range(4):
+        m = month - month_back
+        y = year
+        while m <= 0:
+            m += 12
+            y -= 1
+        date_str = f'{y}/{m:02d}/01'
         try:
-            r = requests.get('https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyMkt',
-                             params={'date': roc_date, 'response': 'json'},
-                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+            r = requests.get('https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex',
+                             params={'date': date_str, 'response': 'json'},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
             r.raise_for_status()
             j = r.json()
+            if str(j.get('stat', '')).lower() != 'ok':
+                last_debug = f'date={date_str} stat={j.get("stat")} keys={list(j.keys())}'
+                continue
             tables = j.get('tables') or []
             if not tables:
-                last_debug = f'date={roc_date} 無tables，keys={list(j.keys())}'
+                last_debug = f'date={date_str} stat=ok但無tables'
                 continue
 
-            found = False
-            for t in tables:
-                fields = t.get('fields', [])
-                data = t.get('data', [])
-                idx_idx = next((i for i, f in enumerate(fields) if '指數' in f or '指数' in f), None)
-                amt_idx = next((i for i, f in enumerate(fields) if '成交金額' in f), None)
-                if idx_idx is None or amt_idx is None or not data:
-                    continue
-                row = data[0]
+            fields = tables[0].get('fields', [])
+            date_idx = next((i for i, f in enumerate(fields) if '日期' in f), None)
+            amt_idx = next((i for i, f in enumerate(fields) if '金額' in f), None)
+            idx_idx = next((i for i, f in enumerate(fields) if '櫃買指數' in f), None)
+            if date_idx is None or amt_idx is None or idx_idx is None:
+                last_debug = f'date={date_str} stat=ok 欄位缺漏，fields={fields}'
+                continue
+
+            for row in tables[0].get('data', []):
                 try:
-                    idx_val = float(str(row[idx_idx]).replace(',', ''))
+                    roc_y, roc_m, roc_d = str(row[date_idx]).split('/')
+                    iso_date = f'{int(roc_y) + 1911:04d}{int(roc_m):02d}{int(roc_d):02d}'
                     amt_val = float(str(row[amt_idx]).replace(',', ''))
+                    idx_val = float(str(row[idx_idx]).replace(',', ''))
                 except (ValueError, IndexError):
                     continue
-                rows.append({'date': roc_date, 'index': idx_val, 'turnover': amt_val})
-                found = True
-                break
-            if not found:
-                last_debug = f'date={roc_date} tables數={len(tables)}，找不到含「指數」+「成交金額」欄位的表，' \
-                             f'各表fields={[t.get("fields", []) for t in tables]}'
+                rows_by_date[iso_date] = {'date': iso_date, 'index': idx_val, 'turnover': amt_val}
         except (requests.exceptions.RequestException, ValueError) as e:
             last_err = e
-            last_debug = f'date={roc_date} exception={e}'
+            last_debug = f'date={date_str} exception={e}'
 
-    if not rows:
-        print(f'[WARN] 櫃買指數歷史/成交金額: 端點格式待驗證，最後一次查詢: {last_debug}' + (f'（{last_err}）' if last_err else ''))
+    if not rows_by_date:
+        print(f'[WARN] 櫃買指數歷史/成交金額: {last_debug}' + (f'（{last_err}）' if last_err else ''))
         return None
 
-    rows.sort(key=lambda x: x['date'])
+    all_rows = sorted(rows_by_date.values(), key=lambda r: r['date'])
+    rows = all_rows[-30:]
+    avg_rows = all_rows[-20:]
     history = [{'date': r['date'], 'value': r['index']} for r in rows]
-    turnover_vals = [r['turnover'] for r in rows]
     latest = rows[-1]
-    avg = sum(turnover_vals) / len(turnover_vals)
+    avg = sum(r['turnover'] for r in avg_rows) / len(avg_rows)
     vs_avg_pct = round((latest['turnover'] - avg) / avg * 100, 1) if avg else None
     result = {
         'history': history,
         'turnover': {
-            'value': round(latest['turnover'] / 1e8, 2),
-            'avg20': round(avg / 1e8, 2),
+            'value': round(latest['turnover'] / 100000, 2),
+            'avg20': round(avg / 100000, 2),
             'vsAvgPct': vs_avg_pct,
             'unit': '億元',
-            'history': [{'date': r['date'], 'value': round(r['turnover'] / 1e8, 2)} for r in rows],
+            'history': [{'date': r['date'], 'value': round(r['turnover'] / 100000, 2)} for r in rows],
         },
     }
     print(f'[OK] 櫃買指數歷史/成交金額: 歷史{len(history)}筆，今日成交金額{result["turnover"]["value"]}億元')
