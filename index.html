@@ -27877,7 +27877,7 @@ function renderMarketReport(data) {
         <div style="flex:1;">
           <h2 style="margin:0;font-size:1.3rem;font-weight:800;color:#1a1a1a;">📊 每日財金報告</h2>
           <p style="margin:8px 0 0;color:#666;font-size:0.95rem;">${escapeHtml(data.date)}</p>
-          <p style="margin:4px 0 0;color:#666;font-size:0.85rem;">資料基準：${escapeHtml(data.basedOn)}</p>
+          <p style="margin:4px 0 0;color:#666;font-size:0.85rem;">全球市場資料基準：${escapeHtml(data.basedOn)}（大盤總覽另標示各自資料時間）</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
           <div style="font-size:0.75rem;background:var(--al);color:var(--accent);font-weight:600;padding:8px 12px;border-radius:6px;">
@@ -27900,29 +27900,64 @@ function renderMarketReport(data) {
           <div style="font-size:.85rem;color:${color};font-weight:600">${escapeHtml(idx.arrow||'')} ${Math.abs(idx.changePct??0).toFixed(2)}%（${escapeHtml(idx.date||'')}）</div>`;
       };
       const flow = ov.institutional;
-      const flowRow = (label, v) => {
-        if (v == null) return `<div>${label}：<span style="color:var(--muted)">資料暫缺</span></div>`;
-        const color = v > 0 ? 'var(--red)' : v < 0 ? 'var(--green)' : 'var(--muted)';
-        return `<div>${label}：<span style="color:${color};font-weight:600">${v>0?'買超':v<0?'賣超':'持平'} ${Math.abs(v).toFixed(2)}億</span></div>`;
-      };
       const ad = ov.advanceDecline;
+
+      // 漲跌家數：segmented bar(一條完整的bar依比例分段)，8px細bar+圓角+段間2px surface gap，
+      // 比純文字「漲861 跌386 平153」更快看出漲跌家數的相對比例。
+      const adChart = (() => {
+        if (!ad) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const total = ad.up + ad.down + ad.flat;
+        if (!total) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const seg = (v, color) => v > 0 ? `<div style="flex:${v};background:${color};height:8px"></div>` : '';
+        return `
+          <div style="display:flex;gap:2px;border-radius:4px;overflow:hidden;background:#e5e7eb;margin-bottom:8px">
+            ${seg(ad.up,'var(--red)')}${seg(ad.down,'var(--green)')}${seg(ad.flat,'var(--muted)')}
+          </div>
+          <div style="font-size:.8rem;display:flex;gap:12px;flex-wrap:wrap">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--red);margin-right:4px"></span>漲 ${ad.up}</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--green);margin-right:4px"></span>跌 ${ad.down}</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--muted);margin-right:4px"></span>平 ${ad.flat}</span>
+          </div>`;
+      })();
+
+      // 三大法人買賣超：每類一條從中心0往左右發散的bar，買超(紅)往右、賣超(綠)往左，
+      // 三類各自依這三個數字裡最大的絕對值等比例縮放(避免其中一類數字太小畫不出來)。
+      const flowChart = (() => {
+        const items = [['外資', flow?.foreign], ['投信', flow?.trust], ['自營商', flow?.dealer]];
+        if (!flow || items.every(([,v]) => v == null)) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const maxAbs = Math.max(1, ...items.map(([,v]) => v!=null ? Math.abs(v) : 0));
+        return items.map(([label, v]) => {
+          if (v == null) return `<div style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px"><div style="flex:0 0 48px;color:#666">${label}</div><div style="color:var(--muted)">資料暫缺</div></div>`;
+          const pct = Math.abs(v) / maxAbs * 50; // 中心往單邊最多50%寬
+          const color = v > 0 ? 'var(--red)' : v < 0 ? 'var(--green)' : 'var(--muted)';
+          const barHtml = v >= 0
+            ? `<div style="flex:1;display:flex;height:10px"><div style="flex:1"></div><div style="width:${pct}%;background:${color};border-radius:0 4px 4px 0"></div></div>`
+            : `<div style="flex:1;display:flex;height:10px"><div style="width:${pct}%;background:${color};border-radius:4px 0 0 4px;margin-left:auto"></div><div style="flex:1"></div></div>`;
+          return `<div style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px">
+            <div style="flex:0 0 48px;color:#666">${label}</div>
+            <div style="flex:1;position:relative">${barHtml}<div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#d1d5db"></div></div>
+            <div style="flex:0 0 72px;text-align:right;color:${color};font-weight:600">${v>0?'+':''}${v.toFixed(2)}億</div>
+          </div>`;
+        }).join('');
+      })();
+
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📈 大盤總覽</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">加權指數</div>${idxCard(ov.weighted)}
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">櫃買指數</div>${idxCard(ov.otc)}
         </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">漲跌家數</div>
-          ${ad ? `<div style="font-size:.9rem;line-height:1.8"><span style="color:var(--red);font-weight:600">漲 ${ad.up}</span>　<span style="color:var(--green);font-weight:600">跌 ${ad.down}</span>　<span style="color:var(--muted)">平 ${ad.flat}</span></div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
+          <div style="font-size:.85rem;color:#666;margin-bottom:8px;">漲跌家數</div>${adChart}
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">三大法人買賣超</div>
-          <div style="font-size:.85rem;line-height:1.8">${flowRow('外資',flow?.foreign)}${flowRow('投信',flow?.trust)}${flowRow('自營商',flow?.dealer)}</div>
+          <div style="font-size:.85rem;color:#666;margin-bottom:8px;">三大法人買賣超</div>${flowChart}
         </div>
       </div>
     </div>`;
