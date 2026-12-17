@@ -271,8 +271,10 @@ def fetch_margin_balance():
         if counted == 0:
             print('[WARN] 上市融資餘額: 欄位解析失敗，請依上面 DEBUG 原始資料修正 key 名稱')
             return None
-        result = {'balance': round(total / 1e8, 2), 'unit': '億元'}
-        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔）')
+        # 「融資今日餘額」單位是仟元(千元)，不是元，上一輪直接除以1e8導致結果小了1000倍
+        # (例如真實2165億元的某交易日，原始數字是216,535,926仟元，要先*1000轉成元)
+        result = {'balance': round(total * 1000 / 1e8, 2), 'unit': '億元'}
+        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔，單位仟元換算）')
         return result
     except Exception as e:
         print(f'[WARN] 上市融資餘額: {e}')
