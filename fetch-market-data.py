@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 import pytz
 import sys
 import time
+import re
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -194,6 +195,150 @@ def fetch_taiex():
         print(f'[WARN] 台灣加權指數 (TWSE API): {e}')
         return None
 
+def fetch_tpex_index():
+    """
+    櫃買指數：優先用 Fugle 即時指數（symbol: IX0043），比照 fetch_taiex_fugle() 寫法。
+    沒有官方 TWSE/TPEX 等效 FMTQIK 的簡單 fallback（TPEX openapi 的指數資料集路徑
+    未經驗證），Fugle 失敗就直接回 None，不影響報告其他部分。
+    """
+    q = fugle_quote('IX0043')
+    if not q or 'closePrice' not in q:
+        print('[WARN] 櫃買指數: Fugle 無資料（symbol IX0043 待驗證）')
+        return None
+    close = q['closePrice']
+    change = q.get('change', 0)
+    change_pct = q.get('changePercent', 0)
+    arrow = '▲' if change >= 0 else '▼'
+    date = q.get('date', '')
+    date_str = f'{date[5:7]}/{date[8:10]}' if len(date) == 10 else ''
+
+    result = {
+        'name': '櫃買指數',
+        'group': 'TW',
+        'price': round(close, 2),
+        'change': round(change, 2),
+        'changePct': round(change_pct, 2),
+        'arrow': arrow,
+        'date': date_str,
+        'displayStr': f'{close:,.2f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
+    }
+    print(f'[OK] 櫃買指數: {close:,.2f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
+    return result
+
+
+def fetch_institutional_flows():
+    """
+    三大法人買賣金額統計表（全市場，非個股）：TWSE OpenAPI BFI82U。
+    欄位名稱未經實際驗證（sandbox 連不到 openapi.twse.com.tw），失敗或欄位對不上
+    時印出原始第一列資料到 log，供下一輪依實際回傳修正，不讓整個腳本掛掉。
+    """
+    try:
+        r = requests.get('https://openapi.twse.com.tw/v1/fund/BFI82U',
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+        r.raise_for_status()
+        rows = r.json()
+        if not rows:
+            print('[WARN] 三大法人買賣超: TWSE API 無數據')
+            return None
+
+        print(f'[DEBUG] 三大法人買賣超 原始資料第一列: {rows[0]}')
+
+        def find_row(keywords):
+            for row in rows:
+                name = str(row.get('單位名稱') or row.get('Name') or row.get('name') or '')
+                if any(k in name for k in keywords):
+                    return row
+            return None
+
+        def net_amount(row):
+            if not row:
+                return None
+            diff = row.get('買賣差額') or row.get('Difference') or row.get('difference')
+            if diff is None:
+                buy = row.get('買進金額') or row.get('BuyAmount') or row.get('buy')
+                sell = row.get('賣出金額') or row.get('SellAmount') or row.get('sell')
+                if buy is None or sell is None:
+                    return None
+                diff = float(str(buy).replace(',', '')) - float(str(sell).replace(',', ''))
+            return float(str(diff).replace(',', ''))
+
+        foreign = net_amount(find_row(['外資及陸資', '外資']))
+        trust = net_amount(find_row(['投信']))
+        dealer_self = net_amount(find_row(['自營商(自行買賣)', '自營商（自行買賣）']))
+        dealer_hedge = net_amount(find_row(['自營商(避險)', '自營商（避險）']))
+        dealer = None
+        if dealer_self is not None or dealer_hedge is not None:
+            dealer = (dealer_self or 0) + (dealer_hedge or 0)
+
+        if foreign is None and trust is None and dealer is None:
+            print('[WARN] 三大法人買賣超: 欄位解析失敗，請依上面 DEBUG 原始資料修正 key 名稱')
+            return None
+
+        # 金額單位為元，報告用億元顯示比較好讀
+        def to_yi(v):
+            return round(v / 1e8, 2) if v is not None else None
+
+        result = {
+            'foreign': to_yi(foreign),
+            'trust': to_yi(trust),
+            'dealer': to_yi(dealer),
+            'unit': '億元',
+        }
+        print(f'[OK] 三大法人買賣超(億元): 外資{result["foreign"]} 投信{result["trust"]} 自營商{result["dealer"]}')
+        return result
+    except Exception as e:
+        print(f'[WARN] 三大法人買賣超: {e}')
+        return None
+
+
+def fetch_advance_decline():
+    """
+    漲跌家數：TWSE OpenAPI MI_INDEX（全部上市股票每日收盤行情），逐檔用 Change
+    欄位正負號統計漲/跌/平家數。欄位名稱未經實際驗證，解析失敗印出第一列原始資料
+    供下一輪修正。
+    """
+    try:
+        r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX',
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r.raise_for_status()
+        rows = r.json()
+        if not rows:
+            print('[WARN] 漲跌家數: TWSE API 無數據')
+            return None
+
+        print(f'[DEBUG] 漲跌家數 原始資料第一列: {rows[0]}')
+
+        up = down = flat = 0
+        counted = 0
+        for row in rows:
+            raw = row.get('Change') or row.get('漲跌價差') or row.get('change')
+            if raw is None:
+                continue
+            s = str(raw).strip()
+            sign = 1
+            if s.startswith('-') or '下跌' in s or '-' in s[:1]:
+                sign = -1
+            num = re.sub(r'[^0-9.]', '', s)
+            if not num:
+                continue
+            val = float(num) * sign
+            counted += 1
+            if val > 0: up += 1
+            elif val < 0: down += 1
+            else: flat += 1
+
+        if counted == 0:
+            print('[WARN] 漲跌家數: 欄位解析失敗，請依上面 DEBUG 原始資料修正 key 名稱')
+            return None
+
+        result = {'up': up, 'down': down, 'flat': flat}
+        print(f'[OK] 漲跌家數: 漲{up} 跌{down} 平{flat}（共{counted}檔）')
+        return result
+    except Exception as e:
+        print(f'[WARN] 漲跌家數: {e}')
+        return None
+
+
 def fetch_vnindex():
     """
     越南 VN-Index：yfinance 的 ^VNINDEX.VN 只提供單筆即時快照，沒有日線歷史
@@ -347,15 +492,27 @@ def main():
     if vnindex:
         results['^VNINDEX.VN'] = vnindex
 
+    # 櫃買指數
+    tpex = fetch_tpex_index()
+    if tpex:
+        results['^TPEX'] = tpex
+
     # 台股焦點個股（Fugle 即時報價，沒設 Key 就是空陣列）
     hot_stocks = fetch_hot_stocks()
+
+    # 大盤總覽：三大法人買賣超、漲跌家數（整體市場統計，不屬於個別指數）
+    market_overview = {
+        'institutional': fetch_institutional_flows(),
+        'advanceDecline': fetch_advance_decline(),
+    }
 
     # 儲存結果
     output = {
         'updatedAt': datetime.utcnow().isoformat() + 'Z',
         'indices': results,
         'count': len(results),
-        'hotStocks': hot_stocks
+        'hotStocks': hot_stocks,
+        'marketOverview': market_overview
     }
 
     with open('market-data.json', 'w', encoding='utf-8') as f:
