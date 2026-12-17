@@ -236,7 +236,6 @@ function buildMarketOverview(indices, overviewRaw) {
     institutional: (overviewRaw && overviewRaw.institutional) || null,
     advanceDecline: (overviewRaw && overviewRaw.advanceDecline) || null,
     turnover: (overviewRaw && overviewRaw.turnover) || null,
-    marginBalance: (overviewRaw && overviewRaw.marginBalance) || null,
   };
 }
 

@@ -228,56 +228,28 @@ def fetch_market_turnover():
         avg20 = sum(values) / len(values) if values else None
         vs_avg_pct = ((latest_value - avg20) / avg20 * 100) if avg20 else None
 
+        # 近30個交易日歷史(圖表用)：FMTQIK一次回傳就有多天份，直接取最後30筆，
+        # 不用額外呼叫。日期是民國年(1150714)轉西元月/日顯示。
+        def to_date_str(row):
+            roc = row.get('Date', '')
+            return f'{roc[3:5]}/{roc[5:7]}' if len(roc) >= 7 else ''
+        history = []
+        for row in rows[-30:]:
+            v = to_value(row)
+            if v is not None:
+                history.append({'date': to_date_str(row), 'value': round(v / 1e8, 2)})
+
         result = {
             'value': round(latest_value / 1e8, 2),  # 轉成億元
             'avg20': round(avg20 / 1e8, 2) if avg20 is not None else None,
             'vsAvgPct': round(vs_avg_pct, 1) if vs_avg_pct is not None else None,
             'unit': '億元',
+            'history': history,
         }
         print(f'[OK] 上市成交金額: {result["value"]}億元 (20日均量{result["avg20"]}億元, 較均量{result["vsAvgPct"]}%)')
         return result
     except Exception as e:
         print(f'[WARN] 上市成交金額: {e}')
-        return None
-
-
-def fetch_margin_balance():
-    """
-    上市融資餘額：openapi.twse.com.tw的MI_MARGN回傳的是「每檔股票各一列」的融資
-    融券資料(欄位含股票代號/股票名稱/融資今日餘額等，已實測確認)，不是單一全市場
-    合計列，要把所有列的「融資今日餘額」加總才是大盤融資餘額。
-    """
-    try:
-        r = requests.get('https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN',
-                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
-        r.raise_for_status()
-        rows = r.json()
-        if not rows:
-            print('[WARN] 上市融資餘額: TWSE API 無數據')
-            return None
-        print(f'[DEBUG] 上市融資餘額 原始資料第一列: {rows[0]}')
-
-        total = 0.0
-        counted = 0
-        for row in rows:
-            raw = row.get('融資今日餘額')
-            if raw is None or raw == '':
-                continue
-            try:
-                total += float(str(raw).replace(',', ''))
-                counted += 1
-            except ValueError:
-                continue
-        if counted == 0:
-            print('[WARN] 上市融資餘額: 欄位解析失敗，請依上面 DEBUG 原始資料修正 key 名稱')
-            return None
-        # 「融資今日餘額」單位是仟元(千元)，不是元，上一輪直接除以1e8導致結果小了1000倍
-        # (例如真實2165億元的某交易日，原始數字是216,535,926仟元，要先*1000轉成元)
-        result = {'balance': round(total * 1000 / 1e8, 2), 'unit': '億元'}
-        print(f'[OK] 上市融資餘額: {result["balance"]}億元（加總{counted}檔，單位仟元換算）')
-        return result
-    except Exception as e:
-        print(f'[WARN] 上市融資餘額: {e}')
         return None
 
 
@@ -605,14 +577,15 @@ def main():
     # 台股焦點個股（Fugle 即時報價，沒設 Key 就是空陣列）
     hot_stocks = fetch_hot_stocks()
 
-    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、融資餘額（整體市場統計，不屬於
-    # 個別指數）。外資期貨未平倉、台指期夜盤評估後放棄：TAIFEX沒有像
-    # openapi.twse.com.tw那樣規整的JSON API，舊式ASP下載頁猜不出正確GET參數組合。
+    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額（整體市場統計，不屬於個別指數）。
+    # 外資期貨未平倉、台指期夜盤評估後放棄：TAIFEX沒有像openapi.twse.com.tw那樣規整
+    # 的JSON API，舊式ASP下載頁猜不出正確GET參數組合。融資餘額也放棄：MI_MARGN是
+    # 個股融資融券明細、不是大盤合計，加總後兩輪實測都跟真實數字差近50倍，這個
+    # dataset本身跟「大盤融資餘額」就不是同一件事，不是欄位/單位猜錯能修正的。
     market_overview = {
         'institutional': fetch_institutional_flows(),
         'advanceDecline': fetch_advance_decline(),
         'turnover': fetch_market_turnover(),
-        'marginBalance': fetch_margin_balance(),
     }
 
     # 儲存結果

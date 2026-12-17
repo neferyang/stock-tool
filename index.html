@@ -27784,9 +27784,9 @@ async function renderWatchlist() {
       // ETF卡片優先顯示淨值/折溢價(對ETF投資人更有意義)，查不到才退回高/低
       let extra;
       if (isEtf && nav) {
-        const estNav = nav.estNav!=null ? f(nav.estNav,4) : (nav.priorNav!=null ? f(nav.priorNav,4)+'（前日）' : '待更新');
+        const estNav = nav.estNav!=null ? f(nav.estNav,1) : (nav.priorNav!=null ? f(nav.priorNav,1)+'（前日）' : '待更新');
         const premium = nav.premium!=null ? `<span style="color:${nav.premium>0?'var(--red)':nav.premium<0?'var(--green)':'var(--muted)'}">${nav.premium>0?'+':''}${f(nav.premium,2)}%</span>` : '待更新';
-        extra = `<div class="wl-hl">淨值 ${estNav}　折溢價 ${premium}</div>`;
+        extra = `<div class="wl-hl" style="display:flex;justify-content:space-between"><span>淨值</span><span>${estNav}</span></div><div class="wl-hl" style="display:flex;justify-content:space-between"><span>折溢價</span><span>${premium}</span></div>`;
       } else {
         extra = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
       }
@@ -27964,7 +27964,24 @@ function renderMarketReport(data) {
       const flow = ov.institutional;
       const ad = ov.advanceDecline;
       const turnover = ov.turnover;
-      const marginBalance = ov.marginBalance;
+
+      // 上市成交金額：近30個交易日長條圖，高度依區間內最大值等比例縮放，
+      // 8px細bar+圓角(segmented bar同款mark spec)，首尾標日期不用每天都標。
+      const turnoverChart = (() => {
+        if (!turnover) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const hist = turnover.history || [];
+        if (!hist.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const maxV = Math.max(...hist.map(h => h.value));
+        const bars = hist.map(h => {
+          const pct = maxV > 0 ? (h.value / maxV * 100) : 0;
+          return `<div style="flex:1;display:flex;align-items:flex-end;height:48px" title="${h.date} ${h.value}億"><div style="width:100%;height:${Math.max(pct,3)}%;background:var(--accent);border-radius:2px 2px 0 0"></div></div>`;
+        }).join('');
+        return `
+          <div style="display:flex;align-items:flex-end;gap:2px;margin-bottom:4px">${bars}</div>
+          <div style="font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between">
+            <span>${hist[0].date}</span><span>${hist[hist.length-1].date}</span>
+          </div>`;
+      })();
 
       // 漲跌家數：segmented bar(一條完整的bar依比例分段)，8px細bar+圓角+段間2px surface gap，
       // 比純文字「漲861 跌386 平153」更快看出漲跌家數的相對比例。
@@ -28024,15 +28041,12 @@ function renderMarketReport(data) {
           <div style="font-size:.85rem;color:#666;margin-bottom:8px;">三大法人買賣超</div>${flowChart}
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
-        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市成交金額</div>
-          ${turnover ? `<div style="font-size:1.2rem;font-weight:700">${turnover.value.toLocaleString()}億</div><div style="font-size:.8rem;color:#666">較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <div style="font-size:.85rem;color:#666;">上市成交金額（近30交易日）</div>
+          ${turnover ? `<div style="font-size:.8rem;color:#666">今日${turnover.value.toLocaleString()}億・較20日均量${turnover.vsAvgPct!=null?(turnover.vsAvgPct>=0?'+':'')+turnover.vsAvgPct+'%':'資料暫缺'}</div>` : ''}
         </div>
-        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
-          ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
-        </div>
+        ${turnoverChart}
       </div>
     </div>`;
     })()}
