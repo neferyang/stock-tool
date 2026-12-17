@@ -484,18 +484,24 @@ def fetch_otc_market_history(min_days=20):
     return result
 
 
-def fetch_margin_balance():
+def fetch_margin_balance(min_days=20):
     """
     上市融資餘額：改用rwd/zh/marginTrading/MI_MARGN + selectType=MS(信用交易統計表，
     全市場單一彙總列，非個股明細)。前兩輪誤用個股明細加總(單位是張/股數不是金額)，
     第三輪用錯selectType=ALL導致data為空；本輪實測確認資料在payload['tables']裡，
     不是頂層data，表格含「融資金額(仟元)」列的「今日餘額」欄，即為全市場融資餘額。
+    這個端點一次只回傳單一日資料，沒有像FMTQIK的月份區間查詢，要補30天歷史
+    只能逐日往前查(比照turnover/weightedHistory的30筆慣例)。
     """
     tz = pytz.timezone('Asia/Taipei')
     now_local = datetime.now(pytz.UTC).astimezone(tz)
+    rows = []
     last_err = None
     last_debug = None
-    for back in range(7):
+
+    for back in range(60):
+        if len(rows) >= min_days:
+            break
         day = now_local - timedelta(days=back)
         date_str = day.strftime('%Y%m%d')
         try:
@@ -522,33 +528,39 @@ def fetch_margin_balance():
                 continue
 
             fields = target_table.get('fields', [])
-            rows = target_table.get('data', [])
+            table_rows = target_table.get('data', [])
             item_idx = next((i for i, f in enumerate(fields) if '項目' in f), None)
             balance_idx = next((i for i, f in enumerate(fields) if '今日餘額' in f), None)
             if item_idx is None or balance_idx is None:
                 last_debug = f'date={date_str} stat=OK 欄位缺「項目」或「今日餘額」: {fields}'
                 continue
 
-            margin_row = next((row for row in rows if '融資金額' in str(row[item_idx])), None)
+            margin_row = next((row for row in table_rows if '融資金額' in str(row[item_idx])), None)
             if margin_row is None:
-                last_debug = f'date={date_str} stat=OK 找不到「融資金額」列，項目欄內容: {[row[item_idx] for row in rows]}'
+                last_debug = f'date={date_str} stat=OK 找不到「融資金額」列，項目欄內容: {[row[item_idx] for row in table_rows]}'
                 continue
 
             raw = margin_row[balance_idx]
             val_thousand = float(str(raw).replace(',', ''))
-            result = {
-                'balance': round(val_thousand / 100000, 2),
-                'unit': '億元',
-                'date': payload.get('date', date_str),
-            }
-            print(f'[OK] 上市融資餘額: {result["balance"]}億元（資料日期{result["date"]}，融資金額(仟元)今日餘額={raw}）')
-            return result
+            rows.append({'date': payload.get('date', date_str), 'value': round(val_thousand / 100000, 2)})
         except (requests.exceptions.RequestException, ValueError) as e:
             last_err = e
             last_debug = f'date={date_str} exception={e}'
 
-    print(f'[WARN] 上市融資餘額: 近7天皆無資料。最後一次查詢: {last_debug}' + (f'（{last_err}）' if last_err else ''))
-    return None
+    if not rows:
+        print(f'[WARN] 上市融資餘額: 近60天皆無資料。最後一次查詢: {last_debug}' + (f'（{last_err}）' if last_err else ''))
+        return None
+
+    rows.sort(key=lambda r: r['date'])
+    latest = rows[-1]
+    result = {
+        'balance': latest['value'],
+        'unit': '億元',
+        'date': latest['date'],
+        'history': rows,
+    }
+    print(f'[OK] 上市融資餘額: {result["balance"]}億元（資料日期{result["date"]}，歷史{len(rows)}筆）')
+    return result
 
 
 def fetch_institutional_flows():
