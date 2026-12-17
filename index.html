@@ -95,6 +95,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .wl-card .wl-code{font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .wl-card .wl-price{font-size:1.3rem;font-weight:700}
 .wl-card .wl-chg{font-size:.85rem;font-weight:600}
+.wl-card .wl-hl,.wl-card .wl-vol{font-size:.75rem;color:var(--muted);margin-top:4px}
 .wl-card .wl-remove{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
 .wl-empty{text-align:center;color:var(--muted);padding:40px 16px}
 .up{color:var(--red)}.dn{color:var(--green)}
@@ -27631,27 +27632,43 @@ async function fetchWatchlistQuote(code) {
   if (isNumericTW) {
     const q = await fugleFetch(bareCode);
     if (q && q.lastPrice != null) {
-      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0 };
+      // high/low/volume欄位名稱未經官方文件確認(sandbox連不到Fugle開發者文件)，
+      // 用多個候選key防呆嘗試，抓不到就是undefined，畫面上顯示N/A而不是猜錯的0。
+      const high = q.highPrice ?? q.high;
+      const low = q.lowPrice ?? q.low;
+      const volume = q.total?.tradeVolume ?? q.total?.volume ?? q.volume;
+      return { price: q.lastPrice, change: q.change||0, changePct: q.changePercent||0, high, low, volume };
     }
   }
   const sym = isNumericTW ? bareCode+'.TW' : code;
   const chart = await yfFetch(sym);
   const meta = chart && chart.meta;
-  const closes = chart?.indicators?.quote?.[0]?.close;
+  const quote = chart?.indicators?.quote?.[0];
+  const closes = quote?.close;
   if (!meta || meta.regularMarketPrice == null) return null;
   const price = meta.regularMarketPrice;
   // 漲跌：用K線最後兩日計算，不用meta.previousClose/chartPreviousClose——
   // chartPreviousClose是「整個查詢區間開始前」的收盤價，yfFetch用range=5y，
   // 算出來的其實是5年前的價格，拿來當「前一天」會算出離譜的漲跌%(已實測踩到)。
-  let change = 0, chgPct = 0;
+  let change = 0, chgPct = 0, high, low, volume;
   if (Array.isArray(closes)) {
-    const valid = closes.filter(c => c != null);
-    if (valid.length >= 2) {
-      const lc = valid[valid.length-1], pc = valid[valid.length-2];
-      if (pc > 0 && Math.abs((lc-pc)/pc) < 0.3) { change = price-pc; chgPct = change/pc*100; }
+    let lastIdx = -1;
+    for (let i = closes.length-1; i >= 0; i--) { if (closes[i] != null) { lastIdx = i; break; } }
+    if (lastIdx >= 1) {
+      let prevIdx = -1;
+      for (let i = lastIdx-1; i >= 0; i--) { if (closes[i] != null) { prevIdx = i; break; } }
+      if (prevIdx >= 0) {
+        const lc = closes[lastIdx], pc = closes[prevIdx];
+        if (pc > 0 && Math.abs((lc-pc)/pc) < 0.3) { change = price-pc; chgPct = change/pc*100; }
+      }
+    }
+    if (lastIdx >= 0) {
+      high = quote?.high?.[lastIdx];
+      low = quote?.low?.[lastIdx];
+      volume = quote?.volume?.[lastIdx];
     }
   }
-  return { price, change, changePct: chgPct };
+  return { price, change, changePct: chgPct, high, low, volume };
 }
 async function renderWatchlist() {
   const container = document.getElementById('watchlist-container');
@@ -27680,7 +27697,9 @@ async function renderWatchlist() {
       const up = q.change > 0, down = q.change < 0;
       const cls = up ? 'up' : down ? 'dn' : '';
       const arrow = up ? '▲' : down ? '▼' : '';
-      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>`;
+      const hl = (q.high!=null && q.low!=null) ? `<div class="wl-hl">高 ${f(q.high)}　低 ${f(q.low)}</div>` : '';
+      const vol = q.volume!=null ? `<div class="wl-vol">量 ${fB(q.volume)}</div>` : '';
+      card.querySelector('.wl-price').outerHTML = `<div class="wl-price">${f(q.price)}</div><div class="wl-chg ${cls}">${arrow} ${f(q.change)} (${q.changePct>=0?'+':''}${f(q.changePct,2)}%)</div>${hl}${vol}`;
     } catch(e) {
       const el = card.querySelector('.wl-price');
       if (el) el.textContent = '查無報價';
