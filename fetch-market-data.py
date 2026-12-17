@@ -345,6 +345,60 @@ def fetch_tpex_index():
     return result
 
 
+def fetch_futures_oi():
+    """
+    外資台指期(臺股期貨)未平倉：TAIFEX的futContractsDate查詢頁是伺服器端直接
+    渲染表格(不需要JS/AJAX)，plain requests打得到(已用Playwright實測驗證過，
+    純requests拿到一模一樣的HTML，不需要背無頭瀏覽器的重量)。
+    表格每列欄位(已實測確認)：序號/商品名稱/身份別/
+    交易口數與契約金額(多方口數,多方契約金額,空方口數,空方契約金額,多空淨額口數,多空淨額契約金額)/
+    未平倉餘額(多方口數,多方契約金額,空方口數,空方契約金額,多空淨額口數,多空淨額契約金額)，共15欄。
+    """
+    try:
+        r = requests.get('https://www.taifex.com.tw/cht/3/futContractsDate',
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        r.raise_for_status()
+        html = r.text
+
+        # 每個商品(如「臺股期貨」)只在該商品3列(自營商/投信/外資)的第一列出現，
+        # 用rowspan跨列合併，後面兩列的<td>直接從身份別開始，沒有序號/商品名稱
+        # 這兩欄(已用假資料測過會少2欄，不是每列都15欄)。要自己記住目前是哪個商品。
+        rows_html = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
+        current_product = None
+        target_cells = None
+        for row_html in rows_html:
+            cells = [re.sub(r'<[^>]+>', '', c).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S)]
+            if len(cells) >= 15:
+                current_product, identity, data = cells[1], cells[2], cells[3:15]
+            elif len(cells) >= 13:
+                identity, data = cells[0], cells[1:13]
+            else:
+                continue
+            if current_product == '臺股期貨' and identity == '外資':
+                target_cells = data
+                break
+        if target_cells is None:
+            print('[WARN] 外資台指期未平倉: 找不到「臺股期貨」「外資」那一列，頁面結構可能變了')
+            return None
+
+        def to_int(s):
+            s = s.replace(',', '')
+            return int(s) if s.lstrip('-').isdigit() else None
+
+        long_oi = to_int(target_cells[6])
+        short_oi = to_int(target_cells[8])
+        if long_oi is None or short_oi is None:
+            print(f'[WARN] 外資台指期未平倉: 數值解析失敗，原始列={target_cells}')
+            return None
+        net_oi = long_oi - short_oi
+        result = {'longOi': long_oi, 'shortOi': short_oi, 'netOi': net_oi}
+        print(f'[OK] 外資台指期未平倉: 多單{long_oi} 空單{short_oi} 淨{"多" if net_oi>=0 else "空"}{abs(net_oi)}')
+        return result
+    except Exception as e:
+        print(f'[WARN] 外資台指期未平倉: {e}')
+        return None
+
+
 def fetch_margin_balance():
     """
     上市融資餘額：改用exchangeReport/MI_MARGN(個股明細，跟openapi.twse.com.tw
@@ -696,17 +750,18 @@ def main():
     # 台股焦點個股（Fugle 即時報價，沒設 Key 就是空陣列）
     hot_stocks = fetch_hot_stocks()
 
-    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、加權指數歷史、融資餘額
-    # （整體市場統計，不屬於個別指數）。外資期貨未平倉、台指期夜盤評估後放棄：
-    # TAIFEX沒有像openapi.twse.com.tw那樣規整的JSON API，猜不出正確GET參數組合。
-    # 融資餘額這輪改用exchangeReport舊版端點重試(上一輪openapi v1版加總後跟
-    # 參考值差近50倍，懷疑是不同版本欄位單位不同，需看log驗證這次對不對)。
+    # 大盤總覽：三大法人買賣超、漲跌家數、成交金額、加權指數歷史、融資餘額、
+    # 外資台指期未平倉（整體市場統計，不屬於個別指數）。外資期貨未平倉這輪改用
+    # Playwright診斷確認futContractsDate是伺服器端渲染、plain requests打得到，
+    # 不用猜GET參數下載版URL。融資餘額仍待查證：exchangeReport/MI_MARGN這次
+    # 還是回傳空資料，TAIFEX那個拿得到的方法對TWSE這邊沒用，需要另外處理。
     market_overview = {
         'institutional': fetch_institutional_flows(),
         'advanceDecline': fetch_advance_decline(),
         'turnover': fetch_market_turnover(),
         'weightedHistory': fetch_weighted_index_history(),
         'marginBalance': fetch_margin_balance(),
+        'futuresOi': fetch_futures_oi(),
     }
 
     # 儲存結果

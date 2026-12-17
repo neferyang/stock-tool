@@ -238,6 +238,7 @@ function buildMarketOverview(indices, overviewRaw) {
     turnover: (overviewRaw && overviewRaw.turnover) || null,
     weightedHistory: (overviewRaw && overviewRaw.weightedHistory) || null,
     marginBalance: (overviewRaw && overviewRaw.marginBalance) || null,
+    futuresOi: (overviewRaw && overviewRaw.futuresOi) || null,
   };
 }
 

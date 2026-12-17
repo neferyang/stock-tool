@@ -27967,6 +27967,20 @@ function renderMarketReport(data) {
       const ad = ov.advanceDecline;
       const turnover = ov.turnover;
       const marginBalance = ov.marginBalance;
+      const futuresOi = ov.futuresOi;
+      // 外資台指期未平倉：多單(紅)/空單(綠)對比長條，兩者各自依兩數中較大值
+      // 等比例縮放(不是跟三大法人買賣超共用同一個scale，口數跟金額量級不同)。
+      const futuresOiChart = (() => {
+        if (!futuresOi) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const maxV = Math.max(futuresOi.longOi, futuresOi.shortOi, 1);
+        const bar = (label, v, color) => `<div style="display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px">
+          <div style="flex:0 0 32px;color:#666">${label}</div>
+          <div style="flex:1;background:#e5e7eb;border-radius:4px;overflow:hidden;height:10px"><div style="width:${v/maxV*100}%;height:100%;background:${color}"></div></div>
+          <div style="flex:0 0 64px;text-align:right;font-weight:600">${v.toLocaleString()}口</div>
+        </div>`;
+        return bar('多單', futuresOi.longOi, 'var(--red)') + bar('空單', futuresOi.shortOi, 'var(--green)')
+          + `<div style="font-size:.8rem;color:#666">淨${futuresOi.netOi>=0?'多':'空'} ${Math.abs(futuresOi.netOi).toLocaleString()}口</div>`;
+      })();
 
       // 指數類資料(非從0起跳)用折線圖比長條圖更適合看出相對變動，長條圖從0開始
       // 畫會讓36000-39000這種窄幅波動看起來幾乎沒變化。純inline SVG，不用Chart.js
@@ -28078,9 +28092,15 @@ function renderMarketReport(data) {
         </div>
         ${turnoverChart}
       </div>
-      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-top:12px;">
-        <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
-        ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;">
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
+          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
+          ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
+          <div style="font-size:.85rem;color:#666;margin-bottom:8px;">外資台指期未平倉</div>
+          ${futuresOiChart}
+        </div>
       </div>
     </div>`;
     })()}
