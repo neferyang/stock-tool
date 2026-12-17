@@ -28106,8 +28106,11 @@ function renderMarketReport(data) {
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
-          <div style="font-size:.85rem;color:#666;margin-bottom:4px;">上市融資餘額</div>
-          ${marginBalance ? `<div style="font-size:1.2rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+            <div style="font-size:.85rem;color:#666;">上市融資餘額（近30交易日）</div>
+            ${marginBalance ? `<div style="font-size:1rem;font-weight:700">${marginBalance.balance.toLocaleString()}億</div>` : ''}
+          </div>
+          ${marginBalance && marginBalance.history ? renderLineSpark(marginBalance.history,'var(--accent)') : '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>'}
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:8px;">外資台指期未平倉</div>
