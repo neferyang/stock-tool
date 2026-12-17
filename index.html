@@ -28010,9 +28010,9 @@ function renderMarketReport(data) {
 
       // 上市成交金額：近30個交易日長條圖，高度依區間內最大值等比例縮放，
       // 8px細bar+圓角(segmented bar同款mark spec)，首尾標日期不用每天都標。
-      const turnoverChart = (() => {
-        if (!turnover) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
-        const hist = turnover.history || [];
+      const renderTurnoverChart = (t) => {
+        if (!t) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
+        const hist = t.history || [];
         if (!hist.length) return '<div style="color:var(--muted);font-size:.85rem">資料暫缺</div>';
         const maxV = Math.max(...hist.map(h => h.value));
         const bars = hist.map(h => {
@@ -28024,7 +28024,11 @@ function renderMarketReport(data) {
           <div style="font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between">
             <span>${hist[0].date}</span><span>${hist[hist.length-1].date}</span>
           </div>`;
-      })();
+      };
+      const turnoverChart = renderTurnoverChart(turnover);
+      const otcMarket = ov.otcMarket;
+      const otcTurnover = otcMarket ? otcMarket.turnover : null;
+      const otcTurnoverChart = renderTurnoverChart(otcTurnover);
 
       // 漲跌家數：segmented bar(一條完整的bar依比例分段)，8px細bar+圓角+段間2px surface gap，
       // 比純文字「漲861 跌386 平153」更快看出漲跌家數的相對比例。
@@ -28082,6 +28086,14 @@ function renderMarketReport(data) {
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;">
           <div style="font-size:.85rem;color:#666;margin-bottom:4px;">櫃買指數</div>${idxCard(ov.otc)}
+          ${otcMarket && otcMarket.history ? `<div style="margin-top:8px">${renderLineSpark(otcMarket.history,'var(--accent)')}</div>` : ''}
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <div style="font-size:.78rem;color:#666;">上櫃成交金額（近30交易日）</div>
+              ${otcTurnover ? `<div style="font-size:.75rem;color:#666">今日${otcTurnover.value.toLocaleString()}億・較20日均量${otcTurnover.vsAvgPct!=null?(otcTurnover.vsAvgPct>=0?'+':'')+otcTurnover.vsAvgPct+'%':'資料暫缺'}</div>` : ''}
+            </div>
+            ${otcTurnoverChart}
+          </div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">

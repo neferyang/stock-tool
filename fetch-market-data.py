@@ -406,6 +406,84 @@ def fetch_futures_oi():
         return None
 
 
+def fetch_otc_market_history(min_days=20):
+    """
+    櫃買指數歷史+上櫃成交金額：這個sandbox連不到tpex.org.tw，端點/參數格式完全沒驗證過，
+    比照TAIFEX futures OI的作法先寫最可能的版本，靠下一輪GH Actions log核對/修正。
+    猜測比照TWSE rwd系列端點風格(tables[]包fields/data)，端點猜測為
+    www.tpex.org.tw/www/zh-tw/afterTrading/dailyMkt，date用民國年+斜線格式(114/12/16)。
+    若格式猜錯，下面會印出完整DEBUG(keys/tables標題/fields)方便下一輪修正，不會整個中斷。
+    """
+    tz = pytz.timezone('Asia/Taipei')
+    now_local = datetime.now(pytz.UTC).astimezone(tz)
+    rows = []
+    last_err = None
+    last_debug = None
+
+    for back in range(60):
+        if len(rows) >= min_days:
+            break
+        day = now_local - timedelta(days=back)
+        roc_date = f'{day.year - 1911}/{day.month:02d}/{day.day:02d}'
+        try:
+            r = requests.get('https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyMkt',
+                             params={'date': roc_date, 'response': 'json'},
+                             headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+            r.raise_for_status()
+            j = r.json()
+            tables = j.get('tables') or []
+            if not tables:
+                last_debug = f'date={roc_date} 無tables，keys={list(j.keys())}'
+                continue
+
+            found = False
+            for t in tables:
+                fields = t.get('fields', [])
+                data = t.get('data', [])
+                idx_idx = next((i for i, f in enumerate(fields) if '指數' in f or '指数' in f), None)
+                amt_idx = next((i for i, f in enumerate(fields) if '成交金額' in f), None)
+                if idx_idx is None or amt_idx is None or not data:
+                    continue
+                row = data[0]
+                try:
+                    idx_val = float(str(row[idx_idx]).replace(',', ''))
+                    amt_val = float(str(row[amt_idx]).replace(',', ''))
+                except (ValueError, IndexError):
+                    continue
+                rows.append({'date': roc_date, 'index': idx_val, 'turnover': amt_val})
+                found = True
+                break
+            if not found:
+                last_debug = f'date={roc_date} tables數={len(tables)}，找不到含「指數」+「成交金額」欄位的表，' \
+                             f'各表fields={[t.get("fields", []) for t in tables]}'
+        except (requests.exceptions.RequestException, ValueError) as e:
+            last_err = e
+            last_debug = f'date={roc_date} exception={e}'
+
+    if not rows:
+        print(f'[WARN] 櫃買指數歷史/成交金額: 端點格式待驗證，最後一次查詢: {last_debug}' + (f'（{last_err}）' if last_err else ''))
+        return None
+
+    rows.sort(key=lambda x: x['date'])
+    history = [{'date': r['date'], 'value': r['index']} for r in rows]
+    turnover_vals = [r['turnover'] for r in rows]
+    latest = rows[-1]
+    avg = sum(turnover_vals) / len(turnover_vals)
+    vs_avg_pct = round((latest['turnover'] - avg) / avg * 100, 1) if avg else None
+    result = {
+        'history': history,
+        'turnover': {
+            'value': round(latest['turnover'] / 1e8, 2),
+            'avg20': round(avg / 1e8, 2),
+            'vsAvgPct': vs_avg_pct,
+            'unit': '億元',
+            'history': [{'date': r['date'], 'value': round(r['turnover'] / 1e8, 2)} for r in rows],
+        },
+    }
+    print(f'[OK] 櫃買指數歷史/成交金額: 歷史{len(history)}筆，今日成交金額{result["turnover"]["value"]}億元')
+    return result
+
+
 def fetch_margin_balance():
     """
     上市融資餘額：改用rwd/zh/marginTrading/MI_MARGN + selectType=MS(信用交易統計表，
@@ -778,6 +856,7 @@ def main():
         'weightedHistory': fetch_weighted_index_history(),
         'marginBalance': fetch_margin_balance(),
         'futuresOi': fetch_futures_oi(),
+        'otcMarket': fetch_otc_market_history(),
     }
 
     # 儲存結果
