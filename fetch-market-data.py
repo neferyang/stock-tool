@@ -46,6 +46,10 @@ INDICES = {
     '^BSESN':  {'name': 'SENSEX',        'group': 'IN',   'tz': 'Asia/Kolkata'},
     '^NSEI':   {'name': 'NIFTY 50',      'group': 'IN',   'tz': 'Asia/Kolkata'},
     'GC=F':    {'name': '黃金',          'group': 'GOLD', 'tz': 'America/New_York'},
+    'DX-Y.NYB':{'name': '美元指數',      'group': 'FX',   'tz': 'America/New_York'},
+    'TWD=X':   {'name': '美元兌新台幣',   'group': 'FX',   'tz': 'America/New_York'},
+    'BZ=F':    {'name': '布蘭特原油',     'group': 'FX',   'tz': 'America/New_York'},
+    'CL=F':    {'name': 'WTI原油',       'group': 'FX',   'tz': 'America/New_York'},
 }
 
 # 各市場收盤時間（當地時區，含30分鐘緩衝讓yfinance資料落地）。
