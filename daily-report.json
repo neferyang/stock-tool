@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-17T23:41:31.669Z",
+  "lastUpdated": "2026-12-18T01:07:29.865Z",
   "date": "2026年12月18日（星期五）",
   "basedOn": "2026年12月17日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -14,7 +14,7 @@
         "那斯達克：24,420（12/17，▲4.14%）",
         "費城半導體指數：10,180（12/17，▲8.65%）"
       ],
-      "analysis": "美股三大指數收漲，市場情緒偏樂觀，科技股帶動漲勢，Fed 政策方向持續牽引盤面。",
+      "analysis": "美股大漲2.21%，主因期指隔夜強彈引領低接買盤進場，大型權值股強勢領漲，帶動市場自前日重挫中大幅修復。",
       "rows": [
         {
           "name": "道瓊",
@@ -121,46 +121,46 @@
     {
       "name": "💱 匯率商品",
       "items": [
-        "黃金：3,712（12/17，▲2.00%）",
-        "美元指數：106.03（12/17，▼0.55%）",
-        "美元兌新台幣：33.10（12/16，▲0.00%）",
-        "布蘭特原油：87.19（12/17，▲1.17%）",
-        "WTI原油：80.42（12/17，▲2.66%）"
+        "黃金：3,709（12/17，▲1.94%）",
+        "美元指數：106.04（12/17，▼0.54%）",
+        "美元兌新台幣：33.05（12/17，▼0.04%）",
+        "布蘭特原油：87.35（12/17，▲1.36%）",
+        "WTI原油：80.59（12/17，▲2.87%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。",
       "rows": [
         {
           "name": "黃金",
-          "price": 3711.6,
-          "changePct": 2,
+          "price": 3709.3,
+          "changePct": 1.94,
           "arrow": "▲",
           "date": "12/17"
         },
         {
           "name": "美元指數",
-          "price": 106.03,
-          "changePct": -0.55,
+          "price": 106.04,
+          "changePct": -0.54,
           "arrow": "▼",
           "date": "12/17"
         },
         {
           "name": "美元兌新台幣",
-          "price": 33.1,
-          "changePct": 0,
-          "arrow": "▲",
-          "date": "12/16"
+          "price": 33.05,
+          "changePct": -0.04,
+          "arrow": "▼",
+          "date": "12/17"
         },
         {
           "name": "布蘭特原油",
-          "price": 87.19,
-          "changePct": 1.17,
+          "price": 87.35,
+          "changePct": 1.36,
           "arrow": "▲",
           "date": "12/17"
         },
         {
           "name": "WTI原油",
-          "price": 80.42,
-          "changePct": 2.66,
+          "price": 80.59,
+          "changePct": 2.87,
           "arrow": "▲",
           "date": "12/17"
         }
@@ -185,7 +185,7 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "date": "2026年12月17日",
+    "date": "2026年12月18日",
     "rating": "高度警戒",
     "summary": "🔴×7　🟠×1　🟡×3　🟢×4",
     "layers": [
@@ -239,13 +239,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.03（12/17）",
+            "current": "106.00（12/17）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.10（12/17）",
+            "current": "33.07（12/18）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -295,7 +295,7 @@
           },
           {
             "name": "WTI 原油",
-            "current": "$80（12/17）",
+            "current": "$81（12/17）",
             "status": "🟡",
             "statusText": "距警戒（>$100）有距離"
           },
@@ -326,14 +326,9 @@
   ],
   "news": [
     {
-      "title": "川普要求降息遭Fed沃勒無視！警告：過早降息恐推高美債殖利率、反增借貸成本 - 鉅亨網",
+      "title": "Sorry...",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8wakZ5ZmV0XzV3WlRIcTZLT3RDMDR6OVhrRmRldVZaMmNLUzBHdmdwVjdXWUhDTjhLT2t5MnZ3MmdsQ2pCYWdxdjBScHhCZmFjbmlz?oc=5"
-    },
-    {
-      "title": "華許不急、貝森特不能等：美債進入「資金爭奪」時代 - CME Group",
-      "description": "",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tRWdyai02Z1Y3dEJaWUpmQjh0ejVTV21hX1FlTUxvcnU1XzJ5dExBelhsSlN5SG9MMTFUcWdianNiSXd2MEIzb3BxbG9mNzZDNmJSTVZNdF9YRzhsWWNHZWZWci0wdzRISF9sTVZKMy1oc0tmYjN5QXlIbDBSYVU?oc=5"
+      "url": ""
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
@@ -346,14 +341,9 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
+      "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
-    },
-    {
-      "title": "股匯不同調台股漲1400點新台幣收33.12元逾3週新低| 產經 - 中央社 CNA",
-      "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rbmdhUXhsbW45Q3FhZEVYbzRtTDFCVWwtbEFRdERVekkwZWFnYnEtc0FLR2JBbGNFeGUycTVYX0hLeFhoYTV5NTJmbThhd0xPWjNHYzdDMFhyb0VFNVE?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EVzQxQWRfc3NtSzg2aVNuYUNqVkI3YkVkSHRYWG5wV3FXUDZrYUZibXVZem9uaWJjRldfV1VoQWRYRFFqeWJ0a2FrV1FEbFRsT1pSOVo1ZnZJQdIBX0FVX3lxTFBKQ29maEp2MHdVbzZDbDFlY1Zud0hCREY3czNxbU5hOXBJQU9CMHZsQTd5Yy1HNUJ5QlVmZmpzbklFUFhWR3kyU1ROOTBzZVUycFNpMVZHenFUeG1yaWZ3?oc=5"
     }
   ],
   "observations": [
@@ -376,6 +366,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/18 上午9:07:29",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/18 上午7:41:31",
@@ -3836,50 +3831,50 @@
     {
       "code": "2330",
       "name": "台積電",
-      "price": 2090,
+      "price": 2160,
       "change": 70,
-      "changePct": 3.47,
+      "changePct": 3.35,
       "arrow": "▲"
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "price": 216,
-      "change": 4,
-      "changePct": 1.89,
+      "price": 219.5,
+      "change": 3.5,
+      "changePct": 1.62,
       "arrow": "▲"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3610,
-      "change": 100,
-      "changePct": 2.85,
+      "price": 3635,
+      "change": 25,
+      "changePct": 0.69,
       "arrow": "▲"
     },
     {
       "code": "2308",
       "name": "台達電",
-      "price": 1035,
-      "change": 64,
-      "changePct": 6.59,
+      "price": 1085,
+      "change": 50,
+      "changePct": 4.83,
       "arrow": "▲"
     },
     {
       "code": "2382",
       "name": "廣達",
-      "price": 270.5,
-      "change": 6.5,
-      "changePct": 2.46,
+      "price": 275.5,
+      "change": 5,
+      "changePct": 1.85,
       "arrow": "▲"
     },
     {
       "code": "2881",
       "name": "富邦金",
       "price": 130.5,
-      "change": 8,
-      "changePct": 6.53,
-      "arrow": "▲"
+      "change": 0,
+      "changePct": 0,
+      "arrow": "-"
     }
   ],
   "marketOverview": {
@@ -3893,16 +3888,7 @@
       "date": "12/17",
       "displayStr": "38,267（12/17，▲3.80%）"
     },
-    "otc": {
-      "name": "櫃買指數",
-      "group": "TW",
-      "price": 303.62,
-      "change": 12.7,
-      "changePct": 4.37,
-      "arrow": "▲",
-      "date": "12/17",
-      "displayStr": "303.62（12/17，▲4.37%）"
-    },
+    "otc": null,
     "institutional": {
       "foreign": -96.22,
       "trust": 195.12,
