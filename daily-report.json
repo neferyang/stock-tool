@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-18T16:49:00.227Z",
+  "lastUpdated": "2026-12-18T23:38:13.200Z",
   "date": "2026年12月19日（星期六）",
   "basedOn": "2026年12月18日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -9,39 +9,39 @@
     {
       "name": "🇺🇸 美國股市",
       "items": [
-        "道瓊：49,789（12/18，▲1.67%）",
-        "S&P 500：7,300（12/18，▲1.43%）",
-        "那斯達克：24,750（12/18，▲1.35%）",
-        "費城半導體指數：10,065（12/18，▼1.13%）"
+        "道瓊：49,575（12/18，▲1.23%）",
+        "S&P 500：7,301（12/18，▲1.46%）",
+        "那斯達克：24,888（12/18，▲1.92%）",
+        "費城半導體指數：10,194（12/18，▲0.14%）"
       ],
       "analysis": "美股三大指數收漲，市場情緒偏樂觀，科技股帶動漲勢，Fed 政策方向持續牽引盤面。",
       "rows": [
         {
           "name": "道瓊",
-          "price": 49789.4,
-          "changePct": 1.67,
+          "price": 49574.63,
+          "changePct": 1.23,
           "arrow": "▲",
           "date": "12/18"
         },
         {
           "name": "標普500",
-          "price": 7299.74,
-          "changePct": 1.43,
+          "price": 7301.33,
+          "changePct": 1.46,
           "arrow": "▲",
           "date": "12/18"
         },
         {
           "name": "那斯達克",
-          "price": 24750.04,
-          "changePct": 1.35,
+          "price": 24888.18,
+          "changePct": 1.92,
           "arrow": "▲",
           "date": "12/18"
         },
         {
           "name": "費半",
-          "price": 10065.05,
-          "changePct": -1.13,
-          "arrow": "▼",
+          "price": 10194.41,
+          "changePct": 0.14,
+          "arrow": "▲",
           "date": "12/18"
         }
       ]
@@ -84,7 +84,7 @@
         "SENSEX：83,912（12/18，▲0.39%）",
         "NIFTY 50：25,729（12/18，▲0.27%）"
       ],
-      "analysis": "印度股市上漲，經濟成長動能強勁，外資持續流入新興市場。",
+      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。",
       "rows": [
         {
           "name": "SENSEX",
@@ -121,46 +121,46 @@
     {
       "name": "💱 匯率商品",
       "items": [
-        "黃金：3,668（12/18，▼1.80%）",
-        "美元指數：106.31（12/18，▲0.24%）",
-        "美元兌新台幣：33.07（12/17，▲0.02%）",
-        "布蘭特原油：87.86（12/18，▼2.01%）",
-        "WTI原油：80.95（12/18，▼0.69%）"
+        "黃金：3,675（12/18，▼1.59%）",
+        "美元指數：106.44（12/18，▲0.37%）",
+        "美元兌新台幣：33.07（12/17，▲0.01%）",
+        "布蘭特原油：88.23（12/18，▼1.59%）",
+        "WTI原油：81.05（12/18，▼0.56%）"
       ],
       "analysis": "金價下跌，美元走強或風險偏好回升壓抑金價，市場需求降溫。",
       "rows": [
         {
           "name": "黃金",
-          "price": 3667.5,
-          "changePct": -1.8,
+          "price": 3675.1,
+          "changePct": -1.59,
           "arrow": "▼",
           "date": "12/18"
         },
         {
           "name": "美元指數",
-          "price": 106.31,
-          "changePct": 0.24,
+          "price": 106.44,
+          "changePct": 0.37,
           "arrow": "▲",
           "date": "12/18"
         },
         {
           "name": "美元兌新台幣",
           "price": 33.07,
-          "changePct": 0.02,
+          "changePct": 0.01,
           "arrow": "▲",
           "date": "12/17"
         },
         {
           "name": "布蘭特原油",
-          "price": 87.86,
-          "changePct": -2.01,
+          "price": 88.23,
+          "changePct": -1.59,
           "arrow": "▼",
           "date": "12/18"
         },
         {
           "name": "WTI原油",
-          "price": 80.95,
-          "changePct": -0.69,
+          "price": 81.05,
+          "changePct": -0.56,
           "arrow": "▼",
           "date": "12/18"
         }
@@ -169,7 +169,7 @@
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,643（12/18，▼0.32%）"
+        "VN-Index：1,643（12/19，▼0.32%）"
       ],
       "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。",
       "rows": [
@@ -178,7 +178,7 @@
           "price": 1643.33,
           "changePct": -0.32,
           "arrow": "▼",
-          "date": "12/18"
+          "date": "12/19"
         }
       ]
     }
@@ -227,7 +227,7 @@
         "indicators": [
           {
             "name": "美10年期公債殖利率",
-            "current": "4.90%（12/16）",
+            "current": "4.99%（12/17）",
             "status": "🔴",
             "statusText": "突破警戒（>4.80%），資金環境緊縮"
           },
@@ -239,13 +239,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.29（12/18）",
+            "current": "106.44（12/18）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.08（12/18）",
+            "current": "33.07（12/18）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -258,13 +258,13 @@
         "indicators": [
           {
             "name": "VIX 恐慌指數",
-            "current": "18.0（12/18）",
+            "current": "17.4（12/18）",
             "status": "🟡",
             "statusText": "波動率上升，留意情緒轉變"
           },
           {
             "name": "美債10Y－2Y利差",
-            "current": "+0.19%（10Y 4.90% - 2Y 4.71%，12/16）",
+            "current": "+0.18%（10Y 4.99% - 2Y 4.81%，12/17）",
             "status": "🟡",
             "statusText": "正值但幅度小，曲線仍顯壓抑"
           },
@@ -326,51 +326,61 @@
   ],
   "news": [
     {
-      "title": "Sorry...",
-      "description": "此標題資訊不足，無法評估市場意涵與重要性。",
-      "url": ""
+      "title": "川普要求降息遭Fed沃勒無視！警告：過早降息恐推高美債殖利率、反增借貸成本 - 鉅亨網",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
+    },
+    {
+      "title": "華許不急、貝森特不能等：美債進入「資金爭奪」時代 - CME Group",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tRWdyai02Z1Y3dEJaWUpmQjh0ejVTV21hX1FlTUxvcnU1XzJ5dExBelhsSlN5SG9MMTFUcWdianNiSXd2MEIzb3BxbG9mNzZDNmJSTVZNdF9YRzhsWWNHZWZWci0wdzRISF9sTVZKMy1oc0tmYjN5QXlIbDBSYVU?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
-      "description": "市場對利率走向分歧加劇，資產波動與景氣下行風險大幅提升。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uVG9iR0VJUTFMUGlJY3BKbnk3aENNd1RUbmtZdVJFV3VNWkFkMlRGMFptU3dRTEhfQzdheDNDMWZJMS00Ym01SFVnVzhKbHM?oc=5"
     },
     {
       "title": "市場快訊｜聯準會升息近尾聲，股市投資機會來了嗎？ - 鉅亨買基金",
-      "description": "政策轉向預期升高，投資人評估重返股市以掌握估值修復行情。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
-      "description": "官方首度警示新興科技風險，全球不確定性增加恐推升避險情緒。",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
+      "title": "Sorry...",
+      "description": "",
+      "url": ""
     },
     {
       "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
-      "description": "匯市受外資資金流向主導，台幣短期走勢高度取決於外資籌碼動向。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EVzQxQWRfc3NtSzg2aVNuYUNqVkI3YkVkSHRYWG5wV3FXUDZrYUZibXVZem9uaWJjRldfV1VoQWRYRFFqeWJ0a2FrV1FEbFRsT1pSOVo1ZnZJQdIBX0FVX3lxTFBKQ29maEp2MHdVbzZDbDFlY1Zud0hCREY3czNxbU5hOXBJQU9CMHZsQTd5Yy1HNUJ5QlVmZmpzbklFUFhWR3kyU1ROOTBzZVUycFNpMVZHenFUeG1yaWZ3?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "美股晶片分歧",
-      "content": "美股三大指數大漲逾1%，費半卻逆勢下跌逾1%現背離。"
+      "title": "美股全面上漲",
+      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
     },
     {
       "emoji": "2️⃣",
-      "title": "央行示警變數",
-      "content": "央行報告首度警示AI風險等五大變數，恐推升全球避險情緒。"
+      "title": "亞股跟風美股",
+      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
     },
     {
       "emoji": "3️⃣",
-      "title": "政策預期分裂",
-      "content": "市場傳明年升息四次但亦看尾聲，利率走向極端分歧加劇波動。"
+      "title": "貴金屬波動",
+      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/19 上午7:38:13",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/19 上午12:49:00",
@@ -3930,9 +3940,9 @@
       "unit": "億元"
     },
     "advanceDecline": {
-      "up": 1051,
-      "down": 254,
-      "flat": 96
+      "up": 787,
+      "down": 496,
+      "flat": 122
     },
     "turnover": {
       "value": 10597.04,
@@ -4272,69 +4282,13 @@
       ]
     },
     "futuresOi": {
-      "longOi": 4781,
-      "shortOi": 106716,
-      "netOi": -101935,
-      "date": "20261217"
+      "longOi": 3820,
+      "shortOi": 108451,
+      "netOi": -104631,
+      "date": "20261218"
     },
     "otcMarket": {
       "history": [
-        {
-          "date": "20261016",
-          "value": 400.26
-        },
-        {
-          "date": "20261019",
-          "value": 394.05
-        },
-        {
-          "date": "20261020",
-          "value": 387.88
-        },
-        {
-          "date": "20261021",
-          "value": 395.42
-        },
-        {
-          "date": "20261022",
-          "value": 381.69
-        },
-        {
-          "date": "20261027",
-          "value": 379.2
-        },
-        {
-          "date": "20261028",
-          "value": 394.61
-        },
-        {
-          "date": "20261029",
-          "value": 387.37
-        },
-        {
-          "date": "20261030",
-          "value": 370.26
-        },
-        {
-          "date": "20261102",
-          "value": 369.24
-        },
-        {
-          "date": "20261103",
-          "value": 345.52
-        },
-        {
-          "date": "20261104",
-          "value": 343.5
-        },
-        {
-          "date": "20261105",
-          "value": 321.47
-        },
-        {
-          "date": "20261106",
-          "value": 304.02
-        },
         {
           "date": "20261109",
           "value": 321.97
@@ -4398,70 +4352,70 @@
         {
           "date": "20261130",
           "value": 303.09
+        },
+        {
+          "date": "20261201",
+          "value": 317.46
+        },
+        {
+          "date": "20261202",
+          "value": 310.92
+        },
+        {
+          "date": "20261203",
+          "value": 324.92
+        },
+        {
+          "date": "20261204",
+          "value": 317.9
+        },
+        {
+          "date": "20261207",
+          "value": 300.13
+        },
+        {
+          "date": "20261208",
+          "value": 304.39
+        },
+        {
+          "date": "20261209",
+          "value": 302.13
+        },
+        {
+          "date": "20261210",
+          "value": 310.27
+        },
+        {
+          "date": "20261211",
+          "value": 290.7
+        },
+        {
+          "date": "20261214",
+          "value": 286.98
+        },
+        {
+          "date": "20261215",
+          "value": 280.77
+        },
+        {
+          "date": "20261216",
+          "value": 290.92
+        },
+        {
+          "date": "20261217",
+          "value": 303.62
+        },
+        {
+          "date": "20261218",
+          "value": 300.16
         }
       ],
       "turnover": {
-        "value": 1766.64,
-        "avg20": 1761.63,
-        "vsAvgPct": 0.3,
+        "value": 1951.82,
+        "avg20": 1530.89,
+        "vsAvgPct": 27.5,
         "unit": "億元",
         "history": [
-          {
-            "date": "20261016",
-            "value": 2405
-          },
-          {
-            "date": "20261019",
-            "value": 2236.35
-          },
-          {
-            "date": "20261020",
-            "value": 2135.58
-          },
-          {
-            "date": "20261021",
-            "value": 2232.79
-          },
-          {
-            "date": "20261022",
-            "value": 2344.88
-          },
-          {
-            "date": "20261027",
-            "value": 1856.9
-          },
-          {
-            "date": "20261028",
-            "value": 1719.67
-          },
-          {
-            "date": "20261029",
-            "value": 2141.64
-          },
-          {
-            "date": "20261030",
-            "value": 2073.84
-          },
-          {
-            "date": "20261102",
-            "value": 1614.99
-          },
-          {
-            "date": "20261103",
-            "value": 2062.73
-          },
-          {
-            "date": "20261104",
-            "value": 2508.64
-          },
-          {
-            "date": "20261105",
-            "value": 1911.43
-          },
-          {
-            "date": "20261106",
-            "value": 1808.83
-          },
           {
             "date": "20261109",
             "value": 1397.2
@@ -4525,6 +4479,62 @@
           {
             "date": "20261130",
             "value": 1766.64
+          },
+          {
+            "date": "20261201",
+            "value": 1912.06
+          },
+          {
+            "date": "20261202",
+            "value": 2278.33
+          },
+          {
+            "date": "20261203",
+            "value": 1893.7
+          },
+          {
+            "date": "20261204",
+            "value": 2012.2
+          },
+          {
+            "date": "20261207",
+            "value": 1169.59
+          },
+          {
+            "date": "20261208",
+            "value": 1568.33
+          },
+          {
+            "date": "20261209",
+            "value": 1504.06
+          },
+          {
+            "date": "20261210",
+            "value": 1505.48
+          },
+          {
+            "date": "20261211",
+            "value": 918.8
+          },
+          {
+            "date": "20261214",
+            "value": 1357.09
+          },
+          {
+            "date": "20261215",
+            "value": 1295.79
+          },
+          {
+            "date": "20261216",
+            "value": 1735.44
+          },
+          {
+            "date": "20261217",
+            "value": 1401.68
+          },
+          {
+            "date": "20261218",
+            "value": 1951.82
           }
         ]
       }
