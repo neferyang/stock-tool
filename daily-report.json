@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-18T08:51:41.612Z",
+  "lastUpdated": "2026-12-18T13:15:57.052Z",
   "date": "2026年12月18日（星期五）",
   "basedOn": "2026年12月17日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -81,24 +81,24 @@
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：83,587（12/17，▲0.06%）",
-        "NIFTY 50：25,660（12/17，▼0.03%）"
+        "SENSEX：83,912（12/18，▲0.39%）",
+        "NIFTY 50：25,729（12/18，▲0.27%）"
       ],
-      "analysis": "印度股市持平，投資人觀望政策動向，市場整體偏謹慎。",
+      "analysis": "印度股市上漲，經濟成長動能強勁，外資持續流入新興市場。",
       "rows": [
         {
           "name": "SENSEX",
-          "price": 83586.55,
-          "changePct": 0.06,
+          "price": 83912.12,
+          "changePct": 0.39,
           "arrow": "▲",
-          "date": "12/17"
+          "date": "12/18"
         },
         {
           "name": "NIFTY 50",
-          "price": 25660.25,
-          "changePct": -0.03,
-          "arrow": "▼",
-          "date": "12/17"
+          "price": 25728.55,
+          "changePct": 0.27,
+          "arrow": "▲",
+          "date": "12/18"
         }
       ]
     },
@@ -107,7 +107,7 @@
       "items": [
         "台灣加權指數：38,437（12/18，▲0.44%）"
       ],
-      "analysis": "台股收漲，外資買超支撐，AI 及半導體族群領漲，加權指數維持強勢格局。",
+      "analysis": "台股今漲0.44%。雖逢外資鉅額提款與利空震盪，但低接買盤及年底作帳預期支撐指數抗跌回升。",
       "rows": [
         {
           "name": "加權指數",
@@ -121,46 +121,46 @@
     {
       "name": "💱 匯率商品",
       "items": [
-        "黃金：3,686（12/18，▼1.31%）",
-        "美元指數：106.09（12/18，▲0.04%）",
-        "美元兌新台幣：33.11（12/17，▲0.12%）",
-        "布蘭特原油：87.13（12/18，▼2.82%）",
-        "WTI原油：80.36（12/18，▼1.41%）"
+        "黃金：3,674（12/18，▼1.63%）",
+        "美元指數：106.16（12/18，▲0.10%）",
+        "美元兌新台幣：33.10（12/17，▲0.09%）",
+        "布蘭特原油：87.30（12/18，▼2.63%）",
+        "WTI原油：80.33（12/18，▼1.45%）"
       ],
-      "analysis": "金價下跌，美元走強或風險偏好回升壓抑金價，市場需求降溫。",
+      "analysis": "受美元強勢及聯準會緊縮預期升溫打壓，金價今日挫跌1.63%，跌破均線支撐，市場逢高獲利了結賣壓沉重。",
       "rows": [
         {
           "name": "黃金",
-          "price": 3685.8,
-          "changePct": -1.31,
+          "price": 3673.6,
+          "changePct": -1.63,
           "arrow": "▼",
           "date": "12/18"
         },
         {
           "name": "美元指數",
-          "price": 106.09,
-          "changePct": 0.04,
+          "price": 106.16,
+          "changePct": 0.1,
           "arrow": "▲",
           "date": "12/18"
         },
         {
           "name": "美元兌新台幣",
-          "price": 33.11,
-          "changePct": 0.12,
+          "price": 33.1,
+          "changePct": 0.09,
           "arrow": "▲",
           "date": "12/17"
         },
         {
           "name": "布蘭特原油",
-          "price": 87.13,
-          "changePct": -2.82,
+          "price": 87.3,
+          "changePct": -2.63,
           "arrow": "▼",
           "date": "12/18"
         },
         {
           "name": "WTI原油",
-          "price": 80.36,
-          "changePct": -1.41,
+          "price": 80.33,
+          "changePct": -1.45,
           "arrow": "▼",
           "date": "12/18"
         }
@@ -171,7 +171,7 @@
       "items": [
         "VN-Index：1,643（12/18，▼0.32%）"
       ],
-      "analysis": "受晉升次級新興市場利多與資金湧入激勵，越股雖呈擴張態勢，但受權值股拉回獲利了結影響，終場微跌0.32%。",
+      "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。",
       "rows": [
         {
           "name": "VN-Index",
@@ -239,13 +239,13 @@
           },
           {
             "name": "DXY 美元指數",
-            "current": "106.09（12/18）",
+            "current": "106.16（12/18）",
             "status": "🔴",
             "statusText": "突破警戒（>105），美元強勢施壓風險資產"
           },
           {
             "name": "美元兌台幣 USD/TWD",
-            "current": "33.11（12/18）",
+            "current": "33.10（12/18）",
             "status": "🔴",
             "statusText": "突破警戒（>32.50），資金外流壓力升高"
           }
@@ -258,7 +258,7 @@
         "indicators": [
           {
             "name": "VIX 恐慌指數",
-            "current": "21.0（12/18）",
+            "current": "20.7（12/18）",
             "status": "🟠",
             "statusText": "逼近警戒（20~30），波動率明顯上升"
           },
@@ -331,9 +331,9 @@
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
     },
     {
-      "title": "升息對美債有什麼影響？看懂利率、債券價格與殖利率的反向關係 - 口袋證券",
+      "title": "華許不急、貝森特不能等：美債進入「資金爭奪」時代 - CME Group",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yNUZDbGs0SWd1cE1OVXhHVEw2OGtlOFJsT3J6cHU0WEZMdl9CNDZtRjBGeHhQU1oxdm9wYzRMMjg2N2tUdWdVU29vRk5vNE9IWGM0R0R3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tRWdyai02Z1Y3dEJaWUpmQjh0ejVTV21hX1FlTUxvcnU1XzJ5dExBelhsSlN5SG9MMTFUcWdianNiSXd2MEIzb3BxbG9mNzZDNmJSTVZNdF9YRzhsWWNHZWZWci0wdzRISF9sTVZKMy1oc0tmYjN5QXlIbDBSYVU?oc=5"
     },
     {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
@@ -351,9 +351,9 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
-      "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
+      "title": "股匯雙揚 新台幣小升1.5分仍難逃週線連3黑 - UDN",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EVzQxQWRfc3NtSzg2aVNuYUNqVkI3YkVkSHRYWG5wV3FXUDZrYUZibXVZem9uaWJjRldfV1VoQWRYRFFqeWJ0a2FrV1FEbFRsT1pSOVo1ZnZJQdIBX0FVX3lxTFBKQ29maEp2MHdVbzZDbDFlY1Zud0hCREY3czNxbU5hOXBJQU9CMHZsQTd5Yy1HNUJ5QlVmZmpzbklFUFhWR3kyU1ROOTBzZVUycFNpMVZHenFUeG1yaWZ3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DLVRRSDNYMnE1a3JPMWFUSGFGWDh6NDk2REZHRkw3SG56ZjRxbEpHb3FKLVl4VER4bDBpR2NpNXZGa3hHa1dybHRmeVdXUjFW?oc=5"
     }
   ],
   "observations": [
@@ -376,6 +376,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/18 下午9:15:57",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/18 下午4:51:41",
@@ -3920,7 +3925,7 @@
     },
     "institutional": {
       "foreign": 207.71,
-      "trust": -20.51,
+      "trust": -10.82,
       "dealer": 17.81,
       "unit": "億元"
     },
@@ -3930,9 +3935,9 @@
       "flat": 96
     },
     "turnover": {
-      "value": 10436.06,
-      "avg20": 8088.91,
-      "vsAvgPct": 29,
+      "value": 10597.04,
+      "avg20": 8096.96,
+      "vsAvgPct": 30.9,
       "unit": "億元",
       "history": [
         {
@@ -4053,7 +4058,7 @@
         },
         {
           "date": "12/18",
-          "value": 10436.06
+          "value": 10597.04
         }
       ]
     },
@@ -4180,14 +4185,10 @@
       }
     ],
     "marginBalance": {
-      "balance": 4245.27,
+      "balance": 4219.64,
       "unit": "億元",
-      "date": "20261217",
+      "date": "20261218",
       "history": [
-        {
-          "date": "20261120",
-          "value": 4352.27
-        },
         {
           "date": "20261123",
           "value": 4338.08
@@ -4263,6 +4264,10 @@
         {
           "date": "20261217",
           "value": 4245.27
+        },
+        {
+          "date": "20261218",
+          "value": 4219.64
         }
       ]
     },
@@ -4274,10 +4279,6 @@
     },
     "otcMarket": {
       "history": [
-        {
-          "date": "20261106",
-          "value": 304.02
-        },
         {
           "date": "20261109",
           "value": 321.97
@@ -4393,18 +4394,18 @@
         {
           "date": "20261217",
           "value": 303.62
+        },
+        {
+          "date": "20261218",
+          "value": 300.16
         }
       ],
       "turnover": {
-        "value": 1401.68,
-        "avg20": 1481.87,
-        "vsAvgPct": -5.4,
+        "value": 1951.82,
+        "avg20": 1530.89,
+        "vsAvgPct": 27.5,
         "unit": "億元",
         "history": [
-          {
-            "date": "20261106",
-            "value": 1808.83
-          },
           {
             "date": "20261109",
             "value": 1397.2
@@ -4520,6 +4521,10 @@
           {
             "date": "20261217",
             "value": 1401.68
+          },
+          {
+            "date": "20261218",
+            "value": 1951.82
           }
         ]
       }
