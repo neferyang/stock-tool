@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-19T00:58:25.195Z",
+  "lastUpdated": "2026-12-19T01:52:40.624Z",
   "date": "2026年12月19日（星期六）",
   "basedOn": "2026年12月18日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -107,7 +107,7 @@
       "items": [
         "台灣加權指數：38,437（12/18，▲0.44%）"
       ],
-      "analysis": "台股收漲，外資買超支撐，AI 及半導體族群領漲，加權指數維持強勢格局。",
+      "analysis": "台股今微幅反彈0.44%，主因先前急跌後浮現低接買盤與政策護盤，抵銷了外資鉅額提款的賣壓。",
       "rows": [
         {
           "name": "加權指數",
@@ -171,7 +171,7 @@
       "items": [
         "VN-Index：1,643（12/19，▼0.32%）"
       ],
-      "analysis": "受升級次級新興市場與資金湧入等長線利多支撐，VN-Index今微跌0.32%，主因權值銀行股獲利了結與高檔技術性修正。",
+      "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。",
       "rows": [
         {
           "name": "VN-Index",
@@ -346,9 +346,9 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
+      "title": "2027經濟展望／政經風險升溫！富邦金首席經濟學家羅瑋提3大挑戰 - 鏡週刊Mirror Media",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5UaE05UkRVMVJQWGhjcHd2YWFRQ2dDOTNldnlzQU5aanhZemdaVmlzdHdnTHFxTjlsbjZSb3NkNGpDQjlyb2k1bjJjN3BzNDZjbVdDSXFUSk9DLU85MWJKeUltLXU0UQ?oc=5"
     },
     {
       "title": "台幣、美元關聯度鬆動 外資賣股匯出影響 凌駕總體經濟因素 - 經濟日報",
@@ -376,6 +376,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/19 上午9:52:40",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/19 上午8:58:25",
@@ -4295,68 +4300,68 @@
     "otcMarket": {
       "history": [
         {
-          "date": "20261006",
-          "value": 430.86
+          "date": "20261109",
+          "value": 321.97
         },
         {
-          "date": "20261007",
-          "value": 430.46
+          "date": "20261110",
+          "value": 332.97
         },
         {
-          "date": "20261008",
-          "value": 426.71
+          "date": "20261111",
+          "value": 344.11
         },
         {
-          "date": "20261012",
-          "value": 427.9
+          "date": "20261112",
+          "value": 335.73
         },
         {
-          "date": "20261013",
-          "value": 414.31
+          "date": "20261113",
+          "value": 342.41
         },
         {
-          "date": "20261014",
-          "value": 420.13
+          "date": "20261116",
+          "value": 319.12
         },
         {
-          "date": "20261015",
-          "value": 396.9
+          "date": "20261117",
+          "value": 306.61
         },
         {
-          "date": "20261016",
-          "value": 400.26
+          "date": "20261118",
+          "value": 307.55
         },
         {
-          "date": "20261019",
-          "value": 394.05
+          "date": "20261119",
+          "value": 285.33
         },
         {
-          "date": "20261020",
-          "value": 387.88
+          "date": "20261120",
+          "value": 263.31
         },
         {
-          "date": "20261021",
-          "value": 395.42
+          "date": "20261123",
+          "value": 270.9
         },
         {
-          "date": "20261022",
-          "value": 381.69
+          "date": "20261124",
+          "value": 293.23
         },
         {
-          "date": "20261027",
-          "value": 379.2
+          "date": "20261125",
+          "value": 275.97
         },
         {
-          "date": "20261028",
-          "value": 394.61
+          "date": "20261126",
+          "value": 289.84
         },
         {
-          "date": "20261029",
-          "value": 387.37
+          "date": "20261127",
+          "value": 285.77
         },
         {
-          "date": "20261030",
-          "value": 370.26
+          "date": "20261130",
+          "value": 303.09
         },
         {
           "date": "20261201",
@@ -4417,73 +4422,73 @@
       ],
       "turnover": {
         "value": 1951.82,
-        "avg20": 1743.7,
-        "vsAvgPct": 11.9,
+        "avg20": 1530.89,
+        "vsAvgPct": 27.5,
         "unit": "億元",
         "history": [
           {
-            "date": "20261006",
-            "value": 2851.77
+            "date": "20261109",
+            "value": 1397.2
           },
           {
-            "date": "20261007",
-            "value": 3060.1
+            "date": "20261110",
+            "value": 2152.18
           },
           {
-            "date": "20261008",
-            "value": 2625.53
+            "date": "20261111",
+            "value": 2072.33
           },
           {
-            "date": "20261012",
-            "value": 2276.49
+            "date": "20261112",
+            "value": 2828.04
           },
           {
-            "date": "20261013",
-            "value": 2570.25
+            "date": "20261113",
+            "value": 2242.95
           },
           {
-            "date": "20261014",
-            "value": 2333.77
+            "date": "20261116",
+            "value": 1754.62
           },
           {
-            "date": "20261015",
-            "value": 2565.72
+            "date": "20261117",
+            "value": 1815.77
           },
           {
-            "date": "20261016",
-            "value": 2405
+            "date": "20261118",
+            "value": 2196.8
           },
           {
-            "date": "20261019",
-            "value": 2236.35
+            "date": "20261119",
+            "value": 1396.26
           },
           {
-            "date": "20261020",
-            "value": 2135.58
+            "date": "20261120",
+            "value": 971.34
           },
           {
-            "date": "20261021",
-            "value": 2232.79
+            "date": "20261123",
+            "value": 1735.86
           },
           {
-            "date": "20261022",
-            "value": 2344.88
+            "date": "20261124",
+            "value": 496.26
           },
           {
-            "date": "20261027",
-            "value": 1856.9
+            "date": "20261125",
+            "value": 1588.06
           },
           {
-            "date": "20261028",
-            "value": 1719.67
+            "date": "20261126",
+            "value": 1267.23
           },
           {
-            "date": "20261029",
-            "value": 2141.64
+            "date": "20261127",
+            "value": 1259.45
           },
           {
-            "date": "20261030",
-            "value": 2073.84
+            "date": "20261130",
+            "value": 1766.64
           },
           {
             "date": "20261201",
