@@ -28191,6 +28191,32 @@ function renderMarketReport(data) {
     </div>`;
     })()}
 
+    ${data.macroIndicators && (data.macroIndicators.structured||[]).length ? (() => {
+      const m = data.macroIndicators;
+      const rows = m.structured.map(it => `
+        <div style="padding:10px 0;border-bottom:1px solid #e5e7eb;">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="font-weight:600">${escapeHtml(it.name||'')}</div>
+            <div style="font-weight:700">${escapeHtml(it.value||'')}</div>
+          </div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:2px">
+            ${escapeHtml(it.period||'')}${it.publishedDate?`・公布 ${escapeHtml(it.publishedDate)}`:''}
+            ${it.sourceUrl?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
+            ${it.crossCheckUrl?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
+          </div>
+        </div>`).join('');
+      const notesHtml = (m.notes||[]).length ? `
+        <div style="margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.6">
+          ${m.notes.map(n => escapeHtml(n)).join('<br>')}
+        </div>` : '';
+      return `
+    <div class="report-card" style="padding:20px;">
+      <h3 style="margin:0 0 4px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📎 總經指標參考</h3>
+      <div style="font-size:.75rem;color:var(--muted);margin:8px 0 4px">人工彙整底稿，非官方即時數據，僅供撰寫評論時交叉核對</div>
+      ${rows}
+      ${notesHtml}
+    </div>`;
+    })() : ''}
 
     <!-- 台股焦點個股區塊已移除：內容跟「追蹤清單」分頁重複，使用者自己加想看的股票即可 -->
 

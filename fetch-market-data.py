@@ -538,6 +538,81 @@ def fetch_otc_market_history():
     return result
 
 
+def fetch_macro_indicators():
+    """
+    經濟指標工作底稿：另一個協作AI(X管家/CGPT)每個平日清晨05:00台北時間手動維護
+    的Google Doc(固定文件ID)，透過Google Docs API(service account唯讀權限，憑證
+    存在GOOGLE_DOCS_CREDENTIALS這個GitHub Secret)讀取，供財金報告寫總經評論時
+    交叉核對數字/來源/發布日用。這份底稿是人工彙整，不是官方統計API，讀取失敗
+    (憑證未設定/文件未分享給該service account/API未啟用)要優雅降級回傳None，
+    不影響其他資料抓取。
+    已請對方把每個指標改成固定格式：指標名稱｜數值｜資料期別｜公布日｜
+    官方來源連結｜新聞交叉核對連結(選填)，用全形｜分隔，一行一指標；沒有照這個
+    格式的段落(例如查核缺口備註)保留成原始文字(notes)，不勉強拆欄位硬解析。
+    """
+    doc_id = '132QtI5HSudqwOFpCSWpyQxnBHKZSYbaTHgSRdCxB3IQ'
+    creds_json = os.environ.get('GOOGLE_DOCS_CREDENTIALS', '')
+    if not creds_json:
+        print('[WARN] 經濟指標底稿: 未設定GOOGLE_DOCS_CREDENTIALS，略過')
+        return None
+
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import Request as GoogleAuthRequest
+
+        info = json.loads(creds_json)
+        creds = service_account.Credentials.from_service_account_info(
+            info, scopes=['https://www.googleapis.com/auth/documents.readonly'])
+        creds.refresh(GoogleAuthRequest())
+
+        r = requests.get(f'https://docs.googleapis.com/v1/documents/{doc_id}',
+                         headers={'Authorization': f'Bearer {creds.token}'}, timeout=20)
+        r.raise_for_status()
+        doc = r.json()
+    except Exception as e:
+        print(f'[WARN] 經濟指標底稿: 讀取失敗（{e}）')
+        return None
+
+    title = doc.get('title', '')
+    body_content = doc.get('body', {}).get('content', [])
+    paragraphs = []
+    for el in body_content:
+        para = el.get('paragraph')
+        if not para:
+            continue
+        text = ''.join(
+            run.get('textRun', {}).get('content', '')
+            for run in para.get('elements', [])
+        ).strip()
+        if text:
+            paragraphs.append(text)
+
+    structured = []
+    notes = []
+    for p in paragraphs:
+        parts = [x.strip() for x in re.split(r'[｜|]', p) if x.strip() != '']
+        if len(parts) >= 4:
+            structured.append({
+                'name': parts[0],
+                'value': parts[1],
+                'period': parts[2],
+                'publishedDate': parts[3],
+                'sourceUrl': parts[4] if len(parts) > 4 else None,
+                'crossCheckUrl': parts[5] if len(parts) > 5 else None,
+            })
+        else:
+            notes.append(p)
+
+    result = {
+        'docTitle': title,
+        'fetchedAt': datetime.utcnow().isoformat() + 'Z',
+        'structured': structured,
+        'notes': notes,
+    }
+    print(f'[OK] 經濟指標底稿: 結構化{len(structured)}筆，備註{len(notes)}段')
+    return result
+
+
 def fetch_margin_balance(min_days=20):
     """
     上市融資餘額：改用rwd/zh/marginTrading/MI_MARGN + selectType=MS(信用交易統計表，
@@ -925,13 +1000,18 @@ def main():
         'otcMarket': fetch_otc_market_history(),
     }
 
+    # 經濟指標工作底稿：跟market_overview分開放，概念上是「人工彙整的參考資料」
+    # 不是官方市場統計API，讀取失敗要能優雅降級(見fetch_macro_indicators內說明)。
+    macro_indicators = fetch_macro_indicators()
+
     # 儲存結果
     output = {
         'updatedAt': datetime.utcnow().isoformat() + 'Z',
         'indices': results,
         'count': len(results),
         'hotStocks': hot_stocks,
-        'marketOverview': market_overview
+        'marketOverview': market_overview,
+        'macroIndicators': macro_indicators,
     }
 
     with open('market-data.json', 'w', encoding='utf-8') as f:

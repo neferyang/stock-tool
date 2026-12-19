@@ -29,11 +29,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance pytz
+        run: pip install yfinance pytz google-auth
 
       - name: Fetch market indices
         env:
           FUGLE_API_KEY: ${{ secrets.FUGLE_API_KEY }}
+          GOOGLE_DOCS_CREDENTIALS: ${{ secrets.GOOGLE_DOCS_CREDENTIALS }}
         run: python fetch-market-data.py
 
       - name: Generate market analysis
