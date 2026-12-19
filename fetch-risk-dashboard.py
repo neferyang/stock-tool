@@ -112,7 +112,7 @@ def fetch_fmtqik_extended_rows(min_days=245):
     import requests
     all_rows = {}
     today = datetime.now()
-    for months_back in range(12):
+    for months_back in range(16):
         target = today.replace(day=1)
         for _ in range(months_back):
             target = (target - timedelta(days=1)).replace(day=1)
