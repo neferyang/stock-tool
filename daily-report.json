@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-19T07:10:51.047Z",
+  "lastUpdated": "2026-12-19T07:24:32.024Z",
   "date": "2026年12月19日（星期六）",
   "basedOn": "2026年12月18日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -185,11 +185,11 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/19 07:11",
-    "readableCount": 11,
+    "asOfTaipei": "2026/12/19 07:24",
+    "readableCount": 12,
     "totalCount": 15,
     "rating": "高度警戒",
-    "summaryNote": "高度警戒：已可判讀11項中，🔴4項、🟠1項、🟡4項、🟢2項；另有4項資料不足或口徑不符標灰點，不計入本評等，不代表低風險。",
+    "summaryNote": "高度警戒：已可判讀12項中，🔴4項、🟠1項、🟡4項、🟢3項；另有3項資料不足或口徑不符標灰點，不計入本評等，不代表低風險。",
     "layers": [
       {
         "number": 1,
@@ -222,15 +222,15 @@
           },
           {
             "name": "台股年乖離率（TWSE官方收盤）",
-            "value": "錯誤",
-            "period": "—",
-            "status": "⚪",
+            "value": "-4.74%",
+            "period": "12/18（240交易日SMA，含當日）",
+            "status": "🟢",
             "direction": null,
-            "note": "TWSE FMTQIK 官方資料只湊到233個交易日，不足240筆",
-            "sourceLabel": "—",
-            "sourceUrl": "",
-            "confidence": "insufficient",
-            "thresholdText": ""
+            "note": "乖離率溫和，未過熱",
+            "sourceLabel": "TWSE 發行量加權股價指數（FMTQIK）",
+            "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
+            "confidence": "official_threshold",
+            "thresholdText": "15/30/45三段式門檻沿用原設計"
           },
           {
             "name": "S&P 500 自由現金流殖利率",
@@ -468,6 +468,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/19 下午3:24:32",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/19 下午3:10:51",
@@ -4659,7 +4664,7 @@
   },
   "macroIndicators": {
     "docTitle": "早報｜經濟指標工作底稿",
-    "fetchedAt": "2026-12-19T06:58:52.993246Z",
+    "fetchedAt": "2026-12-19T07:13:16.127778Z",
     "structured": [],
     "notes": [
       "早報｜經濟指標工作底稿",
