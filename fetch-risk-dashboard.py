@@ -1,64 +1,66 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-自動更新 daily-report.json 的 riskDashboard（市場風險指標儀表板）。
+自動更新 daily-report.json 的 riskDashboard（市場風險指標儀表板）v2。
 
-可自動化的 14 項指標：
-  【FRED + yfinance 官方/免費資料源】巴菲特指標(近似)、台股年乖離率、
-  美10年期公債殖利率、DXY、USD/TWD、VIX、美債10Y-2Y利差、高收益債信用
-  利差、Sahm法則、WTI原油、初領失業救濟金、Conference Board LEI(近似，
-  用FRED USSLIND替代)
-  【HTML 爬蟲，非官方 API】CAPE 席勒本益比(multpl.com)、
-  Fed 全年降息預期(近似，用 investing.com Fed Rate Monitor 頁面估算)
+依使用者交辦規格重寫，取代v1。跟v1的差異（已在preview分支驗證過部分
+資料源可行性，詳見commit訊息與使用者對話記錄）：
+  - CAPE：改標示為「單日快照(multpl)，非月頻官方值」，Yale/Shiller月資料
+    暫時連不到(待下一輪log驗證是否為GH Actions runner的網路限制)，先用
+    multpl快照延續原門檻計算燈號，但明確標註confidence=custom_percentile
+    而非官方月頻值。
+  - 巴菲特指標：更名「美國非金融企業股權/GDP（季頻代理）」，門檻改用該
+    序列自身歷史最高區間(約210~220%)推估，取代全市場慣用的200%門檻。
+  - 台股年乖離：改用TWSE官方加權指數收盤(複用FMTQIK擴充抓取邏輯)算240個
+    交易日簡單均線(含當日)，不用yfinance ^TWII、不用240個日曆日。
+  - Fed全年降息預期：改標CME FedWatch為目標來源；該站對自動化請求回傳
+    403(反爬蟲)，且無公開免費API，暫標灰點，不沿用舊版investing.com估算。
+  - DXY：維持yfinance DX-Y.NYB，但註明為ICE美元指數期貨追蹤近似值，非
+    官方現貨指數本身。
+  - USD/TWD：改用央行銀行間收盤匯率(cbc.gov.tw)，不用yfinance快照。
+  - VIX：改用Cboe官方歷史資料CSV(cdn-api.cboe.com)，不用yfinance。
+  - 美債10Y-2Y利差：改直接抓FRED T10Y2Y序列，不用DGS10-DGS2相減。
+  - WTI：維持yfinance CL=F，但明確標示為CME期貨結算(近月合約)，不與EIA
+    現貨拼接比較。
+  - LEI：改抓Conference Board官方月報頁面，拿掉FRED USSLIND替代值。
+  - 其餘(美10Y、Sahm、初領失業金、高收益債利差)沿用FRED，不換資料源。
 
-其餘 1 項（S&P500 FCF殖利率）無可行免費資料源，維持人工更新；
-若超過合理時間未更新，自動加註過舊警示。
+燈號與方向：每項回傳status(🔴🟠🟡🟢⚪)、direction(up/down/flat/None，
+跟同口徑前值比較)、confidence(official_threshold/custom_percentile/
+insufficient)。⚪灰點不計入「已可判讀N/15」與總評，不代表低風險。
+
+riskDashboard整份結構由這支程式每次重新產生(四層layers，每層含該層
+indicators)，不再像v1那樣去比對daily-report.json裡預先寫死的指標名稱
+列表——改名、增刪指標都不用同步改兩邊。單一builder失敗時，保留上一輪
+daily-report.json裡同名指標的舊卡片內容(含舊status)，不是整個消失。
 """
 import json
 import os
+import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 FRED_API_KEY = os.environ.get("FRED_API_KEY", "")
+UA = {"User-Agent": "Mozilla/5.0"}
 
-# 人工維護指標（Tier C）：只做「資料過舊」檢查，不動數值
-MANUAL_INDICATORS = {"S&P 500 自由現金流殖利率"}
-
-
-def fred_latest(series_id):
-    # limit=1只抓最新一筆，若那筆剛好是FRED用"."標記的「尚未公布」，float()會炸、
-    # 整個builder失敗回退舊值——且LEI等指標不在MANUAL_INDICATORS，不會被標「已逾期」，
-    # 導致舊值無聲無息卡死。改抓5筆、跳過"."取第一筆有值的，跟fred_series的邏輯對齊。
-    url = (f"https://api.stlouisfed.org/fred/series/observations"
-           f"?series_id={series_id}&api_key={FRED_API_KEY}&file_type=json"
-           f"&sort_order=desc&limit=5")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    for obs in data["observations"]:
-        if obs["value"] != ".":
-            return float(obs["value"]), obs["date"]
-    raise RuntimeError(f"{series_id} 近5筆皆為未公布值")
+MANUAL_INDICATOR_NAME = "S&P 500 自由現金流殖利率"
 
 
-def fred_series(series_id, limit=1):
+def http_get(url, headers=None, timeout=20):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def fred_latest(series_id, limit=5):
     url = (f"https://api.stlouisfed.org/fred/series/observations"
            f"?series_id={series_id}&api_key={FRED_API_KEY}&file_type=json"
            f"&sort_order=desc&limit={limit}")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    return [(o["date"], float(o["value"])) for o in data["observations"] if o["value"] != "."]
-
-
-def yf_latest(ticker):
-    import yfinance as yf
-    hist = yf.Ticker(ticker).history(period="5d")
-    if hist.empty:
-        raise RuntimeError(f"yfinance no data for {ticker}")
-    last = hist.iloc[-1]
-    date = hist.index[-1].strftime("%Y-%m-%d")
-    return float(last["Close"]), date
+    data = json.loads(http_get(url))
+    vals = [(o["date"], float(o["value"])) for o in data["observations"] if o["value"] != "."]
+    if not vals:
+        raise RuntimeError(f"{series_id} 近{limit}筆皆為未公布值")
+    return vals  # [(date, value), ...] 新到舊
 
 
 def fmt_date(iso_date):
@@ -66,385 +68,475 @@ def fmt_date(iso_date):
     return f"{int(m)}/{int(d)}"
 
 
+def direction(cur, prev):
+    if prev is None:
+        return None
+    if cur > prev:
+        return "up"
+    if cur < prev:
+        return "down"
+    return "flat"
+
+
+def make_card(name, value, period, status, note, direction_, source_label, source_url,
+              confidence="official_threshold", threshold_text=""):
+    return {
+        "name": name,
+        "value": value,
+        "period": period,
+        "status": status,
+        "direction": direction_,
+        "note": note,
+        "sourceLabel": source_label,
+        "sourceUrl": source_url,
+        "confidence": confidence,
+        "thresholdText": threshold_text,
+    }
+
+
 def tier(value, bounds, labels):
-    """bounds 由小到大排序的門檻，labels 對應每個區間的 (status, key)"""
     for b, lab in zip(bounds, labels[:-1]):
         if value < b:
             return lab
     return labels[-1]
 
 
-def build_buffett_indicator():
-    # yfinance 的 ^W5000（Wilshire 5000）已下架，改用 FRED
-    # 企業股權市值（NCBEILQ027S，百萬美元，季頻）/ GDP（十億美元，季頻）
-    eq_date, equities = fred_series("NCBEILQ027S", limit=1)[0]
-    gdp_date, gdp = fred_series("GDP", limit=1)[0]
-    ratio = equities / gdp / 10  # 市值(百萬)/GDP(十億)/10 = %
-    status, note = tier(ratio, [150, 180, 200], [
-        ("🟢", "低於150%，估值溫和"),
-        ("🟡", "150~180%，估值偏熱"),
-        ("🟠", "180~200%，接近警戒（>200%）"),
-        ("🔴", "突破警戒（>200%），股市嚴重高估"),
-    ])
-    return {
-        "name": "巴菲特指標（市值/GDP）",
-        "current": f"{ratio:.1f}%（{fmt_date(eq_date)}，季頻：企業股權市值/GDP）",
-        "status": status,
-        "statusText": note,
-    }
+# ---------- 第一層：結構性估值 ----------
 
-
-def build_taiwan_deviation():
-    import yfinance as yf
-    hist = yf.Ticker("^TWII").history(period="400d")
-    if len(hist) < 240:
-        raise RuntimeError("TAIEX history insufficient")
-    close = hist["Close"]
-    ma240 = close.rolling(240).mean().iloc[-1]
-    last = close.iloc[-1]
-    dev = (last - ma240) / ma240 * 100
-    date = close.index[-1].strftime("%Y-%m-%d")
-    status, note = tier(dev, [15, 30, 45], [
-        ("🟢", "乖離率溫和，未過熱"),
-        ("🟡", "乖離率偏高，留意拉回風險"),
-        ("🟠", "接近警戒（>45%），過熱訊號浮現"),
-        ("🔴", "已進警戒區（>45%），過熱訊號明確"),
-    ])
-    return {
-        "name": "台股年乖離率",
-        "current": f"約{dev:.0f}%（{fmt_date(date)}，加權指數 vs 240日均線）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_us10y():
-    val, date = fred_latest("DGS10")
-    status, note = tier(val, [4.0, 4.5, 4.8], [
-        ("🟢", "殖利率溫和"),
-        ("🟡", "殖利率偏高，留意升勢"),
-        ("🟠", f"距警戒（>4.80%）約{4.8-val:.2f}%"),
-        ("🔴", "突破警戒（>4.80%），資金環境緊縮"),
-    ])
-    return {
-        "name": "美10年期公債殖利率",
-        "current": f"{val:.2f}%（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_dxy():
-    val, date = yf_latest("DX-Y.NYB")
-    status, note = tier(val, [95, 100, 105], [
-        ("🟢", "美元指數溫和"),
-        ("🟡", "逼近100大關，升勢持續"),
-        ("🟠", "接近警戒（>105）"),
-        ("🔴", "突破警戒（>105），美元強勢施壓風險資產"),
-    ])
-    return {
-        "name": "DXY 美元指數",
-        "current": f"{val:.2f}（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_usdtwd():
-    val, date = yf_latest("TWD=X")
-    status, note = tier(val, [31.0, 32.0, 32.5], [
-        ("🟢", "新台幣匯價穩定"),
-        ("🟡", "新台幣走貶，留意升勢"),
-        ("🟠", "低於警戒（>32.50），但升勢明顯"),
-        ("🔴", "突破警戒（>32.50），資金外流壓力升高"),
-    ])
-    return {
-        "name": "美元兌台幣 USD/TWD",
-        "current": f"{val:.2f}（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_vix():
-    val, date = yf_latest("^VIX")
-    status, note = tier(val, [15, 20, 30], [
-        ("🟢", "市場情緒平靜"),
-        ("🟡", "波動率上升，留意情緒轉變"),
-        ("🟠", "逼近警戒（20~30），波動率明顯上升"),
-        ("🔴", "突破警戒（>30），市場恐慌"),
-    ])
-    return {
-        "name": "VIX 恐慌指數",
-        "current": f"{val:.1f}（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_yield_curve():
-    d10, date = fred_latest("DGS10")
-    d2, _ = fred_latest("DGS2")
-    spread = d10 - d2
-    status, note = tier(spread, [0, 0.5, 1.0], [
-        ("🔴", "殖利率曲線倒掛，衰退警訊"),
-        ("🟡", "正值但幅度小，曲線仍顯壓抑"),
-        ("🟠", "擴張中，尚未達健康擴張期（100bps）"),
-        ("🟢", "曲線健康擴張（>100bps）"),
-    ])
-    return {
-        "name": "美債10Y－2Y利差",
-        "current": f"{spread:+.2f}%（10Y {d10:.2f}% - 2Y {d2:.2f}%，{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_hy_spread():
-    val, date = fred_latest("BAMLH0A0HYM2")
-    status, note = tier(val, [3.0, 4.0, 5.0], [
-        ("🟢", "遠低於警戒（>5.0%），處寬鬆狀態"),
-        ("🟡", "信用利差略升，留意風險定價"),
-        ("🟠", "接近警戒（>5.0%）"),
-        ("🔴", "突破警戒（>5.0%），信用風險升溫"),
-    ])
-    return {
-        "name": "高收益債信用利差",
-        "current": f"{val*100:.0f} bps（{val:.2f}%，{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_sahm():
-    val, date = fred_latest("SAHMREALTIME")
-    status, note = tier(val, [0.3, 0.5], [
-        ("🟢", "未達警戒（≥0.50），景氣尚穩"),
-        ("🟡", "接近警戒（≥0.50），失業率轉向留意"),
-        ("🔴", "觸發警戒（≥0.50），衰退訊號確立"),
-    ])
-    return {
-        "name": "Sahm 法則指標",
-        "current": f"{val:.2f}（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_wti():
-    val, date = yf_latest("CL=F")
-    status, note = tier(val, [70, 90, 100], [
-        ("🟢", "原油價格溫和"),
-        ("🟡", "距警戒（>$100）有距離"),
-        ("🟠", "接近警戒（>$100）"),
-        ("🔴", "突破警戒（>$100），通膨與供應風險升高"),
-    ])
-    return {
-        "name": "WTI 原油",
-        "current": f"${val:.0f}（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_initial_claims():
-    val, date = fred_latest("ICSA")
-    val_k = val / 1000
-    status, note = tier(val_k, [250, 300, 350], [
-        ("🟢", "低於警戒（>25萬），勞動市場穩健"),
-        ("🟡", "接近警戒（>25萬），留意升勢"),
-        ("🟠", "逼近警戒（>30萬）"),
-        ("🔴", "突破警戒（>35萬），勞動市場明顯惡化"),
-    ])
-    return {
-        "name": "初領失業救濟金",
-        "current": f"{val/10000:.1f}萬/週（{fmt_date(date)}）",
-        "status": status,
-        "statusText": note,
-    }
-
-
-def build_lei():
-    # Conference Board LEI 本身無免費 API，改用 FRED 的 Leading Index for the
-    # United States（USSLIND，費城聯儲編製）作為近似替代，非官方 LEI 原始數值，
-    # 但方向性一致，月頻更新
-    val, date = fred_latest("USSLIND")
-    status, note = tier(val, [-1.0, 0, 1.0], [
-        ("🔴", "六個月領先指標明顯轉負，衰退風險升高"),
-        ("🟠", "領先指標轉負，經濟動能轉弱"),
-        ("🟡", "領先指標偏弱，成長動能放緩"),
-        ("🟢", "領先指標穩健，經濟動能良好"),
-    ])
-    return {
-        "name": "Conference Board LEI",
-        "current": f"{val:.2f}（{fmt_date(date)}，近似值：FRED USSLIND 領先指標）",
-        "status": status,
-        "statusText": note,
-    }
+def fetch_fmtqik_extended_rows(min_days=245):
+    """
+    複用fetch-market-data.py已驗證的FMTQIK跨月份補齊邏輯(獨立複製一份，
+    兩支腳本是分開的GitHub Actions步驟，各自獨立安裝依賴，不共用import)。
+    往前抓足夠月份湊滿min_days個交易日，240日SMA需要至少240筆。
+    """
+    import requests
+    all_rows = {}
+    today = datetime.now()
+    for months_back in range(12):
+        target = today.replace(day=1)
+        for _ in range(months_back):
+            target = (target - timedelta(days=1)).replace(day=1)
+        date_str = target.strftime("%Y%m%d")
+        try:
+            r = requests.get("https://www.twse.com.tw/exchangeReport/FMTQIK",
+                              params={"response": "json", "date": date_str},
+                              headers=UA, timeout=15)
+            r.raise_for_status()
+            payload = r.json()
+            fields = payload.get("fields", [])
+            for row in payload.get("data", []):
+                d = dict(zip(fields, row))
+                if d.get("日期"):
+                    all_rows[d["日期"]] = d
+        except Exception as e:
+            print(f"[WARN] fetch_fmtqik_extended_rows({date_str}): {e}")
+        if len(all_rows) >= min_days:
+            break
+    sorted_dates = sorted(all_rows.keys())
+    return [all_rows[d] for d in sorted_dates]
 
 
 def build_cape():
-    # multpl.com 無官方 API，改抓其伺服器渲染的 HTML（非 JS 動態頁面），
-    # 從固定格式的 meta description 取值；若網站改版導致抓不到，直接拋錯，
-    # 交由 main() 落回人工維護 + 過舊警示
-    import re
-    url = "https://www.multpl.com/shiller-pe"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        html = r.read().decode("utf-8")
+    """
+    CAPE：規格要求改以Shiller/Yale月資料為權威來源，但econ.yale.edu這個
+    環境的網路連線在開發階段測試時被中斷(TLS連線2次皆失敗)，沒有可靠的
+    解析方式能驗證(Yale的資料是舊式.xls binary格式，没有CSV/JSON版本，
+    盲寫解析程式風險高)。暫時繼續用multpl.com單日快照延續原有門檻計算，
+    但明確標註這不是月頻官方值，confidence降級為custom_percentile，
+    避免之後誤用成跟Yale官方月頻CAPE同等級的數字。
+    """
+    html = http_get("https://www.multpl.com/shiller-pe")
     m = re.search(r"Current Shiller PE Ratio is ([\d.]+)", html)
     if not m:
-        raise RuntimeError("multpl.com 頁面格式已變更，抓不到 CAPE 數值")
+        raise RuntimeError("multpl.com 頁面格式已變更，抓不到CAPE數值")
     val = float(m.group(1))
     date_m = re.search(r'<div id="timestamp">\s*([^<]+?)\s*</div>', html)
-    date_text = date_m.group(1).strip() if date_m else ""
+    date_text = date_m.group(1).strip() if date_m else "multpl.com"
     status, note = tier(val, [20, 30, 38], [
         ("🟢", "本益比溫和，未過熱"),
         ("🟡", "本益比偏高，留意估值風險"),
         ("🟠", "接近歷史高檔區"),
         ("🔴", "達歷史相對高檔，結構性泡沫風險升高"),
     ])
-    return {
-        "name": "CAPE 席勒本益比",
-        "current": f"{val:.1f}（{date_text or 'multpl.com'}）",
-        "status": status,
-        "statusText": note,
-    }
+    return make_card(
+        name="CAPE 席勒本益比",
+        value=f"{val:.1f}（單日快照，非月頻官方值）",
+        period=date_text,
+        status=status,
+        note=note,
+        direction_=None,
+        source_label="multpl.com（單日快照）；Yale/Shiller月頻權威資料暫無法連線取得",
+        source_url="https://www.multpl.com/shiller-pe",
+        confidence="custom_percentile",
+        threshold_text="20/30/38三段式門檻沿用原設計，待接上Yale月頻資料後重新校準",
+    )
+
+
+def build_buffett_indicator():
+    """
+    更名為「美國非金融企業股權/GDP（季頻代理）」，拿掉全市場慣用的200%
+    門檻(不適用於這個近似序列的歷史分布)。改用該序列自身歷史(FRED
+    NCBEILQ027S/GDP，可回溯至1950年代)的近似分位：歷史高點約落在
+    210~220%區間(2021-2022科技股高峰)，屬於「報告自訂」分位，不是公認
+    機構門檻，需標註清楚。
+    """
+    eq_date, equities = fred_latest("NCBEILQ027S", limit=1)[0]
+    gdp_date, gdp = fred_latest("GDP", limit=1)[0]
+    ratio = equities / gdp / 10
+    status, note = tier(ratio, [150, 180, 215], [
+        ("🟢", "低於150%，估值溫和"),
+        ("🟡", "150~180%，估值偏熱"),
+        ("🟠", "180~215%，接近歷史最高區間"),
+        ("🔴", "突破歷史最高區間（>215%，報告自訂分位，非公認門檻）"),
+    ])
+    return make_card(
+        name="美國非金融企業股權/GDP（季頻代理）",
+        value=f"{ratio:.2f}%",
+        period=f"{fmt_date(eq_date)}（季頻）",
+        status=status,
+        note=note,
+        direction_=None,
+        source_label="FRED NCBEILQ027S ÷ GDP",
+        source_url="https://fred.stlouisfed.org/series/NCBEILQ027S",
+        confidence="custom_percentile",
+        threshold_text="沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，"
+                        "非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
+    )
+
+
+def build_taiwan_deviation():
+    """
+    改用TWSE官方加權指數收盤算240個「交易日」簡單均線(含當日)，不用
+    yfinance ^TWII、不用240個日曆日。
+    """
+    rows = fetch_fmtqik_extended_rows(min_days=245)
+    if len(rows) < 240:
+        raise RuntimeError(f"TWSE FMTQIK 官方資料只湊到{len(rows)}個交易日，不足240筆")
+    closes = [float(str(r["發行量加權股價指數"]).replace(",", "")) for r in rows[-240:]]
+    last_close = closes[-1]
+    sma240 = sum(closes) / len(closes)
+    dev = (last_close - sma240) / sma240 * 100
+    last_date_roc = rows[-1]["日期"]  # 民國年格式 115/12/17
+    y, mo, d = last_date_roc.split("/")
+    status, note = tier(dev, [15, 30, 45], [
+        ("🟢", "乖離率溫和，未過熱"),
+        ("🟡", "乖離率偏高，留意拉回風險"),
+        ("🟠", "接近警戒（>45%），過熱訊號浮現"),
+        ("🔴", "已進警戒區（>45%），過熱訊號明確"),
+    ])
+    return make_card(
+        name="台股年乖離率（TWSE官方收盤）",
+        value=f"{dev:+.2f}%",
+        period=f"{int(mo)}/{int(d)}（240交易日SMA，含當日）",
+        status=status,
+        note=note,
+        direction_=None,
+        source_label="TWSE 發行量加權股價指數（FMTQIK）",
+        source_url="https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
+        confidence="official_threshold",
+        threshold_text="15/30/45三段式門檻沿用原設計",
+    )
+
+
+# ---------- 第二層：總體貨幣環境 ----------
+
+def build_us10y():
+    date, val = fred_latest("DGS10", limit=1)[0]
+    status, note = tier(val, [4.0, 4.5, 4.8], [
+        ("🟢", "殖利率溫和"), ("🟡", "殖利率偏高，留意升勢"),
+        ("🟠", "接近警戒（>4.80%）"), ("🔴", "突破警戒（>4.80%），資金環境緊縮"),
+    ])
+    return make_card("美10年期公債殖利率", f"{val:.2f}%", f"{fmt_date(date)}（交易日）",
+                      status, note, None, "FRED DGS10",
+                      "https://fred.stlouisfed.org/series/DGS10")
 
 
 def build_fed_rate_cuts():
-    # CME FedWatch 無公開 API；改抓 investing.com Fed Rate Monitor 頁面
-    # （伺服器渲染的靜態表格，含每場 FOMC 會議的利率區間機率分佈）。
-    # 取「今年最後一場會議」的機率分佈，算出機率加權期望利率中值，
-    # 再與 FRED 公布的目前聯邦資金利率目標區間比較，換算成「全年降息次數」。
-    # 這是近似估算，非市場精確定價；investing.com 頁面結構改版或被反爬蟲
-    # 阻擋都會導致失敗，失敗時直接拋錯落回人工維護。
-    import re
-    url = "https://www.investing.com/central-banks/fed-rate-monitor"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        html = r.read().decode("utf-8")
-
-    meeting_pattern = re.compile(
-        r"Meeting Time:</span>\s*<i>([A-Za-z]+ \d{1,2}, \d{4})[^<]*</i>.*?"
-        r'<div class="percfedRateWrap">(.*?)</div>\s*<table',
-        re.DOTALL,
-    )
-    item_pattern = re.compile(
-        r"<span>([\d.]+)\s*-\s*([\d.]+)</span>.*?<span>([\d.]+)%</span>",
-        re.DOTALL,
+    """
+    改抓CME FedWatch，該頁(www.cmegroup.com)對自動化請求回傳403(反爬蟲)，
+    且CME沒有公開免登入API。標灰點，不計入總評，不沿用舊的investing.com
+    估算邏輯(使用者明確要求不要用過期的全年降息次數冒充)。
+    """
+    return make_card(
+        name="Fed 利率決策市場定價（CME FedWatch）",
+        value="暫無法取得",
+        period="—",
+        status="⚪",
+        note="CME FedWatch網頁對自動化請求回傳403(反爬蟲)，且無公開免費API；"
+             "舊版investing.com估算法已依指示移除，不沿用過期降息次數",
+        direction_=None,
+        source_label="CME FedWatch（暫無法取得）",
+        source_url="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+        confidence="insufficient",
+        threshold_text="待找到可行資料源後才重新設計門檻",
     )
 
-    this_year = datetime.now(timezone.utc).year
-    meetings = []
-    for date_str, block in meeting_pattern.findall(html):
-        dt = datetime.strptime(date_str, "%b %d, %Y")
-        if dt.year != this_year:
-            continue
-        items = item_pattern.findall(block)
-        if not items:
-            continue
-        weighted_sum = 0.0
-        weight_total = 0.0
-        for lo, hi, prob in items:
-            mid = (float(lo) + float(hi)) / 2
-            weighted_sum += mid * float(prob)
-            weight_total += float(prob)
-        if weight_total == 0:
-            continue
-        meetings.append((dt, weighted_sum / weight_total))
 
-    if not meetings:
-        raise RuntimeError("investing.com 找不到今年內的 FOMC 會議資料")
-
-    meetings.sort(key=lambda x: x[0])
-    year_end_date, year_end_expected_mid = meetings[-1]
-
-    tar_u, _ = fred_latest("DFEDTARU")
-    tar_l, _ = fred_latest("DFEDTARL")
-    current_mid = (tar_u + tar_l) / 2
-
-    cuts = (current_mid - year_end_expected_mid) / 0.25
-    status, note = tier(cuts, [1, 2, 3], [
-        ("🔴", "深度觸發警戒（<1次），降息預期大幅降溫"),
-        ("🟠", "低於預期（1~2次）"),
-        ("🟡", "接近基準情境（2~3次）"),
-        ("🟢", "符合或優於基準情境（≥3次）"),
+def build_dxy():
+    import yfinance as yf
+    hist = yf.Ticker("DX-Y.NYB").history(period="5d")
+    last = hist.iloc[-1]
+    val, date = float(last["Close"]), hist.index[-1].strftime("%Y-%m-%d")
+    status, note = tier(val, [95, 100, 105], [
+        ("🟢", "美元指數溫和"), ("🟡", "逼近100大關"),
+        ("🟠", "接近警戒（>105）"), ("🔴", "突破警戒（>105）"),
     ])
-    return {
-        "name": "Fed 全年降息預期",
-        "current": f"約{cuts:.1f}次（依{year_end_date.strftime('%m/%d')}會議市場定價估算）",
-        "status": status,
-        "statusText": note,
-    }
+    return make_card("DXY 美元指數", f"{val:.2f}", f"{fmt_date(date)}（交易日）", status, note, None,
+                      "yfinance DX-Y.NYB（ICE美元指數期貨追蹤，非官方現貨指數本身，兩者可能有微小落差）",
+                      "https://www.ice.com/market-data/indices/ice-u-s-dollar-index")
 
 
-BUILDERS = [
-    build_buffett_indicator,
-    build_taiwan_deviation,
-    build_us10y,
-    build_dxy,
-    build_usdtwd,
-    build_vix,
-    build_yield_curve,
-    build_hy_spread,
-    build_sahm,
-    build_wti,
-    build_initial_claims,
-    build_lei,
-    build_cape,
-    build_fed_rate_cuts,
+def build_usdtwd():
+    """改用央行銀行間收盤匯率，不用yfinance快照。"""
+    html = http_get("https://www.cbc.gov.tw/tw/lp-645-1-1-60.html")
+    m = re.search(r'<span>(\d{4}/\d{2}/\d{2})</span>\s*</td>\s*<td data-th="NTD/USD"><span>([\d.]+)</span>', html)
+    if not m:
+        raise RuntimeError("cbc.gov.tw 頁面格式已變更，抓不到匯率")
+    date_str, val_str = m.group(1), m.group(2)
+    val = float(val_str)
+    status, note = tier(val, [31.0, 32.0, 32.5], [
+        ("🟢", "新台幣匯價穩定"), ("🟡", "新台幣走貶"),
+        ("🟠", "低於警戒（>32.50）"), ("🔴", "突破警戒（>32.50）"),
+    ])
+    y, mo, d = date_str.split("/")
+    return make_card("美元兌台幣 USD/TWD（央行銀行間收盤）", f"{val:.3f}", f"{int(mo)}/{int(d)}（交易日）",
+                      status, note, None, "中央銀行 銀行間匯率",
+                      "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html")
+
+
+def build_vix():
+    """改用Cboe官方歷史資料CSV，不用yfinance。"""
+    csv_text = http_get("https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv")
+    lines = [l for l in csv_text.strip().splitlines() if l.strip()]
+    rows = [l.split(",") for l in lines[1:]]
+    last_date, _, _, _, last_close = rows[-1]
+    prev_close = float(rows[-2][4]) if len(rows) > 1 else None
+    val = float(last_close)
+    status, note = tier(val, [15, 20, 30], [
+        ("🟢", "市場情緒平靜"), ("🟡", "波動率上升"),
+        ("🟠", "逼近警戒（20~30）"), ("🔴", "突破警戒（>30），市場恐慌"),
+    ])
+    m, d, y = last_date.split("/")
+    return make_card("VIX 恐慌指數（Cboe官方）", f"{val:.2f}", f"{int(m)}/{int(d)}（交易日）",
+                      status, note, direction(val, prev_close), "Cboe 官方歷史資料",
+                      "https://www.cboe.com/tradable-products/vix/vix-historical-data")
+
+
+def build_yield_curve():
+    """改直接抓FRED T10Y2Y序列，不用DGS10-DGS2相減(避免兩序列發布時點不同步)。"""
+    date, val = fred_latest("T10Y2Y", limit=1)[0]
+    status, note = tier(val, [0, 0.5, 1.0], [
+        ("🔴", "殖利率曲線倒掛，衰退警訊"), ("🟡", "正值但幅度小"),
+        ("🟠", "擴張中，尚未達健康擴張期"), ("🟢", "曲線健康擴張（>100bps）"),
+    ])
+    return make_card("美債10Y－2Y利差", f"{val:+.2f}%", f"{fmt_date(date)}（交易日）",
+                      status, note, None, "FRED T10Y2Y（官方序列，不自行相減）",
+                      "https://fred.stlouisfed.org/series/T10Y2Y")
+
+
+def build_hy_spread():
+    rows = fred_latest("BAMLH0A0HYM2", limit=2)
+    date, val = rows[0]
+    prev = rows[1][1] if len(rows) > 1 else None
+    status, note = tier(val, [3.0, 4.0, 5.0], [
+        ("🟢", "遠低於警戒（>5.0%）"), ("🟡", "信用利差略升"),
+        ("🟠", "接近警戒（>5.0%）"), ("🔴", "突破警戒（>5.0%）"),
+    ])
+    return make_card("高收益債信用利差", f"{val*100:.0f} bps", f"{fmt_date(date)}（交易日）",
+                      status, note, direction(val, prev), "FRED BAMLH0A0HYM2",
+                      "https://fred.stlouisfed.org/series/BAMLH0A0HYM2")
+
+
+# ---------- 第四層：實體經濟 ----------
+
+def build_sahm():
+    date, val = fred_latest("SAHMREALTIME", limit=1)[0]
+    status, note = tier(val, [0.3, 0.5], [
+        ("🟢", "未達警戒（≥0.50），規則未觸發不等於無風險"),
+        ("🟡", "接近警戒（≥0.50）"), ("🔴", "觸發警戒（≥0.50），衰退訊號確立"),
+    ])
+    return make_card("Sahm 法則指標", f"{val:.2f}", f"{fmt_date(date)}（月頻）", status, note, None,
+                      "FRED SAHMREALTIME（原發布者門檻：≥0.50個百分點）",
+                      "https://fred.stlouisfed.org/series/SAHMREALTIME")
+
+
+def build_wti():
+    """維持yfinance CL=F，但明確標示為CME期貨結算價(近月合約)，不混EIA現貨。"""
+    import yfinance as yf
+    hist = yf.Ticker("CL=F").history(period="5d")
+    last = hist.iloc[-1]
+    val, date = float(last["Close"]), hist.index[-1].strftime("%Y-%m-%d")
+    status, note = tier(val, [70, 90, 100], [
+        ("🟢", "原油價格溫和"), ("🟡", "距警戒有距離"),
+        ("🟠", "接近警戒（>$100）"), ("🔴", "突破警戒（>$100）"),
+    ])
+    return make_card("CME WTI原油期貨結算（近月合約）", f"${val:.2f}", f"{fmt_date(date)}（交易日）",
+                      status, note, None, "CME WTI期貨（yfinance CL=F，近月合約連續），不與EIA現貨拼接比較",
+                      "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html")
+
+
+def build_initial_claims():
+    rows = fred_latest("ICSA", limit=4)
+    date, val = rows[0]
+    avg4 = sum(v for _, v in rows[:4]) / len(rows[:4])
+    status, note = tier(val / 1000, [250, 300, 350], [
+        ("🟢", "低於警戒（>25萬）"), ("🟡", "接近警戒（>25萬）"),
+        ("🟠", "逼近警戒（>30萬）"), ("🔴", "突破警戒（>35萬）"),
+    ])
+    return make_card("初領失業救濟金（含四週均值）", f"{val/10000:.1f}萬（四週均值{avg4/10000:.1f}萬）",
+                      f"{fmt_date(date)}（週頻）", status, note, None, "FRED ICSA",
+                      "https://fred.stlouisfed.org/series/ICSA")
+
+
+def build_lei():
+    """改抓Conference Board官方月報頁面，拿掉FRED USSLIND替代值。"""
+    html = http_get("https://www.conference-board.org/topics/us-leading-indicators/")
+    m = re.search(r"\(LEI\) for the US (declined|increased) by ([\d.]+)% in (\w+) 2026 to ([\d.]+)", html)
+    if not m:
+        raise RuntimeError("Conference Board 頁面格式已變更，抓不到LEI數值")
+    direction_word, pct, month_name, val_str = m.groups()
+    mom_pct = -float(pct) if direction_word == "declined" else float(pct)
+    val = float(val_str)
+    status, note = tier(mom_pct, [-1.0, -0.3, 0], [
+        ("🔴", "月減幅度大，衰退風險升高"), ("🟠", "連續下滑，動能轉弱"),
+        ("🟡", "小幅下滑"), ("🟢", "持平或上升，經濟動能良好"),
+    ])
+    value_text = (f"{val:.1f}（{month_name}月減{abs(mom_pct):.1f}%）" if mom_pct < 0
+                  else f"{val:.1f}（{month_name}月增{mom_pct:.1f}%）")
+    return make_card("Conference Board LEI（官方）", value_text, f"{month_name}（月頻）",
+                      status, note, "down" if mom_pct < 0 else "up",
+                      "The Conference Board 官方月報（不再用FRED USSLIND替代）",
+                      "https://www.conference-board.org/topics/us-leading-indicators/")
+
+
+# (builder, 預期的指標顯示名稱)：顯示名稱用於失敗時查找上一輪同名卡片做fallback，
+# 不能用函式名稱(b.__name__)去配，因為卡片的name欄位是中文顯示名稱，兩者對不上。
+LAYER_DEFS = [
+    (1, "結構性估值", "市場現在貴不貴？", [
+        (build_cape, "CAPE 席勒本益比"),
+        (build_buffett_indicator, "美國非金融企業股權/GDP（季頻代理）"),
+        (build_taiwan_deviation, "台股年乖離率（TWSE官方收盤）"),
+    ]),
+    (2, "總體貨幣環境", "資金環境緊不緊？", [
+        (build_us10y, "美10年期公債殖利率"),
+        (build_fed_rate_cuts, "Fed 利率決策市場定價（CME FedWatch）"),
+        (build_dxy, "DXY 美元指數"),
+        (build_usdtwd, "美元兌台幣 USD/TWD（央行銀行間收盤）"),
+    ]),
+    (3, "市場情緒", "市場現在情緒如何？", [
+        (build_vix, "VIX 恐慌指數（Cboe官方）"),
+        (build_yield_curve, "美債10Y－2Y利差"),
+        (build_hy_spread, "高收益債信用利差"),
+    ]),
+    (4, "實體經濟", "基本面有沒有裂縫？", [
+        (build_sahm, "Sahm 法則指標"),
+        (build_lei, "Conference Board LEI（官方）"),
+        (build_wti, "CME WTI原油期貨結算（近月合約）"),
+        (build_initial_claims, "初領失業救濟金（含四週均值）"),
+    ]),
 ]
 
 
-def main():
-    if not FRED_API_KEY:
-        print("❌ 缺少 FRED_API_KEY，略過風險儀表板更新")
-        return
+def find_prev_card(prev_dashboard, name):
+    """
+    只在上一輪資料已經是v2 schema(有value/period/direction/confidence等欄位)時
+    才拿來當fallback；v1舊schema用的是current/statusText，兩者不相容，直接套用
+    會顯示壞掉的None。第一次從v1遷移到v2那一輪，剛好同名的指標(CAPE/美10年期/
+    DXY/利差/Sahm等名稱沒改)會踩到這個情況，之後都是v2跑v2就不會再遇到。
+    """
+    if not prev_dashboard:
+        return None
+    for layer in prev_dashboard.get("layers", []):
+        for ind in layer.get("indicators", []):
+            if ind.get("name") == name and "value" in ind and "confidence" in ind:
+                return ind
+    return None
 
+
+def build_manual_card(prev_dashboard):
+    prev = find_prev_card(prev_dashboard, MANUAL_INDICATOR_NAME)
+    if prev:
+        card = dict(prev)
+    else:
+        card = make_card(MANUAL_INDICATOR_NAME, "<2.0%（多篇報導共識區間估算）", "人工維護",
+                          "⚪", "無免費即時精確源，依多源共識標註，非單一精確源", None,
+                          "人工彙整（多篇報導共識）", "", "insufficient")
+    card["status"] = "⚪"  # 人工維護指標缺同一期/全指數口徑，一律留灰，不納入總評
+    return card
+
+
+def main():
     with open("daily-report.json", "r", encoding="utf-8") as f:
         report = json.load(f)
 
-    dashboard = report.get("riskDashboard")
-    if not dashboard:
-        print("❌ daily-report.json 缺少 riskDashboard 欄位")
-        return
+    prev_dashboard = report.get("riskDashboard") or {}
 
-    updated_map = {}
-    for builder in BUILDERS:
-        try:
-            result = builder()
-            updated_map[result["name"]] = result
-            print(f"✅ {result['name']} → {result['current']} {result['status']}")
-        except Exception as e:
-            print(f"⚠️ {builder.__name__} 更新失敗，保留原值：{e}")
+    new_layers = []
+    ok_count = 0
+    total_count = 0
+    for number, name, question, builders in LAYER_DEFS:
+        indicators = []
+        for b, expected_name in builders:
+            total_count += 1
+            try:
+                card = b()
+                indicators.append(card)
+                tag = "✅" if card["status"] != "⚪" else "⚪"
+                print(f"{tag} {card['name']} → {card['value']} {card['status']}")
+                if card["status"] != "⚪":
+                    ok_count += 1
+            except Exception as e:
+                prev_card = find_prev_card(prev_dashboard, expected_name)
+                print(f"❌ {expected_name} 失敗，保留前一輪資料（若有）: {e}")
+                if prev_card:
+                    indicators.append(prev_card)
+                    if prev_card.get("status") != "⚪":
+                        ok_count += 1
+                else:
+                    indicators.append(make_card(expected_name, "錯誤", "—", "⚪", str(e), None, "—", "",
+                                                 "insufficient"))
+        new_layers.append({"number": number, "name": name, "question": question, "indicators": indicators})
 
+    # 人工維護指標(S&P500 FCF殖利率)放進第一層最後，跟v1位置一致
+    manual_card = build_manual_card(prev_dashboard)
+    new_layers[0]["indicators"].append(manual_card)
+    total_count += 1
+
+    # 總評只數「已可判讀」的卡片，灰點(資料不足/口徑不符)不計入，避免灰點被
+    # 誤當成低風險或拉高/拉低警戒評等。
     counts = {"🔴": 0, "🟠": 0, "🟡": 0, "🟢": 0}
-    now = datetime.now(timezone.utc)
-    today_str = f"{now.year}年{now.month}月{now.day}日"
-
-    for layer in dashboard["layers"]:
+    for layer in new_layers:
         for ind in layer["indicators"]:
-            if ind["name"] in updated_map:
-                ind.update(updated_map[ind["name"]])
-            elif ind["name"] in MANUAL_INDICATORS:
-                if "⚠️ 資料已逾期" not in ind["statusText"]:
-                    ind["statusText"] = f"⚠️ 資料已逾期，待人工更新｜{ind['statusText']}"
-            counts[ind.get("status", "🟡")] = counts.get(ind.get("status", "🟡"), 0) + 1
-
-    dashboard["date"] = today_str
-    dashboard["summary"] = f"🔴×{counts['🔴']}　🟠×{counts['🟠']}　🟡×{counts['🟡']}　🟢×{counts['🟢']}"
+            if ind.get("status") in counts:
+                counts[ind["status"]] += 1
     if counts["🔴"] >= 4:
-        dashboard["rating"] = "高度警戒"
+        rating = "高度警戒"
     elif counts["🔴"] + counts["🟠"] >= 4:
-        dashboard["rating"] = "中度警戒"
+        rating = "中度警戒"
     else:
-        dashboard["rating"] = "正常觀察"
+        rating = "正常觀察"
+    grey_count = total_count - ok_count
+    summary_note = (
+        f"{rating}：已可判讀{ok_count}項中，🔴{counts['🔴']}項、🟠{counts['🟠']}項、"
+        f"🟡{counts['🟡']}項、🟢{counts['🟢']}項；另有{grey_count}項資料不足或口徑不符"
+        f"標灰點，不計入本評等，不代表低風險。"
+    )
+
+    tz_taipei_now = datetime.now(timezone.utc).astimezone()
+    report["riskDashboard"] = {
+        "title": "📡 市場風險指標儀表板",
+        "asOfTaipei": tz_taipei_now.strftime("%Y/%m/%d %H:%M"),
+        "readableCount": ok_count,
+        "totalCount": total_count,
+        "rating": rating,
+        "summaryNote": summary_note,
+        "layers": new_layers,
+    }
 
     with open("daily-report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
-    print(f"\n✅ 風險儀表板已更新：{len(updated_map)}/{len(BUILDERS)} 項自動更新成功")
+    print(f"\n✅ 風險儀表板已更新：已可判讀 {ok_count}/{total_count} 項")
 
 
 if __name__ == "__main__":
