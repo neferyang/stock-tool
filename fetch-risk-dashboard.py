@@ -483,6 +483,33 @@ def find_prev_card(prev_dashboard, name):
     return None
 
 
+# builder連續失敗幾輪後，就算有舊值可以沿用，也不該一直算進ok_count/總評——
+# 那代表這個數字可能已經過時好幾天甚至好幾週，不是當下市場狀況。連續失敗達到
+# 這個輪數就強制降級成灰點，並保留失敗前的燈號在statusBeforeStale方便事後查。
+STALE_GREY_AFTER_RUNS = 4
+
+
+def stale_fallback_card(prev_card, error, now_label):
+    """
+    builder失敗時沿用的舊卡片，明確標示「這是沿用的舊值」而不是靜默複用。
+    baseNote只在第一次失敗時從原本的note欄位取出存起來，之後重複失敗不會把
+    警示文字疊加警示文字(baseNote一旦存在就不再被目前的note覆蓋)。
+    """
+    card = dict(prev_card)
+    runs = card.get("staleRuns", 0) + 1
+    card["staleRuns"] = runs
+    base_note = card.get("baseNote") or card.get("note", "")
+    card["baseNote"] = base_note
+    card["lastError"] = str(error)[:200]
+    last_success = card.get("fetchedAt") or "未知"
+    card["note"] = (f"⚠️ 本輪抓取失敗，沿用前值（最後成功 {last_success}，已連續{runs}輪）"
+                     f"｜{base_note}")
+    if runs >= STALE_GREY_AFTER_RUNS and card.get("status") != "⚪":
+        card["statusBeforeStale"] = card["status"]
+        card["status"] = "⚪"
+    return card
+
+
 def build_manual_card(prev_dashboard):
     prev = find_prev_card(prev_dashboard, MANUAL_INDICATOR_NAME)
     if prev:
@@ -500,6 +527,8 @@ def main():
         report = json.load(f)
 
     prev_dashboard = report.get("riskDashboard") or {}
+    now_label = datetime.now(timezone.utc).astimezone().strftime("%m/%d %H:%M")
+    stale_names = []
 
     new_layers = []
     ok_count = 0
@@ -510,6 +539,8 @@ def main():
             total_count += 1
             try:
                 card = b()
+                card["fetchedAt"] = now_label
+                card["staleRuns"] = 0
                 indicators.append(card)
                 tag = "✅" if card["status"] != "⚪" else "⚪"
                 print(f"{tag} {card['name']} → {card['value']} {card['status']}")
@@ -519,8 +550,10 @@ def main():
                 prev_card = find_prev_card(prev_dashboard, expected_name)
                 print(f"❌ {expected_name} 失敗，保留前一輪資料（若有）: {e}")
                 if prev_card:
-                    indicators.append(prev_card)
-                    if prev_card.get("status") != "⚪":
+                    card = stale_fallback_card(prev_card, e, now_label)
+                    indicators.append(card)
+                    stale_names.append(expected_name)
+                    if card["status"] != "⚪":
                         ok_count += 1
                 else:
                     indicators.append(make_card(expected_name, "錯誤", "—", "⚪", str(e), None, "—", "",
@@ -551,6 +584,8 @@ def main():
         f"🟡{counts['🟡']}項、🟢{counts['🟢']}項；另有{grey_count}項資料不足或口徑不符"
         f"標灰點，不計入本評等，不代表低風險。"
     )
+    if stale_names:
+        summary_note += f"本輪抓取失敗、沿用前值：{'、'.join(stale_names)}。"
 
     tz_taipei_now = datetime.now(timezone.utc).astimezone()
     report["riskDashboard"] = {
@@ -560,6 +595,7 @@ def main():
         "totalCount": total_count,
         "rating": rating,
         "summaryNote": summary_note,
+        "staleIndicators": stale_names,
         "layers": new_layers,
     }
 
