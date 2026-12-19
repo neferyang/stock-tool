@@ -587,11 +587,20 @@ def fetch_macro_indicators():
         if text:
             paragraphs.append(text)
 
+    # 底稿目前還沒全面改成要求的格式，很多段落原本就含「｜」當一般標點，
+    # 單靠「≥4段」判斷太寬鬆會把整段敘述文字誤判成結構化欄位(實測發生過)。
+    # 加嚴：段數限制在4~6段、每段長度上限40字(真正的欄位值都很短)、
+    # 第4段(公布日)要像日期(含數字)，缺一不可才當結構化資料，否則保留原文。
     structured = []
     notes = []
     for p in paragraphs:
         parts = [x.strip() for x in re.split(r'[｜|]', p) if x.strip() != '']
-        if len(parts) >= 4:
+        looks_structured = (
+            4 <= len(parts) <= 6
+            and all(len(part) <= 40 for part in parts)
+            and re.search(r'\d', parts[3])
+        )
+        if looks_structured:
             structured.append({
                 'name': parts[0],
                 'value': parts[1],
