@@ -28220,31 +28220,56 @@ function renderMarketReport(data) {
 
     <!-- 台股焦點個股區塊已移除：內容跟「追蹤清單」分頁重複，使用者自己加想看的股票即可 -->
 
-    <!-- 風險指標儀表板 -->
+    <!-- 風險指標儀表板v2：已可判讀N/15 banner、四問句分組、卡片精簡顯示
+         (名稱/數值/期別/燈號/方向)，判準與來源點開才看，灰點不計入總評 -->
     <div class="report-card" style="padding:20px;">
-      <h3 style="margin:0 0 16px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--yel);padding-bottom:8px;">⚠️ 市場風險指標儀表板</h3>
-      <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px;margin-bottom:16px;font-size:0.9rem;">
-        <strong>${escapeHtml(data.riskDashboard.rating)}</strong> | ${escapeHtml(data.riskDashboard.summary)}
+      <h3 style="margin:0 0 12px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--yel);padding-bottom:8px;">📡 市場風險指標儀表板</h3>
+      <div style="color:var(--muted);font-size:.78rem;margin-bottom:10px">資料截止：${escapeHtml(data.riskDashboard.asOfTaipei || '')}（台北時間）</div>
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:8px;font-size:.9rem;font-weight:700">
+        已可判讀 ${data.riskDashboard.readableCount ?? '—'} ／ 共 ${data.riskDashboard.totalCount ?? 15} 項
+      </div>
+      <div style="background:var(--al);border-radius:8px;padding:12px;margin-bottom:18px;font-size:0.85rem;line-height:1.7;border-left:3px solid var(--accent)">
+        ${escapeHtml(data.riskDashboard.summaryNote || data.riskDashboard.summary || '')}
       </div>
       ${(data.riskDashboard.layers || []).map(layer => `
-        <div style="margin-bottom:14px;border-left:4px solid var(--accent);padding-left:16px;">
-          <h4 style="margin:0;font-size:1rem;font-weight:700;">【第${escapeHtml(layer.number)}層】${escapeHtml(layer.name)}</h4>
-          <p style="margin:4px 0;font-size:0.85rem;color:#666;">📌 ${escapeHtml(layer.question)}</p>
-          <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;">
-            ${(layer.indicators || []).map(ind => `
-              <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;font-size:0.85rem;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-                  <div style="flex:1;min-width:0;">
-                    <strong>${escapeHtml(ind.name)}</strong><br>
-                    <span style="color:#666;">現值：${escapeHtml(ind.current)}</span><span style="color:#888;font-size:0.8rem;"> ｜ ${escapeHtml(ind.statusText)}</span>
-                  </div>
-                  <div style="font-size:1.2rem;">${escapeHtml(ind.status)}</div>
-                </div>
-              </div>
-            `).join('')}
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;">
+            <span style="font-weight:700;color:var(--accent);font-size:.82rem">第${escapeHtml(layer.number)}層</span>
+            <span style="font-weight:700;font-size:1rem">${escapeHtml(layer.name)}</span>
           </div>
+          <p style="margin:2px 0 10px;font-size:0.8rem;color:#666;">📌 ${escapeHtml(layer.question)}</p>
+          ${(layer.indicators || []).map(ind => {
+            const dirIcon = ind.direction === 'up' ? '▲' : ind.direction === 'down' ? '▼' : ind.direction === 'flat' ? '—' : '';
+            const dirColor = ind.direction === 'up' ? 'var(--red)' : ind.direction === 'down' ? 'var(--green)' : 'var(--muted)';
+            const confLabel = { official_threshold: '原發布者門檻', custom_percentile: '報告自訂分位', insufficient: '資料不足' }[ind.confidence] || '';
+            return `
+            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;overflow:hidden">
+              <button type="button" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.querySelector('.rd-chev').style.transform=this.nextElementSibling.hidden?'rotate(0deg)':'rotate(90deg)'"
+                      style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;width:100%;box-sizing:border-box;font:inherit;color:inherit">
+                <span role="img" aria-label="燈號：${escapeHtml(ind.status)}" style="font-size:1.05rem">${escapeHtml(ind.status)}</span>
+                <span style="flex:1;min-width:0">
+                  <span style="font-weight:600;font-size:.88rem;display:block">${escapeHtml(ind.name)}</span>
+                  <span style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
+                    <span style="font-weight:700;font-size:.95rem">${escapeHtml(ind.value ?? ind.current ?? '')}</span>
+                    <span style="color:#888;font-size:.75rem">${escapeHtml(ind.period || '')}</span>
+                  </span>
+                </span>
+                ${dirIcon ? `<span style="color:${dirColor};font-size:.85rem" aria-label="方向">${dirIcon}</span>` : ''}
+                <span class="rd-chev" style="color:#aaa;font-size:.75rem;transition:transform .15s">▸</span>
+              </button>
+              <div hidden style="padding:0 12px 12px 36px;font-size:.78rem;color:#666;line-height:1.6">
+                <div style="margin-bottom:4px"><b style="color:#333">判準：</b>${escapeHtml(ind.note || ind.statusText || '')}</div>
+                ${ind.thresholdText ? `<div style="margin-bottom:4px"><b style="color:#333">門檻說明：</b>${escapeHtml(ind.thresholdText)}</div>` : ''}
+                <div><b style="color:#333">來源：</b>${ind.sourceUrl ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
+                ${confLabel ? `<span style="display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:99px;border:1px solid #e5e7eb;color:#888;margin-top:4px">${confLabel}</span>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
         </div>
       `).join('')}
+      <div style="font-size:.72rem;color:var(--muted);line-height:1.6;border-top:1px solid #e5e7eb;padding-top:10px">
+        🔴警戒　🟠偏高　🟡留意　🟢溫和　⚪資料不足(不計入總評，不代表低風險)。方向箭頭是跟同一指標的前一期比較，點卡片展開判準與來源。
+      </div>
     </div>
 
     <!-- 綜合研判 -->
