@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-19T07:24:32.024Z",
+  "lastUpdated": "2026-12-19T08:37:33.786Z",
   "date": "2026年12月19日（星期六）",
   "basedOn": "2026年12月18日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -185,11 +185,11 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/19 07:24",
-    "readableCount": 12,
+    "asOfTaipei": "2026/12/19 08:38",
+    "readableCount": 13,
     "totalCount": 15,
     "rating": "高度警戒",
-    "summaryNote": "高度警戒：已可判讀12項中，🔴4項、🟠1項、🟡4項、🟢3項；另有3項資料不足或口徑不符標灰點，不計入本評等，不代表低風險。",
+    "summaryNote": "高度警戒：已可判讀13項中，🔴5項、🟠1項、🟡4項、🟢3項；另有2項資料不足或口徑不符標灰點，不計入本評等，不代表低風險。",
     "layers": [
       {
         "number": 1,
@@ -198,15 +198,15 @@
         "indicators": [
           {
             "name": "CAPE 席勒本益比",
-            "value": "錯誤",
-            "period": "—",
-            "status": "⚪",
+            "value": "38.33（當月provisional，非定稿值）",
+            "period": "2026/12（月頻）",
+            "status": "🔴",
             "direction": null,
-            "note": "<urlopen error [Errno 111] Connection refused>",
-            "sourceLabel": "—",
-            "sourceUrl": "",
-            "confidence": "insufficient",
-            "thresholdText": ""
+            "note": "達歷史相對高檔，結構性泡沫風險升高",
+            "sourceLabel": "Robert Shiller 官網 ie_data.xls（shillerdata.com，月頻官方原始資料）",
+            "sourceUrl": "https://shillerdata.com",
+            "confidence": "official_threshold",
+            "thresholdText": "20/30/38三段式門檻沿用原設計"
           },
           {
             "name": "美國非金融企業股權/GDP（季頻代理）",
@@ -468,6 +468,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/19 下午4:37:33",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/19 下午3:24:32",
@@ -4664,7 +4669,7 @@
   },
   "macroIndicators": {
     "docTitle": "早報｜經濟指標工作底稿",
-    "fetchedAt": "2026-12-19T07:13:16.127778Z",
+    "fetchedAt": "2026-12-19T08:32:38.142897Z",
     "structured": [],
     "notes": [
       "早報｜經濟指標工作底稿",
