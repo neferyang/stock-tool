@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-19T08:37:33.786Z",
+  "lastUpdated": "2026-12-19T10:28:24.041Z",
   "date": "2026年12月19日（星期六）",
   "basedOn": "2026年12月18日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -14,7 +14,7 @@
         "那斯達克：24,888（12/18，▲1.92%）",
         "費城半導體指數：10,194（12/18，▲0.14%）"
       ],
-      "analysis": "美股三大指數收漲，市場情緒偏樂觀，科技股帶動漲勢，Fed 政策方向持續牽引盤面。",
+      "analysis": "美股今日上漲1.23%，主要受輝達等科技股強彈與期貨回升帶動，惟成交量偏低，反彈力道仍待觀察。",
       "rows": [
         {
           "name": "道瓊",
@@ -185,11 +185,12 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/19 08:38",
+    "asOfTaipei": "2026/12/19 10:28",
     "readableCount": 13,
     "totalCount": 15,
     "rating": "高度警戒",
     "summaryNote": "高度警戒：已可判讀13項中，🔴5項、🟠1項、🟡4項、🟢3項；另有2項資料不足或口徑不符標灰點，不計入本評等，不代表低風險。",
+    "staleIndicators": [],
     "layers": [
       {
         "number": 1,
@@ -206,7 +207,9 @@
             "sourceLabel": "Robert Shiller 官網 ie_data.xls（shillerdata.com，月頻官方原始資料）",
             "sourceUrl": "https://shillerdata.com",
             "confidence": "official_threshold",
-            "thresholdText": "20/30/38三段式門檻沿用原設計"
+            "thresholdText": "20/30/38三段式門檻沿用原設計",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "美國非金融企業股權/GDP（季頻代理）",
@@ -218,7 +221,9 @@
             "sourceLabel": "FRED NCBEILQ027S ÷ GDP",
             "sourceUrl": "https://fred.stlouisfed.org/series/NCBEILQ027S",
             "confidence": "custom_percentile",
-            "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻"
+            "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "台股年乖離率（TWSE官方收盤）",
@@ -230,7 +235,9 @@
             "sourceLabel": "TWSE 發行量加權股價指數（FMTQIK）",
             "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
             "confidence": "official_threshold",
-            "thresholdText": "15/30/45三段式門檻沿用原設計"
+            "thresholdText": "15/30/45三段式門檻沿用原設計",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "S&P 500 自由現金流殖利率",
@@ -261,7 +268,9 @@
             "sourceLabel": "FRED DGS10",
             "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "Fed 利率決策市場定價（CME FedWatch）",
@@ -273,7 +282,9 @@
             "sourceLabel": "CME FedWatch（暫無法取得）",
             "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
             "confidence": "insufficient",
-            "thresholdText": "待找到可行資料源後才重新設計門檻"
+            "thresholdText": "待找到可行資料源後才重新設計門檻",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "DXY 美元指數",
@@ -285,7 +296,9 @@
             "sourceLabel": "yfinance DX-Y.NYB（ICE美元指數期貨追蹤，非官方現貨指數本身，兩者可能有微小落差）",
             "sourceUrl": "https://www.ice.com/market-data/indices/ice-u-s-dollar-index",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "美元兌台幣 USD/TWD（央行銀行間收盤）",
@@ -297,7 +310,9 @@
             "sourceLabel": "中央銀行 銀行間匯率",
             "sourceUrl": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           }
         ]
       },
@@ -316,7 +331,9 @@
             "sourceLabel": "Cboe 官方歷史資料",
             "sourceUrl": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "美債10Y－2Y利差",
@@ -328,7 +345,9 @@
             "sourceLabel": "FRED T10Y2Y（官方序列，不自行相減）",
             "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "高收益債信用利差",
@@ -340,7 +359,9 @@
             "sourceLabel": "FRED BAMLH0A0HYM2",
             "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           }
         ]
       },
@@ -359,7 +380,9 @@
             "sourceLabel": "FRED SAHMREALTIME（原發布者門檻：≥0.50個百分點）",
             "sourceUrl": "https://fred.stlouisfed.org/series/SAHMREALTIME",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "Conference Board LEI（官方）",
@@ -371,7 +394,9 @@
             "sourceLabel": "The Conference Board 官方月報（不再用FRED USSLIND替代）",
             "sourceUrl": "https://www.conference-board.org/topics/us-leading-indicators/",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "CME WTI原油期貨結算（近月合約）",
@@ -383,7 +408,9 @@
             "sourceLabel": "CME WTI期貨（yfinance CL=F，近月合約連續），不與EIA現貨拼接比較",
             "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           },
           {
             "name": "初領失業救濟金（含四週均值）",
@@ -395,7 +422,9 @@
             "sourceLabel": "FRED ICSA",
             "sourceUrl": "https://fred.stlouisfed.org/series/ICSA",
             "confidence": "official_threshold",
-            "thresholdText": ""
+            "thresholdText": "",
+            "fetchedAt": "12/19 10:28",
+            "staleRuns": 0
           }
         ]
       }
@@ -451,23 +480,28 @@
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "美股全面上漲",
-      "content": "美股三大指數普漲，市場情緒偏樂觀，科技股表現亮眼。"
+      "title": "美股大漲金價跌",
+      "content": "美股三大指數強彈逾1%，黃金卻重挫逾1.5%顯現避險退潮。"
     },
     {
       "emoji": "2️⃣",
-      "title": "亞股跟風美股",
-      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
+      "title": "央行示警AI風險",
+      "content": "台灣央行金融報告首提AI風險，點名其為全球金融穩定變數。"
     },
     {
       "emoji": "3️⃣",
-      "title": "貴金屬波動",
-      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
+      "title": "降息現政策分歧",
+      "content": "沃勒無視川普降息喊話，華爾街甚至出現明年恐升息4次預期。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/19 下午6:28:24",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/19 下午4:37:33",
@@ -4669,7 +4703,7 @@
   },
   "macroIndicators": {
     "docTitle": "早報｜經濟指標工作底稿",
-    "fetchedAt": "2026-12-19T08:32:38.142897Z",
+    "fetchedAt": "2026-12-19T10:22:42.385469Z",
     "structured": [],
     "notes": [
       "早報｜經濟指標工作底稿",
