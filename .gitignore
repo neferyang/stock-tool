@@ -101,6 +101,10 @@
 !market-analysis.json
 # 市場風險指標儀表板自動更新腳本
 !fetch-risk-dashboard.py
+# 風險儀表板v2重設計預覽(未接入正式排程，驗收前的獨立分支產物)
+!preview/
+!preview/fetch-risk-dashboard-v2.py
+!preview/risk-dashboard-v2-sample.json
 # 台股簡稱對照表更新腳本
 !update-tw-stocks.py
 # 美股搜尋清單抓取腳本
