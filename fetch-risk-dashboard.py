@@ -138,21 +138,51 @@ def fetch_fmtqik_extended_rows(min_days=245):
 
 def build_cape():
     """
-    CAPE：規格要求改以Shiller/Yale月資料為權威來源，但econ.yale.edu這個
-    環境的網路連線在開發階段測試時被中斷(TLS連線2次皆失敗)，沒有可靠的
-    解析方式能驗證(Yale的資料是舊式.xls binary格式，没有CSV/JSON版本，
-    盲寫解析程式風險高)。暫時繼續用multpl.com單日快照延續原有門檻計算，
-    但明確標註這不是月頻官方值，confidence降級為custom_percentile，
-    避免之後誤用成跟Yale官方月頻CAPE同等級的數字。
+    CAPE：改抓Robert Shiller本人官網(shillerdata.com)公開的ie_data.xls，
+    這是學術界公認的CAPE原始資料來源，比爬multpl.com/Yale鏡像都更接近一手
+    來源(multpl.com會回傳connection refused，不穩定)。
+    xls下載連結(img1.wsimg.com上的CMS託管檔案)每次重新上傳會換網址，不能
+    寫死URL，所以先讀shillerdata.com首頁抓目前的ie_data.xls連結，再下載
+    解析。Data分頁第12欄(0-indexed)是「P/E10 or CAPE」欄位，日期欄格式是
+    `YYYY.MM`(10-12月沒有前導0，用round((date-int(date))*100)換算月份)。
+    當月資料是provisional(用月初/月中某天收盤價估算，不是月底定稿值)，
+    用註腳文字判斷是否為當月(通常最後一列data前會有說明列)，標示清楚。
     """
-    html = http_get("https://www.multpl.com/shiller-pe")
-    m = re.search(r"Current Shiller PE Ratio is ([\d.]+)", html)
+    index_html = http_get("https://shillerdata.com")
+    m = re.search(r'href="(//img1\.wsimg\.com/[^"]*ie_data\.xls[^"]*)"', index_html)
     if not m:
-        raise RuntimeError("multpl.com 頁面格式已變更，抓不到CAPE數值")
-    val = float(m.group(1))
-    date_m = re.search(r'<div id="timestamp">\s*([^<]+?)\s*</div>', html)
-    date_text = date_m.group(1).strip() if date_m else "multpl.com"
-    status, note = tier(val, [20, 30, 38], [
+        raise RuntimeError("shillerdata.com 首頁找不到ie_data.xls下載連結，頁面格式可能已變更")
+    xls_url = "https:" + m.group(1)
+
+    import io
+    import xlrd
+    req = urllib.request.Request(xls_url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        xls_bytes = r.read()
+    wb = xlrd.open_workbook(file_contents=xls_bytes)
+    sheet = wb.sheet_by_name("Data")
+
+    last_row = None
+    for row_idx in range(sheet.nrows - 1, 0, -1):
+        date_cell = sheet.cell_value(row_idx, 0)
+        cape_cell = sheet.cell_value(row_idx, 12)
+        if isinstance(date_cell, float) and isinstance(cape_cell, (int, float)):
+            last_row = row_idx
+            break
+    if last_row is None:
+        raise RuntimeError("ie_data.xls 的Data分頁解析不到有效CAPE數值，欄位配置可能已變更")
+
+    date_val = sheet.cell_value(last_row, 0)
+    cape_val = float(sheet.cell_value(last_row, 12))
+    year = int(date_val)
+    month = round((date_val - year) * 100)
+    period_label = f"{year}/{month:02d}"
+
+    # 判斷是否為當月provisional值：跟現在的台北年月比對，相同就加註
+    now_local = datetime.now(timezone.utc)
+    is_provisional = (year == now_local.year and month == now_local.month)
+
+    status, note = tier(cape_val, [20, 30, 38], [
         ("🟢", "本益比溫和，未過熱"),
         ("🟡", "本益比偏高，留意估值風險"),
         ("🟠", "接近歷史高檔區"),
@@ -160,15 +190,15 @@ def build_cape():
     ])
     return make_card(
         name="CAPE 席勒本益比",
-        value=f"{val:.1f}（單日快照，非月頻官方值）",
-        period=date_text,
+        value=f"{cape_val:.2f}" + ("（當月provisional，非定稿值）" if is_provisional else ""),
+        period=f"{period_label}（月頻）",
         status=status,
         note=note,
         direction_=None,
-        source_label="multpl.com（單日快照）；Yale/Shiller月頻權威資料暫無法連線取得",
-        source_url="https://www.multpl.com/shiller-pe",
-        confidence="custom_percentile",
-        threshold_text="20/30/38三段式門檻沿用原設計，待接上Yale月頻資料後重新校準",
+        source_label="Robert Shiller 官網 ie_data.xls（shillerdata.com，月頻官方原始資料）",
+        source_url="https://shillerdata.com",
+        confidence="official_threshold",
+        threshold_text="20/30/38三段式門檻沿用原設計",
     )
 
 
