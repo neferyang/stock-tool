@@ -410,15 +410,28 @@ def build_sahm():
 
 def build_wti():
     """
-    改用FRED DCOILWTICO(EIA Cushing WTI現貨價的FRED鏡像)取代yfinance CL=F
-    (CME期貨結算價)。EIA官網本身(eia.gov)對自動化請求回傳403(Akamai擋)，
-    但不用直接碰EIA官網——FRED本來就有這條現貨序列的鏡像，用既有FRED管道
-    抓就好，不用新增任何連線風險。改成現貨口徑後更貼近規格要求，近月期貨
-    若之後要另外顯示，應該是獨立欄位，不跟這裡的現貨歷史混用比較。
+    改回CME指定合約結算為主(規格v0.1明確要求)，EIA Cushing現貨改成另一張
+    獨立卡片(build_wti_spot)，不混入連續期貨序列比較。CL=F是yfinance的
+    近月期貨連續合約，沒有單一固定到期日可標示，標成「近月合約」。
     """
-    date, val = fred_latest("DCOILWTICO", limit=1)[0]
+    import yfinance as yf
+    hist = yf.Ticker("CL=F").history(period="5d")
+    last = hist.iloc[-1]
+    val, date = float(last["Close"]), hist.index[-1].strftime("%Y-%m-%d")
     status, note = tier(val, [70, 90, 100], [
         ("🟢", "原油價格溫和"), ("🟡", "距警戒有距離"),
+        ("🟠", "接近警戒（>$100）"), ("🔴", "突破警戒（>$100）"),
+    ])
+    return make_card("CME WTI原油期貨結算（近月合約）", f"${val:.2f}", f"{fmt_date(date)}（交易日）",
+                      status, note, None, "CME WTI期貨（yfinance CL=F，近月合約連續）",
+                      "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements.html")
+
+
+def build_wti_spot():
+    """EIA Cushing WTI現貨(FRED DCOILWTICO鏡像)，跟期貨結算分開列，不混算。"""
+    date, val = fred_latest("DCOILWTICO", limit=1)[0]
+    status, note = tier(val, [70, 90, 100], [
+        ("🟢", "現貨價格溫和"), ("🟡", "距警戒有距離"),
         ("🟠", "接近警戒（>$100）"), ("🔴", "突破警戒（>$100）"),
     ])
     return make_card("WTI原油現貨（EIA Cushing）", f"${val:.2f}", f"{fmt_date(date)}（交易日）",
@@ -485,7 +498,8 @@ LAYER_DEFS = [
     (4, "實體經濟", "基本面有沒有裂縫？", [
         (build_sahm, "Sahm 法則指標"),
         (build_lei, "Conference Board LEI（官方）"),
-        (build_wti, "WTI原油現貨（EIA Cushing）"),
+        (build_wti, "CME WTI原油期貨結算（近月合約）"),
+        (build_wti_spot, "WTI原油現貨（EIA Cushing）"),
         (build_initial_claims, "初領失業救濟金（含四週均值）"),
     ]),
 ]
