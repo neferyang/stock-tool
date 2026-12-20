@@ -79,7 +79,10 @@ def direction(cur, prev):
 
 
 def make_card(name, value, period, status, note, direction_, source_label, source_url,
-              confidence="official_threshold", threshold_text=""):
+              confidence="editorial_threshold", threshold_text=""):
+    # confidence預設值是editorial_threshold(早報研判)：級距門檻是我們自己設計的，
+    # 不是發布機構公告的警戒線，即使資料本身來自官方來源(FRED/Cboe/央行)也一樣。
+    # official_threshold只留給Sahm這種「門檻本身就是原發布者規則」的指標，不要混用。
     return {
         "name": name,
         "value": value,
@@ -197,8 +200,8 @@ def build_cape():
         direction_=None,
         source_label="Robert Shiller 官網 ie_data.xls（shillerdata.com，月頻官方原始資料）",
         source_url="https://shillerdata.com",
-        confidence="official_threshold",
-        threshold_text="20/30/38三段式門檻沿用原設計",
+        confidence="editorial_threshold",
+        threshold_text="20/30/38三段式門檻是早報研判，不是Shiller本人或任何機構公告的警戒線",
     )
 
 
@@ -275,8 +278,8 @@ def build_taiwan_deviation():
         direction_=None,
         source_label="TWSE 發行量加權股價指數（FMTQIK）",
         source_url="https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
-        confidence="official_threshold",
-        threshold_text="15/30/45三段式門檻沿用原設計",
+        confidence="editorial_threshold",
+        threshold_text="15/30/45三段式門檻是早報研判，不是證交所公告的警戒線",
     )
 
 
@@ -399,7 +402,10 @@ def build_sahm():
     ])
     return make_card("Sahm 法則指標", f"{val:.2f}", f"{fmt_date(date)}（月頻）", status, note, None,
                       "FRED SAHMREALTIME（原發布者門檻：≥0.50個百分點）",
-                      "https://fred.stlouisfed.org/series/SAHMREALTIME")
+                      "https://fred.stlouisfed.org/series/SAHMREALTIME",
+                      confidence="official_threshold",
+                      threshold_text="≥0.50個百分點是Sahm法則原作者(Claudia Sahm)定義的觸發門檻，"
+                                     "不是早報自訂；未觸發不代表沒有衰退風險")
 
 
 def build_wti():
@@ -451,7 +457,10 @@ def build_lei():
     return make_card("Conference Board LEI（官方）", value_text, f"{month_name}（月頻）",
                       status, note, "down" if mom_pct < 0 else "up",
                       "The Conference Board 官方月報（不再用FRED USSLIND替代）",
-                      "https://www.conference-board.org/topics/us-leading-indicators/")
+                      "https://www.conference-board.org/topics/us-leading-indicators/",
+                      threshold_text="依月變動幅度分段，是早報研判；官方3Ds規則(六個月擴散指數≤50"
+                                     "且六個月年化成長率<-4.3%)需要擴散指數數字，只在PDF技術附註裡"
+                                     "沒有在HTML正文，目前抓不到，不宣稱符合3Ds規則")
 
 
 # (builder, 預期的指標顯示名稱)：顯示名稱用於失敗時查找上一輪同名卡片做fallback，

@@ -28241,7 +28241,7 @@ function renderMarketReport(data) {
           ${(layer.indicators || []).map(ind => {
             const dirIcon = ind.direction === 'up' ? '▲' : ind.direction === 'down' ? '▼' : ind.direction === 'flat' ? '—' : '';
             const dirColor = ind.direction === 'up' ? 'var(--red)' : ind.direction === 'down' ? 'var(--green)' : 'var(--muted)';
-            const confLabel = { official_threshold: '原發布者門檻', custom_percentile: '報告自訂分位', insufficient: '資料不足' }[ind.confidence] || '';
+            const confLabel = { official_threshold: '原發布者門檻', editorial_threshold: '早報研判', custom_percentile: '報告自訂分位', insufficient: '資料不足' }[ind.confidence] || '';
             return `
             <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;overflow:hidden">
               <button type="button" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.querySelector('.rd-chev').style.transform=this.nextElementSibling.hidden?'rotate(0deg)':'rotate(90deg)'"
@@ -28268,7 +28268,7 @@ function renderMarketReport(data) {
         </div>
       `).join('')}
       <div style="font-size:.72rem;color:var(--muted);line-height:1.6;border-top:1px solid #e5e7eb;padding-top:10px">
-        🔴警戒　🟠偏高　🟡留意　🟢溫和　⚪資料不足(不計入總評，不代表低風險)。方向箭頭是跟同一指標的前一期比較，點卡片展開判準與來源。
+        🟢未見明顯警訊　🟡留意　🟠風險升高　🔴達警戒　⚪不判定(不計入總評，不代表低風險)。綠點只表示這一項沒亮警訊，不是買進訊號。方向箭頭是跟同一指標的前一期比較，點卡片展開判準與來源。
       </div>
     </div>
 
