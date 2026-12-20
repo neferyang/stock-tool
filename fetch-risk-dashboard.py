@@ -209,9 +209,21 @@ def build_buffett_indicator():
     NCBEILQ027S/GDP，可回溯至1950年代)的近似分位：歷史高點約落在
     210~220%區間(2021-2022科技股高峰)，屬於「報告自訂」分位，不是公認
     機構門檻，需標註清楚。
+
+    兩個序列分子(NCBEILQ027S，百萬美元)分母(GDP，十億美元)各自公布時間
+    不一定同步，直接各自取最新一筆可能抓到不同季度的數字混算。改成各抓
+    近4筆，找兩邊都有值的最近共同季度再相除，避免分子分母季度對不上。
     """
-    eq_date, equities = fred_latest("NCBEILQ027S", limit=1)[0]
-    gdp_date, gdp = fred_latest("GDP", limit=1)[0]
+    eq_rows = fred_latest("NCBEILQ027S", limit=4)
+    gdp_rows = dict(fred_latest("GDP", limit=4))
+    eq_date = equities = gdp_date = gdp = None
+    for d, v in eq_rows:
+        if d in gdp_rows:
+            eq_date, equities = d, v
+            gdp_date, gdp = d, gdp_rows[d]
+            break
+    if equities is None:
+        raise RuntimeError("NCBEILQ027S 與 GDP 近4筆內找不到共同季度，無法對齊計算")
     ratio = equities / gdp / 10
     status, note = tier(ratio, [150, 180, 215], [
         ("🟢", "低於150%，估值溫和"),
@@ -391,18 +403,21 @@ def build_sahm():
 
 
 def build_wti():
-    """維持yfinance CL=F，但明確標示為CME期貨結算價(近月合約)，不混EIA現貨。"""
-    import yfinance as yf
-    hist = yf.Ticker("CL=F").history(period="5d")
-    last = hist.iloc[-1]
-    val, date = float(last["Close"]), hist.index[-1].strftime("%Y-%m-%d")
+    """
+    改用FRED DCOILWTICO(EIA Cushing WTI現貨價的FRED鏡像)取代yfinance CL=F
+    (CME期貨結算價)。EIA官網本身(eia.gov)對自動化請求回傳403(Akamai擋)，
+    但不用直接碰EIA官網——FRED本來就有這條現貨序列的鏡像，用既有FRED管道
+    抓就好，不用新增任何連線風險。改成現貨口徑後更貼近規格要求，近月期貨
+    若之後要另外顯示，應該是獨立欄位，不跟這裡的現貨歷史混用比較。
+    """
+    date, val = fred_latest("DCOILWTICO", limit=1)[0]
     status, note = tier(val, [70, 90, 100], [
         ("🟢", "原油價格溫和"), ("🟡", "距警戒有距離"),
         ("🟠", "接近警戒（>$100）"), ("🔴", "突破警戒（>$100）"),
     ])
-    return make_card("CME WTI原油期貨結算（近月合約）", f"${val:.2f}", f"{fmt_date(date)}（交易日）",
-                      status, note, None, "CME WTI期貨（yfinance CL=F，近月合約連續），不與EIA現貨拼接比較",
-                      "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html")
+    return make_card("WTI原油現貨（EIA Cushing）", f"${val:.2f}", f"{fmt_date(date)}（交易日）",
+                      status, note, None, "FRED DCOILWTICO（EIA Cushing WTI現貨價）",
+                      "https://fred.stlouisfed.org/series/DCOILWTICO")
 
 
 def build_initial_claims():
@@ -461,7 +476,7 @@ LAYER_DEFS = [
     (4, "實體經濟", "基本面有沒有裂縫？", [
         (build_sahm, "Sahm 法則指標"),
         (build_lei, "Conference Board LEI（官方）"),
-        (build_wti, "CME WTI原油期貨結算（近月合約）"),
+        (build_wti, "WTI原油現貨（EIA Cushing）"),
         (build_initial_claims, "初領失業救濟金（含四週均值）"),
     ]),
 ]
