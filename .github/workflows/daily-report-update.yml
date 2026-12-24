@@ -23,6 +23,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Snapshot previous report (給最後整體驗收做退化比對用)
+        run: cp daily-report.json /tmp/daily-report.prev.json
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -62,6 +65,9 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python fetch-risk-dashboard.py
+
+      - name: Validate report before publish（整體原子驗收，失敗就不往下跑push）
+        run: python validate-daily-report.py daily-report.json /tmp/daily-report.prev.json
 
       - name: Push via GitHub API
         env:
