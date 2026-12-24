@@ -356,7 +356,15 @@ async function main() {
   // 經濟指標底稿：人工維護的Google Doc，讀取失敗(憑證/分享權限/API未啟用)
   // 保留前一輪的有效值，不要整個消失。
   const macroRaw = loadMacroIndicators();
-  reportData.macroIndicators = macroRaw || reportData.macroIndicators || null;
+  const mergedMacro = macroRaw || reportData.macroIndicators || null;
+  // notes是私人工作底稿原文，fetch-market-data.py已經不再產生這個欄位，但舊版
+  // daily-report.json裡可能還留著(改版前commit的)，上面的fallback邏輯會把舊
+  // 物件原封不動帶下去，notes就會一直跟著複製到下一輪、永遠除不掉。這裡明確
+  // 剔除，不管notes是從新資料還是沿用的舊物件來的。
+  if (mergedMacro && Object.prototype.hasOwnProperty.call(mergedMacro, 'notes')) {
+    delete mergedMacro.notes;
+  }
+  reportData.macroIndicators = mergedMacro;
   console.log(`✅ 經濟指標底稿: ${reportData.macroIndicators ? (reportData.macroIndicators.structured||[]).length + '筆結構化資料' : '無資料'}`);
   console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 

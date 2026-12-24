@@ -4863,32 +4863,6 @@
   "macroIndicators": {
     "docTitle": "早報｜經濟指標工作底稿",
     "fetchedAt": "2026-12-24T10:01:29.292224Z",
-    "structured": [],
-    "notes": [
-      "早報｜經濟指標工作底稿",
-      "初始化：2026/12/18 台北時間。僅收錄可追溯的公開資訊，不作為早報成品。",
-      "美國初領失業金（季調）｜截至 2026/12/12 當週，181,000 件；前週修正為 195,000 件。四週平均 187,000 件。12/17 公布。",
-      "正式來源：https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261879.pdf",
-      "新聞交叉核對：https://www.reuters.com/world/us/us-weekly-jobless-claims-lowest-more-than-57-years-2026-12-17/ ；https://apnews.com/article/5580b6db038c91dcd77b3406cb38111a",
-      "近期發布｜美國 11 月 PCE，2026/12/23 21:30 台北時間；這是公布時間，不是新一期數值。來源：https://www.bea.gov/news/schedule",
-      "2026/12/18｜上午手動實跑（台北時間）",
-      "12/17 美債 10 年期 4.99%，10Y–2Y +0.18 個百分點；12/16 ICE BofA 美國高收益債 OAS 3.89 個百分點。來源：https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&field_tdr_date_value_month=202612&type=daily_treasury_yield_curve ｜ https://fred.stlouisfed.org/series/T10Y2Y ｜ https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "12/17 VIX 收 20.38（Reuters），12/16 FRED 為 23.77。20 以上是 S&P DJI 教材的較高波動分組；早報以黃點表示波動，不當作方向或衰退訊號。來源：https://www.reuters.com/business/wall-st-futures-rise-chips-extend-rally-micron-results-awaited-2026-12-17/ ｜ https://www.spglobal.com/spdji/en/education-a-practitioners-guide-to-reading-vix.pdf#page=2",
-      "美國 11 月 CPI／核心 CPI 年增 3.7%／2.9%，10 月 PCE／核心 PCE 3.8%／3.3%，12/9 Fed 政策利率 4.00–4.25%。未核實最新 FedWatch 機率。來源：https://www.bls.gov/news.release/cpi.htm ｜ https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026 ｜ https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "11 月 Sahm −0.03 個百分點（未觸發 0.50）；ISM 製造業 PMI 55.4、新訂單 56.9；10 月 LEI 99.3、月減 0.3%；台灣 10 月國發會景氣 40 分（發布方原紅燈，景氣熱絡）。來源：https://fred.stlouisfed.org/series/SAHMREALTIME ｜ https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/ ｜ https://www.conference-board.org/topics/us-leading-indicators/?lang=fr ｜ https://www.ndc.gov.tw/nc_332_40723",
-      "查核缺口：同口徑 CAPE、巴菲特指標、S&P 500 FCF 殖利率、台股年線乖離、市場溫度；灰點不等於低風險。WTI／黃金期貨和現貨分列，不直接算漲幅。",
-      "12/18 補查｜12/21 首次排程驗收",
-      "美國 LEI：The Conference Board 11 月值預定 12/18 23:00（台北）公布，勿把公布時間當數值。上一已核值：2026 年 10 月 99.3（2016=100），月減 0.3%、六個月累計增 0.1%，11/19 公布。發布方衰退警訊須同時符合六個月年化變動率低於 −4.3% 且六個月擴散指數 ≤50；10 月月跌不代表觸發。若新值年化變動率符合門檻而擴散指數未核到，保留判定待查。來源：https://www.conference-board.org/topics/us-leading-indicators/index.cfm",
-      "台股 240 個交易日均線乖離｜12/17 收盤 38,267.23，240 日簡單均線 40,303.95，乖離 −5.05%；窗口 2025/12/19–2026/12/17（含當日）。依收盤計算，非證交所公布的均線；145 筆取自證交所、95 筆採同口徑轉載；可比對重疊 137 筆吻合，正式全量仍待核。數字可標示部分備援，不因正負號自行判燈。證交所：https://www.twse.com.tw/zh/trading/historical/fmtqik.html ；備援：https://taipeiclosingbell.com/taiex-historical-daily-closing-prices/",
-      "CAPE 與 S&P 500 FCF 殖利率：不以較舊單日或月表快照冒充目前值；不將僅部分成分股的估算當全指數。維持灰點與資料期別／口徑註記。",
-      "首跑驗收：12/21 台北 05:00 核對底稿是否納入 LEI 新期（或明記未公布／未核實原因）；07:00 核對早報採用該版或更新來源，檢查 HTML 與單筆 LINE 排入紀錄；排入不等於手機收到，不為驗收重送。",
-      "12/19 台北｜市場風險儀表板來源交叉核對（建議，非正式準則）",
-      "LEI：The Conference Board 公開月報優先，11 月 98.8、月減 0.5%、六個月累計 −0.6%，10 月月減修正為 −0.2%。FRED USSLIND 最後更新 2020 年，無法當代用；若當期取不到，保留上期官方值和期別，不從替代序列判燈。https://www.conference-board.org/topics/us-leading-indicators/ ｜ https://fred.stlouisfed.org/series/USSLIND/",
-      "估值：NCBEILQ027S 是非金融企業股權，不是全體上市股；同季資料對齊且把百萬換十億：(84,181,482 ÷ 1,000) ÷ 33,056.203 × 100 = 254.66%（2026 Q3，分母為名目 GDP 季調年率）。更名「美國非金融企業股權／GDP（季頻代理）」，Q3 不寫成 7/1 報價，不能沿用全市場口徑的 200% 門檻。另以 World Bank／WFE 上市市值／GDP 年度序列作對照，兩條不混接。https://fred.stlouisfed.org/series/NCBEILQ027S ｜ https://fred.stlouisfed.org/series/GDP ｜ https://databank.worldbank.org/metadataglossary/world-development-indicators/series/CM.MKT.LCAP.GD.ZS",
-      "CAPE：Robert Shiller／Yale 原始月資料為主，最新可讀月份待確認；Multpl 僅備援，必須抓可見日期與數字，單日快照不接入月頻門檻。FCF 殖利率維持人工維護，需全指數口徑（期間、成分股覆蓋、分母、來源）；7 月估值可備註，不計入當期燈數。https://www.econ.yale.edu/~shiller/data.htm",
-      "利率、信用、就業：保留 FRED DGS10、BAMLH0A0HYM2、SAHMREALTIME、ICSA；利差直接用 T10Y2Y，備援才用同日 DGS10−DGS2。Fed 政策實績看 FOMC，市場預期優先 CME FedWatch 指定會議、基準利率區間與快照時間；全年降息次數不再由舊表格硬推。https://fred.stlouisfed.org/series/T10Y2Y ｜ https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool",
-      "行情：台北收盤匯率看央行（12/18 33.105），TWD=X 另列盤中參考；VIX 用 Cboe；台股 240 個交易日簡單均線用 TWSE 同口徑價格指數；DXY 用 ICE 口徑，Yahoo DX-Y.NYB 只作有時間戳且口徑已核對的備援，不用美元期貨或其他美元指數代替。WTI 若採期貨用 CME 指定合約結算，CL=F 只作連續期貨參考；EIA Cushing 是現貨另列。https://www.cbc.gov.tw/tw/lp-645-1-1-60.html ｜ https://www.cboe.com/tradable_products/vix/vix_historical_data ｜ https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html ｜ https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-currency-indices ｜ https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements ｜ https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
-      "共同驗收：每格分列觀察期、公布／報價時間、口徑、主／備援、同口徑前值與燈號依據。正常的月／季資料保留最新核實值；過期快照、缺值、替代口徑或缺判準給灰點，不計入總評。4.80%、105、32.50、200% 等未經驗證的固定線不可標為官方警戒；若用同序列歷史分位，明列樣本期間與自訂門檻。"
-    ]
+    "structured": []
   }
 }

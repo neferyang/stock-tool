@@ -2059,9 +2059,14 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
 
   if(bull>=2&&bull>bear) {
     const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    // 技術面文字只在真的有技術訊號時才寫，避免沒觸發也講「技術面亦有訊號」。
-    const techNote = techBull > 0 ? '，技術面亦出現超賣或反彈訊號' : '';
-    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值${techNote}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+    // 原本固定寫「多個估值模型顯示股價低於合理價值」，但bull門檻可以純靠技術
+    // 面湊到2(RSI+KD都觸發)、估值模型一個都沒有，或只有1個估值模型也講「多個」
+    // ——跟實際觸發的valBullModels數量脫鉤，是不實陳述。改成依實際數量組文字。
+    const buyReasons = [];
+    if (valBullModels.length > 0) buyReasons.push(`${valBullModels.length>=2?'多個':'部分'}估值模型顯示股價低於合理價值`);
+    if (techBull > 0) buyReasons.push('技術面出現超賣或反彈訊號');
+    const buyReasonText = buyReasons.join('，') || '多空訊號綜合判斷偏多';
+    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}${buyReasonText}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
   }
   if(bear>=2&&bear>bull) {
     // 列出實際觸發「偏高」的估值模型及其目標價，取代籠統的「多個估值模型顯示」，
@@ -2078,7 +2083,13 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
       : '';
     return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}${techNote}持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
   }
-  return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
+  // 原本固定寫「估值合理」/「目前股價處於合理估值區間」，但vals.length可能是0
+  // (沒有任何估值模型跑出結果)，這時候根本沒有估值依據可以稱「合理」，是不實陳述。
+  const holdTitle = vals.length > 0 ? '🟡 估值合理，持有觀望' : '🟡 訊號不足，持有觀望';
+  const holdReason = vals.length > 0
+    ? '目前股價處於合理估值區間，多空訊號混合'
+    : '目前估值資料不足，技術訊號未達判斷門檻';
+  return{t:'hold',ti:holdTitle+newsAdjustment,bo:`${agreementNote}${holdReason}。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
 
 const FINANCIAL_DB = {

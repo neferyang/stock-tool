@@ -619,9 +619,9 @@ def fetch_macro_indicators():
         'structured': structured,
         'notesCount': len(notes),
     }
-    print(f'[OK] 經濟指標底稿: 結構化{len(structured)}筆，備註{len(notes)}段(不寫入公開JSON)')
-    if notes:
-        print(f'[DEBUG] 未解析段落預覽(僅供排查，不會寫入daily-report.json): {[n[:60] for n in notes]}')
+    # GitHub Actions日誌對有repo存取權的人可見，不是只有自己看得到，notes是私人
+    # 工作底稿原文，不能印出內容預覽，只能印數量供排查。
+    print(f'[OK] 經濟指標底稿: 結構化{len(structured)}筆，備註{len(notes)}段(不寫入公開JSON，不印出內容)')
     return result
 
 
