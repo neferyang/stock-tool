@@ -27085,8 +27085,14 @@ async function go(){
     const closes=q.close||[],highs=q.high||[],lows=q.low||[],vols=q.volume||[];
 
     // 過濾有效數據：價格 > 0，且非重複數據
+    // 原本high/low缺值時用「highs[i]||closes[i]」補成收盤價，等於偽造一根
+    // 「開高低收四個價格都一樣」的假K線，混進KD這類依賴真實高低點範圍的
+    // 指標計算(kdVal用窗口內的最高高點/最低低點算rsv)，會稀釋或扭曲真正
+    // 的高低點統計。改成high/low缺一個就整天剔除，不拿收盤價冒充，缺資料
+    // 時間接影響的是「少幾個資料點」，不是「資料形狀錯誤」。
     const idx=ts.map((_,i)=>i).filter(i=>{
       if(closes[i]==null || closes[i]<=0) return false;
+      if(highs[i]==null || lows[i]==null) return false;
       // 若與前一根相同且成交量為 0，視為無效（當日盤中未結束）
       if(i > 0 && closes[i] === closes[i-1] && (!vols[i] || vols[i]===0)) return false;
       return true;
@@ -27094,8 +27100,8 @@ async function go(){
 
     AD=idx.map(i=>{const d=new Date(ts[i]*1000);return`${d.getMonth()+1}/${d.getDate()}`;});
     AP=idx.map(i=>closes[i]);
-    AH=idx.map(i=>highs[i]||closes[i]);
-    AL=idx.map(i=>lows[i]||closes[i]);
+    AH=idx.map(i=>highs[i]);
+    AL=idx.map(i=>lows[i]);
     AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
     AT=idx.map(i=>ts[i]);
