@@ -28329,7 +28329,7 @@ function renderMarketReport(data) {
     <!-- 綜合研判：由generate-synthesis.py自動生成，跟風險儀表板同一輪資料 -->
     <div style="background:linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);border:1px solid #fca5a5;border-radius:12px;padding:16px;margin-bottom:20px;">
       <h3 style="margin:0 0 4px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
-      <div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">${data.synthesisGeneratedAt ? `🤖 ${data.synthesisMethod==='gemini'?'AI自動歸納':'規則式自動產生'}，與上方卡片同一輪資料（${escapeHtml(data.synthesisGeneratedAt)}）` : '⚠️ 尚未自動生成，可能是舊版靜態文字'}</div>
+      ${data.synthesisGeneratedAt ? `<div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">${escapeHtml(data.synthesisGeneratedAt)}</div>` : ''}
       <p style="margin:0;font-size:0.9rem;color:#5f2121;line-height:1.8;">${escapeHtml(data.synthesis)}</p>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fca5a5;font-size:0.85rem;color:#7f1d1d;font-weight:600;">
         📌 最關鍵觀察指標：${(data.keyObservations || []).map(o => `（${escapeHtml(o.number)}）${escapeHtml(o.title)}`).join('；')}
