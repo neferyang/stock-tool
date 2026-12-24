@@ -1149,12 +1149,13 @@ async function fugleCandlesFetch(code) {
 async function finnhubFetch(symbol) {
   if (!symbol) return null;
 
-  const FINNHUB_KEY = 'd8f8m4hr01qub7kgc2j0d8f8m4hr01qub7kgc2jg';
   console.log('[finnhubFetch] Optimized: Only fetching Metric for', symbol);
 
   try {
     // 優化：只取 Metric（Quote 和 Profile 由 yfSummary 提供）
-    const metricUrl = `https://finnhub.io/api/v1/stock/metric?symbol=${symbol}&metric=all&token=${FINNHUB_KEY}`;
+    // 金鑰留在Vercel環境變數，不進前端原始碼；github.io靜態站版本沒有
+    // 這支/api路由會404，跟其他/api/*一樣只有Vercel部署能用。
+    const metricUrl = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
 
     const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000)}).catch(e => {
       console.warn('[finnhubFetch] Metric fetch timeout/error:', e.message);
