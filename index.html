@@ -27955,6 +27955,15 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// HTML字元轉義(escapeHtml)不等同URL協定驗證——上游資料裡的連結(新聞來源、
+// 風險儀表板/總經指標的sourceUrl等)若直接放進href，escapeHtml擋得住<script>
+// 之類的標籤注入，但擋不住javascript:alert(1)這種合法URL語法的惡意scheme，
+// 瀏覽器一樣會執行。任何從資料(非寫死字串)組出來的href都要先過這層檢查，
+// 不安全就不當連結輸出。
+function isSafeUrl(u) {
+  return /^https?:\/\//i.test(u || '');
+}
+
 // 區塊標題強調色、連結色原本寫死hex(#4f46e5紫/#059669綠/#d97706橘/#3b82f6藍/
 // #1d4ed8連結藍)，其中好幾個其實跟:root既有token數值完全一樣或極接近，純粹是
 // 沒注意到就另外複製一份、沒有重用。已改用var(--accent)/var(--green)/var(--yel)。
@@ -28235,8 +28244,8 @@ function renderMarketReport(data) {
           </div>
           <div style="font-size:.78rem;color:var(--muted);margin-top:2px">
             ${escapeHtml(it.period||'')}${it.publishedDate?`・公布 ${escapeHtml(it.publishedDate)}`:''}
-            ${it.sourceUrl?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
-            ${it.crossCheckUrl?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
+            ${isSafeUrl(it.sourceUrl)?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
+            ${isSafeUrl(it.crossCheckUrl)?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
           </div>
         </div>`).join('');
       // 未解析成結構化欄位的原始段落(m.notes)不在這裡渲染——那是私人工作底稿的
@@ -28292,7 +28301,7 @@ function renderMarketReport(data) {
               <div hidden style="padding:0 12px 12px 36px;font-size:.78rem;color:#666;line-height:1.6">
                 <div style="margin-bottom:4px"><b style="color:#333">判準：</b>${escapeHtml(ind.note || ind.statusText || '')}</div>
                 ${ind.thresholdText ? `<div style="margin-bottom:4px"><b style="color:#333">門檻說明：</b>${escapeHtml(ind.thresholdText)}</div>` : ''}
-                <div><b style="color:#333">來源：</b>${ind.sourceUrl ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
+                <div><b style="color:#333">來源：</b>${isSafeUrl(ind.sourceUrl) ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
                 ${confLabel ? `<span style="display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:99px;border:1px solid #e5e7eb;color:#888;margin-top:4px">${confLabel}</span>` : ''}
               </div>
             </div>`;
