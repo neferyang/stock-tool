@@ -1865,7 +1865,7 @@ function tgtScore(tgt, price){ if(!tgt||tgt<=0||!price) return 50; const r=price
 
 function calcVals(price, m, indKey, indObj) {
   const pe = m.pe, pb = m.pb, div = m.div, divYield = m.divYield;
-  const eps = m.eps, roe = m.roe, beta = m.beta;
+  const eps = m.eps, roe = m.roe, beta = m.beta, fcfPerShare = m.fcfPerShare;
   const res = [];
 
   // 從產業資料庫取得估值參數
@@ -1902,17 +1902,28 @@ function calcVals(price, m, indKey, indObj) {
     res.push({m:`殖利率合理價（防線${f(yFloor*100,1)}%）`, d:`現金股利 ${f(div)} ÷ ${f(yFloor*100,1)}%（機構被動買盤支撐價）`, t:f(tgt), b:bdg(f(tgt),price), score:tgtScore(tgt,price)});
   }
 
-  // ── 4. DCF 簡化 ───────────────────────────────────────────
-  if (eps && eps > 0) {
+  // ── 4. DCF ───────────────────────────────────────────────
+  // 原本不管有沒有真實FCF資料都直接拿EPS當現金流折現——EPS是會計盈餘(含
+  // 應計項目、非現金損益)，不是公司實際能拿去配息/再投資的自由現金流，
+  // 兩者長期可能有系統性落差(例如高折舊產業EPS<FCF，高應收帳款成長產業
+  // EPS>FCF)。現在有真實每股FCF(fcfPerShare，由財報FCF÷流通股數換算，
+  // 見上面m物件組裝那段)時優先用它；沒有時才退回EPS概估，並在名稱跟說明
+  // 文字裡誠實標註「以EPS概估」，不要讓使用者誤以為這是真正的FCF折現。
+  const hasFcf = fcfPerShare && fcfPerShare > 0;
+  if (hasFcf || (eps && eps > 0)) {
     const wacc = beta ? Math.min(Math.max(0.05+beta*0.045,0.07),0.14) : 0.09;
     // 根據產業調整成長率
     const gHigh = indKey.includes('software') || indKey.includes('cloud') ? 0.15 :
                   indKey.includes('biotech') || indKey.includes('medical') ? 0.12 :
                   indKey.includes('cycle') || indKey.includes('steel') ? 0.05 : 0.08;
-    let dcf=0, cf=eps;
+    let dcf=0, cf=hasFcf?fcfPerShare:eps;
     for(let i=1;i<=5;i++){cf*=(1+gHigh);dcf+=cf/Math.pow(1+wacc,i);}
     const tv=(cf*1.03)/(wacc-0.03); dcf+=tv/Math.pow(1+wacc,5);
-    res.push({m:'DCF 簡化估值', d:`WACC=${f(wacc*100,1)}%，EPS=${f(eps)}，成長${f(gHigh*100,0)}%×5年後終值`, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
+    const label = hasFcf ? 'DCF估值（每股FCF）' : 'DCF簡化估值（以EPS概估現金流）';
+    const desc = hasFcf
+      ? `WACC=${f(wacc*100,1)}%，每股FCF=${f(fcfPerShare)}（財報FCF÷流通股數），成長${f(gHigh*100,0)}%×5年後終值`
+      : `WACC=${f(wacc*100,1)}%，EPS=${f(eps)}（無財報FCF資料，以EPS概估現金流，非真實FCF），成長${f(gHigh*100,0)}%×5年後終值`;
+    res.push({m:label, d:desc, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
   }
 
   // ── 5. RIM（金融業）─────────────────────────────────────
@@ -27142,6 +27153,17 @@ async function go(){
 
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
+    // TWSE/TPEX的本益比(pe)/殖利率(divYield)是交易所用「當天收盤價」算出來的
+    // 比率，跟查詢當下的即時股價(price)不是同一個時間點——盤中查詢時price會
+    // 一直跳動，但pe/divYield是上一個已公布交易日收盤後才算出來、整天不變的
+    // 數字。原本直接用price反推EPS(price/pe)跟股利(price*divYield/100)，
+    // 等於拿兩個不同時間點的數字混算，EPS/股利會隨盤中股價起伏，但實際
+    // 財報EPS跟已公告股利不會因為股價漲跌而改變。改用K線最後一筆收盤價
+    // (eodRefPrice，跟交易所算pe/divYield當天用的基準價更接近)，不是用
+    // 不斷跳動的即時報價。這是局部緩解，不是完整修正——真正正確的做法
+    // 是直接讀財報公告的EPS/股利金額，不要反推；latestFinancial.eps有
+    // 真實財報EPS時，下面會改成優先採用那個數字。
+    const eodRefPrice = AP.length ? AP[AP.length-1] : price;
     let m = {
       '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
       '52lo': calc52lo ?? meta.fiftyTwoWeekLow,
@@ -27158,8 +27180,8 @@ async function go(){
         if (row.PEratio && row.PEratio!=='-') m.pe = parseFloat(row.PEratio);
         if (row.PBratio && row.PBratio!=='-') m.pb = parseFloat(row.PBratio);
         if (row.DividendYield && row.DividendYield!=='-') m.divYield = parseFloat(row.DividendYield);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (row.Name) m.name = row.Name;
         // TWSE 額外財務數據（如果提供）
         if (row.OutstandingShares && !isNaN(row.OutstandingShares)) {
@@ -27190,8 +27212,8 @@ async function go(){
         if (pe && pe!=='-' && pe!=='--') m.pe = parseFloat(pe);
         if (pb && pb!=='-' && pb!=='--') m.pb = parseFloat(pb);
         if (dy && dy!=='-' && dy!=='--') m.divYield = parseFloat(dy);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (nm) m.name = nm;
         // TPEX 額外財務數據
         const shares = row.OutstandingShares || row['流通股數'];
@@ -27324,6 +27346,29 @@ async function go(){
       kd: (kdv && Number.isFinite(kdv.k)) ? kdv.k : null,
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
+
+    // 若有真實財報EPS，覆蓋掉上面用eodRefPrice/pe反推的近似值——反推EPS
+    // 終究是用股價除以本益比湊出來的數字，真正的財報EPS是公司申報的實際
+    // 盈餘，不會因為股價變動而改變，拿去餵DCF等估值模型才不會把價格波動
+    // 誤當成獲利能力變化。
+    if (financialResult && financialResult.length > 0) {
+      const sortedForEps = [...financialResult].sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
+      const realEpsRow = sortedForEps.find(d => d.eps !== null && d.eps !== undefined && !isNaN(d.eps));
+      if (realEpsRow) m.eps = parseFloat(realEpsRow.eps);
+
+      // 財報fcf欄位單位是「億元」(finmind-data-fetcher.py的OKU=1e8換算)，是
+      // 公司總FCF，不是每股數字——DCF模型要的是每股現金流，不能直接拿公司
+      // 總額去跟每股EPS相提並論(差了流通股數的量級，是另一種單位換算錯誤)。
+      // m.marketCap = price * shares(TWSE/TPEX區塊算的)，反推股數
+      // = marketCap / price，才能把總FCF換算成每股FCF，單位才一致。
+      const realFcfRow = sortedForEps.find(d => d.fcf !== null && d.fcf !== undefined && !isNaN(d.fcf));
+      if (realFcfRow && m.marketCap && price > 0) {
+        const sharesOutstanding = m.marketCap / price;
+        if (sharesOutstanding > 0) {
+          m.fcfPerShare = (parseFloat(realFcfRow.fcf) * 1e8) / sharesOutstanding;
+        }
+      }
+    }
 
     // 估值 & 建議
     const vals = calcVals(price, m, indKey, indObj);
