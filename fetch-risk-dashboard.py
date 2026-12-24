@@ -610,7 +610,14 @@ def main():
         for ind in layer["indicators"]:
             if ind.get("status") in counts:
                 counts[ind["status"]] += 1
-    if counts["🔴"] >= 4:
+    # 「正常觀察」原本只看紅/橙燈數量夠不夠，沒有檢查「有沒有足夠的可判讀
+    # 指標」——如果大部分或全部指標都是灰點(資料不足/口徑不符)，紅橙燈自然
+    # 會是0，就會落入else分支判成「正常觀察」，等於拿資料不足冒充低風險。
+    # 加一個最低判讀覆蓋率門檻(至少一半)，不足就不給正常/警戒這種實質評等。
+    min_readable = max(1, total_count // 2)
+    if ok_count < min_readable:
+        rating = "資料不足，無法研判"
+    elif counts["🔴"] >= 4:
         rating = "高度警戒"
     elif counts["🔴"] + counts["🟠"] >= 4:
         rating = "中度警戒"
