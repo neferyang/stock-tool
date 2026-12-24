@@ -565,7 +565,7 @@ def main():
         report = json.load(f)
 
     prev_dashboard = report.get("riskDashboard") or {}
-    now_label = datetime.now(timezone.utc).astimezone().strftime("%m/%d %H:%M")
+    now_label = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8))).strftime("%m/%d %H:%M")
     stale_names = []
 
     new_layers = []
@@ -632,7 +632,12 @@ def main():
     if stale_names:
         summary_note += f"本輪抓取失敗、沿用前值：{'、'.join(stale_names)}。"
 
-    tz_taipei_now = datetime.now(timezone.utc).astimezone()
+    # .astimezone()不帶參數會轉成「執行這支程式的機器」的本地時區，GitHub
+    # Actions runner的本地時區是UTC，不是台北——這個欄位叫asOfTaipei卻實際
+    # 顯示UTC時間，跟daily-report.json裡其他地方的ISO時間(UTC)對不起來，
+    # 使用者看畫面會以為是台北時間，實際差了8小時。台灣不實施日光節約，
+    # 直接用固定UTC+8，不需要pytz這種時區資料庫。
+    tz_taipei_now = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8)))
     report["riskDashboard"] = {
         "title": "📡 市場風險指標儀表板",
         "asOfTaipei": tz_taipei_now.strftime("%Y/%m/%d %H:%M"),
