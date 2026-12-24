@@ -103,6 +103,8 @@
 !fetch-risk-dashboard.py
 # 每日報告發布前整體驗收腳本
 !validate-daily-report.py
+# 綜合研判自動生成腳本
+!generate-synthesis.py
 # 台股簡稱對照表更新腳本
 !update-tw-stocks.py
 # 美股搜尋清單抓取腳本
