@@ -610,9 +610,11 @@ def main():
         for ind in layer["indicators"]:
             if ind.get("status") in counts:
                 counts[ind["status"]] += 1
-    # 加最低判讀覆蓋率門檻(至少一半)，避免全灰點(資料不足)被誤判成「正常觀察」
-    min_readable = max(1, total_count // 2)
-    if ok_count < min_readable:
+    # 加最低判讀覆蓋率門檻(至少一半)，避免全灰點(資料不足)被誤判成「正常觀察」。
+    # 原本用total_count//2(floor)：total=15時floor(15/2)=7，但7/15=46.7%還不到
+    # 一半，卻會通過(7<7為False)。改用2*ok_count>=total_count直接比較，不經過
+    # floor/ceil取整誤差。
+    if ok_count == 0 or 2 * ok_count < total_count:
         rating = "資料不足，無法研判"
     elif counts["🔴"] >= 4:
         rating = "高度警戒"
