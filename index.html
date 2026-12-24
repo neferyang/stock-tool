@@ -28313,9 +28313,16 @@ function renderMarketReport(data) {
       </div>
     </div>
 
-    <!-- 綜合研判 -->
+    <!-- 綜合研判：data.synthesis目前沒有任何自動化腳本在更新(全repo搜尋不到
+         寫入synthesis欄位的程式)，是純人工撰寫的靜態文字，不會跟著大盤總覽/
+         風險儀表板每次排程重新生成而同步更新。實測對照過：這段文字裡的
+         數字(例如巴菲特指標231.7%、新台幣31.7元)跟同一份JSON裡其他卡片
+         的即時數字(254.66%、33.105)對不起來，正是審查報告item 04指出的
+         問題。還沒接上自動生成邏輯前，先在畫面上誠實標示這是人工撰寫、
+         可能落後於上方即時卡片，不要讓使用者誤以為兩邊是同一批資料算出來的。 -->
     <div style="background:linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);border:1px solid #fca5a5;border-radius:12px;padding:16px;margin-bottom:20px;">
-      <h3 style="margin:0 0 12px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      <h3 style="margin:0 0 4px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      <div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">⚠️ 人工撰寫，非每次排程自動更新，數字可能落後於上方即時卡片</div>
       <p style="margin:0;font-size:0.9rem;color:#5f2121;line-height:1.8;">${escapeHtml(data.synthesis)}</p>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fca5a5;font-size:0.85rem;color:#7f1d1d;font-weight:600;">
         📌 最關鍵觀察指標：${(data.keyObservations || []).map(o => `（${escapeHtml(o.number)}）${escapeHtml(o.title)}`).join('；')}
