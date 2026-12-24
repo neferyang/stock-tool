@@ -145,6 +145,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sec,.sec-collapse{scroll-margin-top:16px}
 .vd.buy{border-color:var(--red);background:#fff1f2}
 .vd.hold{border-color:var(--yel);background:#fffbeb}
+.vd.insufficient{border-color:var(--muted);background:#f3f4f6}
 .health-card{border-radius:8px;padding:16px}
 .cs-card{border-radius:8px;padding:16px}
 .cs-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -2001,9 +2002,23 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   const valBearModels = vals.filter(v=>v.b.includes('偏高'));
   vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高'))bear++; });
   let techBull=0, techBear=0;
-  if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
-  if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
-  if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  // techCoverage：實際有幾項技術指標真的拿得到資料(不是「有沒有觸發訊號」)。
+  // 原本rsi/kd缺資料時會被上游塞假的中性值50，JS比較「null<35」又會把null當0
+  // 處理，兩個問題疊加會讓「完全沒有技術資料」被誤判成「觸發偏多訊號」。
+  // 現在上游缺資料時給的是null，這裡一律先檢查Number.isFinite才判斷門檻。
+  let techCoverage = 0;
+  if (Number.isFinite(tech.rsi)) {
+    techCoverage++;
+    if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
+  }
+  if (tech.macdHist != null) {
+    techCoverage++;
+    if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
+  }
+  if (Number.isFinite(tech.kd)) {
+    techCoverage++;
+    if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  }
   const agreementNote = vals.length
     ? `<strong>估值模型：${vals.length}個中${valBullModels.length}個偏低、${valBearModels.length}個偏高${techBull+techBear>0?`｜技術面：${techBull}個偏多訊號、${techBear}個偏空訊號`:''}</strong><br>`
     : '';
@@ -2028,9 +2043,24 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   // 決策邏輯考慮公告因素
   const newsAdjustment = (m.majorNewsCount > 0) ? ' (🔴有重大訊息，建議謹慎)' : '';
 
+  // 資料覆蓋率不足：沒有任何估值模型、也沒有任何技術指標拿得到資料，
+  // 不能給買賣建議，要明確告知「資料不足」而不是落入預設的「持有觀望」
+  // (那句話的文案暗示「已經評估過、估值合理」，資料不足時這是誤導)。
+  if (vals.length === 0 && techCoverage === 0) {
+    return {
+      t: 'insufficient',
+      ti: '⚪ 資料不足，暫不判定',
+      bo: `目前估值模型與技術指標皆缺乏足夠資料，無法產生買賣建議，請勿依此做決策。${newsSummary}${majorNewsWarning}`
+    };
+  }
+
   if(bull>=2&&bull>bear) {
     const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值，技術面亦出現超賣或反彈訊號。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+    // 技術面文字只在真的有技術訊號貢獻時才寫，不要不管techBull是否為0都講
+    // 「技術面亦出現超賣或反彈訊號」——那句話在純靠估值模型湊滿bull>=2、
+    // 技術指標根本沒資料或沒觸發的情況下是假的。
+    const techNote = techBull > 0 ? '，技術面亦出現超賣或反彈訊號' : '';
+    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值${techNote}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
   }
   if(bear>=2&&bear>bull) {
     // 列出實際觸發「偏高」的估值模型及其目標價，取代籠統的「多個估值模型顯示」，
@@ -2039,12 +2069,13 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
     const bearDetail = bearModels.length > 0
       ? `依 ${bearModels.length} 項模型判斷偏高：${bearModels.map(v=>`${v.m}（合理價約${v.t}）`).join('、')}。`
       : '';
+    const techNote = techBear > 0 ? '技術面亦有超買跡象，' : '';
     const hiRaw = m['52hi'];
     const highGap = (hiRaw && hiRaw > 0) ? Math.abs((hiRaw - price) / price * 100) : null;
     const highGapNote = highGap !== null
       ? (highGap < 3 ? `現價已貼近52週高點（相差${f(highGap,1)}%），追高風險高。` : `現價距52週高點尚有${f(highGap,1)}%空間，留意追高風險。`)
       : '';
-    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}技術面亦有超買跡象，持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
+    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}${techNote}持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
   }
   return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
@@ -27277,11 +27308,14 @@ async function go(){
     const kdv=AH.length>=9?kdVal(AH,AL,AP):null;
     const bl=bollVal(AP,20);
     const tech = {
-      rsi: r14??50, ma20:ma20v, ma60:ma60v, ma240:ma240v,
+      // 缺資料時保留null，不要假裝成中性值50——mkVerdict/calcCompositeScore
+      // 都要能分辨「真的是中性」跟「根本沒有這項資料」，不然會把資料不足
+      // 誤判成有訊號(詳見mkVerdict內的finite檢查)
+      rsi: Number.isFinite(r14) ? r14 : null, ma20:ma20v, ma60:ma60v, ma240:ma240v,
       macdBull: mc?(mc.dif>0&&mc.hist>0):false,
       macdBear: mc?(mc.dif<0&&mc.hist<0):false,
       macdHist: mc?mc.hist:null,
-      kd: kdv?kdv.k:50,
+      kd: (kdv && Number.isFinite(kdv.k)) ? kdv.k : null,
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
 
@@ -28205,16 +28239,14 @@ function renderMarketReport(data) {
             ${it.crossCheckUrl?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
           </div>
         </div>`).join('');
-      const notesHtml = (m.notes||[]).length ? `
-        <div style="margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.6">
-          ${m.notes.map(n => escapeHtml(n)).join('<br>')}
-        </div>` : '';
+      // 未解析成結構化欄位的原始段落(m.notes)不在這裡渲染——那是私人工作底稿的
+      // 原始文字，不對外發布；fetch-market-data.py那端也已經不把notes寫進
+      // market-data.json/daily-report.json了，這裡只是對應不再讀取。
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 4px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📎 總經指標參考</h3>
       <div style="font-size:.75rem;color:var(--muted);margin:8px 0 4px">人工彙整底稿，非官方即時數據，僅供撰寫評論時交叉核對</div>
       ${rows}
-      ${notesHtml}
     </div>`;
     })() : ''}
 
