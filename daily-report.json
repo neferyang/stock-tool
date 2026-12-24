@@ -1,6 +1,6 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-24T03:06:23.997Z",
+  "lastUpdated": "2026-12-24T10:05:37.151Z",
   "date": "2026年12月24日（星期四）",
   "basedOn": "2026年12月23日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
@@ -39,7 +39,7 @@
         },
         {
           "name": "費半",
-          "price": 9831.26,
+          "price": 9831.27,
           "changePct": 1.75,
           "arrow": "▲",
           "date": "12/23"
@@ -49,32 +49,32 @@
     {
       "name": "🇯🇵 日經225",
       "items": [
-        "日經225：60,197（12/23，▼1.34%）"
+        "日經225：60,615（12/24，▲0.70%）"
       ],
-      "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。",
+      "analysis": "日股收漲，日圓走弱提振出口類股，避險資金回流，整體市場氣氛偏正向。",
       "rows": [
         {
           "name": "日經225",
-          "price": 60196.63,
-          "changePct": -1.34,
-          "arrow": "▼",
-          "date": "12/23"
+          "price": 60615.39,
+          "changePct": 0.7,
+          "arrow": "▲",
+          "date": "12/24"
         }
       ]
     },
     {
       "name": "🇰🇷 南韓 KOSPI",
       "items": [
-        "KOSPI：5,223（12/23，▲0.97%）"
+        "KOSPI：5,246（12/24，▲0.44%）"
       ],
       "analysis": "南韓KOSPI收漲，半導體及科技權值股領漲，外資買盤支撐市場氣氛偏正向。",
       "rows": [
         {
           "name": "KOSPI",
-          "price": 5223.44,
-          "changePct": 0.97,
+          "price": 5246.43,
+          "changePct": 0.44,
           "arrow": "▲",
-          "date": "12/23"
+          "date": "12/24"
         }
       ]
     },
@@ -105,14 +105,14 @@
     {
       "name": "🇹🇼 台灣加權指數",
       "items": [
-        "台灣加權指數：38,096（12/24，▲2.21%）"
+        "台灣加權指數：38,040（12/24，▲2.06%）"
       ],
-      "analysis": "台股收漲，外資買超支撐，AI 及半導體族群領漲，加權指數維持強勢格局。",
+      "analysis": "台股今日反彈2.06%，主因先前外資大幅提款及指數急跌後，技術面逢低買盤湧現，帶動跌深權值股強勁回補。",
       "rows": [
         {
           "name": "加權指數",
-          "price": 38095.88,
-          "changePct": 2.21,
+          "price": 38040.02,
+          "changePct": 2.06,
           "arrow": "▲",
           "date": "12/24"
         }
@@ -121,62 +121,62 @@
     {
       "name": "💱 匯率商品",
       "items": [
-        "黃金：3,641（12/23，▲0.92%）",
-        "美元指數：106.24（12/23，▲0.12%）",
-        "美元兌新台幣：33.08（12/23，▼0.00%）",
-        "布蘭特原油：88.18（12/23，▼6.09%）",
-        "WTI原油：81.15（12/23，▼3.78%）"
+        "黃金：3,669（12/24，▲1.38%）",
+        "美元指數：106.31（12/24，▼0.05%）",
+        "美元兌新台幣：33.03（12/23，▼0.15%）",
+        "布蘭特原油：88.02（12/24，▼2.90%）",
+        "WTI原油：80.90（12/24，▼0.48%）"
       ],
       "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。",
       "rows": [
         {
           "name": "黃金",
-          "price": 3640.5,
-          "changePct": 0.92,
+          "price": 3668.5,
+          "changePct": 1.38,
           "arrow": "▲",
-          "date": "12/23"
+          "date": "12/24"
         },
         {
           "name": "美元指數",
-          "price": 106.24,
-          "changePct": 0.12,
-          "arrow": "▲",
-          "date": "12/23"
+          "price": 106.31,
+          "changePct": -0.05,
+          "arrow": "▼",
+          "date": "12/24"
         },
         {
           "name": "美元兌新台幣",
-          "price": 33.08,
-          "changePct": 0,
+          "price": 33.03,
+          "changePct": -0.15,
           "arrow": "▼",
           "date": "12/23"
         },
         {
           "name": "布蘭特原油",
-          "price": 88.18,
-          "changePct": -6.09,
+          "price": 88.02,
+          "changePct": -2.9,
           "arrow": "▼",
-          "date": "12/23"
+          "date": "12/24"
         },
         {
           "name": "WTI原油",
-          "price": 81.15,
-          "changePct": -3.78,
+          "price": 80.9,
+          "changePct": -0.48,
           "arrow": "▼",
-          "date": "12/23"
+          "date": "12/24"
         }
       ]
     },
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,592（12/24，▼0.83%）"
+        "VN-Index：1,571（12/24，▼2.15%）"
       ],
       "analysis": "越南 VN-Index 下跌，全球升息預期與資金外流壓力拖累東南亞市場。",
       "rows": [
         {
           "name": "VN-Index",
-          "price": 1592.27,
-          "changePct": -0.83,
+          "price": 1571.11,
+          "changePct": -2.15,
           "arrow": "▼",
           "date": "12/24"
         }
@@ -185,7 +185,7 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/24 03:06",
+    "asOfTaipei": "2026/12/24 10:05",
     "readableCount": 14,
     "totalCount": 16,
     "rating": "高度警戒",
@@ -208,7 +208,7 @@
             "sourceUrl": "https://shillerdata.com",
             "confidence": "editorial_threshold",
             "thresholdText": "20/30/38三段式門檻是早報研判，不是Shiller本人或任何機構公告的警戒線",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -222,13 +222,13 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/NCBEILQ027S",
             "confidence": "custom_percentile",
             "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
             "name": "台股年乖離率（TWSE官方收盤）",
-            "value": "-7.92%",
-            "period": "12/23（240交易日SMA，含當日）",
+            "value": "-6.11%",
+            "period": "12/24（240交易日SMA，含當日）",
             "status": "🟢",
             "direction": null,
             "note": "乖離率溫和，未過熱",
@@ -236,7 +236,7 @@
             "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
             "confidence": "editorial_threshold",
             "thresholdText": "15/30/45三段式門檻是早報研判，不是證交所公告的警戒線",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -269,7 +269,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -283,13 +283,13 @@
             "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
             "confidence": "insufficient",
             "thresholdText": "待找到可行資料源後才重新設計門檻",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
             "name": "DXY 美元指數",
-            "value": "106.23",
-            "period": "12/23（交易日）",
+            "value": "106.30",
+            "period": "12/24（交易日）",
             "status": "🔴",
             "direction": null,
             "note": "突破警戒（>105）",
@@ -297,13 +297,13 @@
             "sourceUrl": "https://www.ice.com/market-data/indices/ice-u-s-dollar-index",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
             "name": "美元兌台幣 USD/TWD（央行銀行間收盤）",
-            "value": "33.096",
-            "period": "12/23（交易日）",
+            "value": "33.043",
+            "period": "12/24（交易日）",
             "status": "🔴",
             "direction": null,
             "note": "突破警戒（>32.50）",
@@ -311,7 +311,7 @@
             "sourceUrl": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           }
         ]
@@ -332,7 +332,7 @@
             "sourceUrl": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -346,7 +346,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -360,7 +360,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           }
         ]
@@ -381,7 +381,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/SAHMREALTIME",
             "confidence": "official_threshold",
             "thresholdText": "≥0.50個百分點是Sahm法則原作者(Claudia Sahm)定義的觸發門檻，不是早報自訂；未觸發不代表沒有衰退風險",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -395,13 +395,13 @@
             "sourceUrl": "https://www.conference-board.org/topics/us-leading-indicators/",
             "confidence": "editorial_threshold",
             "thresholdText": "依月變動幅度分段，是早報研判；官方3Ds規則(六個月擴散指數≤50且六個月年化成長率<-4.3%)需要擴散指數數字，只在PDF技術附註裡沒有在HTML正文，目前抓不到，不宣稱符合3Ds規則",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
             "name": "CME WTI原油期貨結算（近月合約）",
-            "value": "$81.06",
-            "period": "12/23（交易日）",
+            "value": "$80.84",
+            "period": "12/24（交易日）",
             "status": "🟡",
             "direction": null,
             "note": "距警戒有距離",
@@ -409,7 +409,7 @@
             "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -423,7 +423,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           },
           {
@@ -437,7 +437,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/ICSA",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/24 03:06",
+            "fetchedAt": "12/24 10:05",
             "staleRuns": 0
           }
         ]
@@ -481,14 +481,14 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
+      "title": "潘功勝：全球AI融資發展 挑戰央行貨幣政策 - 余紀忠文教基金會",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9aWnJtTG9BczFhajV3QUtMTmhHQlBHWXdVaEk2SXBTbHpqSjczQjZMQ0l1ZTNYTnVjWXdyR0VfODdqbnBLYTJqdw?oc=5"
     },
     {
-      "title": "外資續大買台股 新台幣連二升 叩關33元 - 工商時報",
+      "title": "國內匯市：台股反彈、外資續買超，新台幣週四走升5.3分，以33.043元作收 - 富聯網",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DbFNSZUIzZzZpdFBoWG05UzlBNlFfeVNwNjg3R0dQeFBDVXc5RUttREVTbVpQOVJmMVZvMk40ajk1aHJKelpueFlaSnRUZE53VXVZSUpvaFF5dUhpUGhj?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUlVNczZEdm51Q0lRYlNSY1hoUlh0M2JhbkpyWVBXeTRLb1FkdjFKU0pSaTJNQUxPVTN0aURDNHhmRGtkMnRsTUw3VTNackowRWdTN2p3UjBRaXVBcUhWLU8xZzg1aks2VEc0OEE4YkFxVjlwc093LU1abmt4RWVtQnljMmtzRTJz?oc=5"
     }
   ],
   "observations": [
@@ -511,6 +511,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/24 下午6:05:37",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/24 上午11:06:23",
@@ -4181,49 +4186,49 @@
     {
       "code": "2330",
       "name": "台積電",
-      "price": 2130,
-      "change": 65,
-      "changePct": 3.15,
+      "price": 2120,
+      "change": 55,
+      "changePct": 2.66,
       "arrow": "▲"
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "price": 224.5,
-      "change": 5,
-      "changePct": 2.28,
+      "price": 225,
+      "change": 5.5,
+      "changePct": 2.51,
       "arrow": "▲"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3575,
-      "change": 65,
-      "changePct": 1.85,
+      "price": 3515,
+      "change": 5,
+      "changePct": 0.14,
       "arrow": "▲"
     },
     {
       "code": "2308",
       "name": "台達電",
-      "price": 1060,
-      "change": 70,
-      "changePct": 7.07,
+      "price": 1035,
+      "change": 45,
+      "changePct": 4.55,
       "arrow": "▲"
     },
     {
       "code": "2382",
       "name": "廣達",
-      "price": 293.5,
-      "change": 4,
-      "changePct": 1.38,
+      "price": 296,
+      "change": 6.5,
+      "changePct": 2.25,
       "arrow": "▲"
     },
     {
       "code": "2881",
       "name": "富邦金",
-      "price": 123.5,
-      "change": -2,
-      "changePct": -1.59,
+      "price": 124.5,
+      "change": -1,
+      "changePct": -0.8,
       "arrow": "▼"
     }
   ],
@@ -4231,27 +4236,27 @@
     "weighted": {
       "name": "台灣加權指數",
       "group": "TW",
-      "price": 38095.88,
-      "change": 824.75,
-      "changePct": 2.21,
+      "price": 38040.02,
+      "change": 768.89,
+      "changePct": 2.06,
       "arrow": "▲",
       "date": "12/24",
-      "displayStr": "38,096（12/24，▲2.21%）"
+      "displayStr": "38,040（12/24，▲2.06%）"
     },
     "otc": {
       "name": "櫃買指數",
       "group": "TW",
-      "price": 290.2,
-      "change": 0.26,
-      "changePct": 0.09,
+      "price": 290.22,
+      "change": 0.28,
+      "changePct": 0.1,
       "arrow": "▲",
       "date": "12/24",
-      "displayStr": "290.20（12/24，▲0.09%）"
+      "displayStr": "290.22（12/24，▲0.10%）"
     },
     "institutional": {
-      "foreign": 104.37,
-      "trust": -95.12,
-      "dealer": -58.75,
+      "foreign": 253,
+      "trust": -27.09,
+      "dealer": 20.69,
       "unit": "億元"
     },
     "advanceDecline": {
@@ -4260,15 +4265,11 @@
       "flat": 111
     },
     "turnover": {
-      "value": 7329.87,
-      "avg20": 7817.94,
-      "vsAvgPct": -6.2,
+      "value": 5882.95,
+      "avg20": 7689.42,
+      "vsAvgPct": -23.5,
       "unit": "億元",
       "history": [
-        {
-          "date": "11/12",
-          "value": 10568.42
-        },
         {
           "date": "11/13",
           "value": 9515.8
@@ -4384,14 +4385,14 @@
         {
           "date": "12/23",
           "value": 7329.87
+        },
+        {
+          "date": "12/24",
+          "value": 5882.95
         }
       ]
     },
     "weightedHistory": [
-      {
-        "date": "11/12",
-        "value": 43091.87
-      },
       {
         "date": "11/13",
         "value": 43675.12
@@ -4507,6 +4508,10 @@
       {
         "date": "12/23",
         "value": 37271.13
+      },
+      {
+        "date": "12/24",
+        "value": 38040.02
       }
     ],
     "marginBalance": {
@@ -4604,10 +4609,6 @@
     },
     "otcMarket": {
       "history": [
-        {
-          "date": "20261112",
-          "value": 335.73
-        },
         {
           "date": "20261113",
           "value": 342.41
@@ -4723,18 +4724,18 @@
         {
           "date": "20261223",
           "value": 289.94
+        },
+        {
+          "date": "20261224",
+          "value": 290.22
         }
       ],
       "turnover": {
-        "value": 1588.83,
-        "avg20": 1592.06,
-        "vsAvgPct": -0.2,
+        "value": 1440.51,
+        "avg20": 1600.73,
+        "vsAvgPct": -10,
         "unit": "億元",
         "history": [
-          {
-            "date": "20261112",
-            "value": 2828.04
-          },
           {
             "date": "20261113",
             "value": 2242.95
@@ -4850,6 +4851,10 @@
           {
             "date": "20261223",
             "value": 1588.83
+          },
+          {
+            "date": "20261224",
+            "value": 1440.51
           }
         ]
       }
@@ -4857,7 +4862,7 @@
   },
   "macroIndicators": {
     "docTitle": "早報｜經濟指標工作底稿",
-    "fetchedAt": "2026-12-24T02:56:08.629682Z",
+    "fetchedAt": "2026-12-24T10:01:29.292224Z",
     "structured": [],
     "notes": [
       "早報｜經濟指標工作底稿",
