@@ -1903,12 +1903,7 @@ function calcVals(price, m, indKey, indObj) {
   }
 
   // ── 4. DCF ───────────────────────────────────────────────
-  // 原本不管有沒有真實FCF資料都直接拿EPS當現金流折現——EPS是會計盈餘(含
-  // 應計項目、非現金損益)，不是公司實際能拿去配息/再投資的自由現金流，
-  // 兩者長期可能有系統性落差(例如高折舊產業EPS<FCF，高應收帳款成長產業
-  // EPS>FCF)。現在有真實每股FCF(fcfPerShare，由財報FCF÷流通股數換算，
-  // 見上面m物件組裝那段)時優先用它；沒有時才退回EPS概估，並在名稱跟說明
-  // 文字裡誠實標註「以EPS概估」，不要讓使用者誤以為這是真正的FCF折現。
+  // 有真實每股FCF(fcfPerShare)優先用，沒有才退回EPS概估(EPS≠真實現金流)。
   const hasFcf = fcfPerShare && fcfPerShare > 0;
   if (hasFcf || (eps && eps > 0)) {
     const wacc = beta ? Math.min(Math.max(0.05+beta*0.045,0.07),0.14) : 0.09;
@@ -2013,10 +2008,8 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   const valBearModels = vals.filter(v=>v.b.includes('偏高'));
   vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高'))bear++; });
   let techBull=0, techBear=0;
-  // techCoverage：實際有幾項技術指標真的拿得到資料(不是「有沒有觸發訊號」)。
-  // 原本rsi/kd缺資料時會被上游塞假的中性值50，JS比較「null<35」又會把null當0
-  // 處理，兩個問題疊加會讓「完全沒有技術資料」被誤判成「觸發偏多訊號」。
-  // 現在上游缺資料時給的是null，這裡一律先檢查Number.isFinite才判斷門檻。
+  // techCoverage：實際拿到資料的技術指標數(非「是否觸發訊號」)。
+  // null<35等比較會把null當0處理，一律先用Number.isFinite檢查才判斷門檻。
   let techCoverage = 0;
   if (Number.isFinite(tech.rsi)) {
     techCoverage++;
@@ -2054,9 +2047,7 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   // 決策邏輯考慮公告因素
   const newsAdjustment = (m.majorNewsCount > 0) ? ' (🔴有重大訊息，建議謹慎)' : '';
 
-  // 資料覆蓋率不足：沒有任何估值模型、也沒有任何技術指標拿得到資料，
-  // 不能給買賣建議，要明確告知「資料不足」而不是落入預設的「持有觀望」
-  // (那句話的文案暗示「已經評估過、估值合理」，資料不足時這是誤導)。
+  // 估值與技術指標皆無資料時明確回傳「資料不足」，不要落入預設的「持有觀望」。
   if (vals.length === 0 && techCoverage === 0) {
     return {
       t: 'insufficient',
@@ -2067,9 +2058,7 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
 
   if(bull>=2&&bull>bear) {
     const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    // 技術面文字只在真的有技術訊號貢獻時才寫，不要不管techBull是否為0都講
-    // 「技術面亦出現超賣或反彈訊號」——那句話在純靠估值模型湊滿bull>=2、
-    // 技術指標根本沒資料或沒觸發的情況下是假的。
+    // 技術面文字只在真的有技術訊號時才寫，避免沒觸發也講「技術面亦有訊號」。
     const techNote = techBull > 0 ? '，技術面亦出現超賣或反彈訊號' : '';
     return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值${techNote}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
   }
@@ -27096,11 +27085,7 @@ async function go(){
     const closes=q.close||[],highs=q.high||[],lows=q.low||[],vols=q.volume||[];
 
     // 過濾有效數據：價格 > 0，且非重複數據
-    // 原本high/low缺值時用「highs[i]||closes[i]」補成收盤價，等於偽造一根
-    // 「開高低收四個價格都一樣」的假K線，混進KD這類依賴真實高低點範圍的
-    // 指標計算(kdVal用窗口內的最高高點/最低低點算rsv)，會稀釋或扭曲真正
-    // 的高低點統計。改成high/low缺一個就整天剔除，不拿收盤價冒充，缺資料
-    // 時間接影響的是「少幾個資料點」，不是「資料形狀錯誤」。
+    // high/low缺值時整天剔除，不拿收盤價冒充(會污染KD等依賴真實高低點的指標)。
     const idx=ts.map((_,i)=>i).filter(i=>{
       if(closes[i]==null || closes[i]<=0) return false;
       if(highs[i]==null || lows[i]==null) return false;
@@ -27153,16 +27138,8 @@ async function go(){
 
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
-    // TWSE/TPEX的本益比(pe)/殖利率(divYield)是交易所用「當天收盤價」算出來的
-    // 比率，跟查詢當下的即時股價(price)不是同一個時間點——盤中查詢時price會
-    // 一直跳動，但pe/divYield是上一個已公布交易日收盤後才算出來、整天不變的
-    // 數字。原本直接用price反推EPS(price/pe)跟股利(price*divYield/100)，
-    // 等於拿兩個不同時間點的數字混算，EPS/股利會隨盤中股價起伏，但實際
-    // 財報EPS跟已公告股利不會因為股價漲跌而改變。改用K線最後一筆收盤價
-    // (eodRefPrice，跟交易所算pe/divYield當天用的基準價更接近)，不是用
-    // 不斷跳動的即時報價。這是局部緩解，不是完整修正——真正正確的做法
-    // 是直接讀財報公告的EPS/股利金額，不要反推；latestFinancial.eps有
-    // 真實財報EPS時，下面會改成優先採用那個數字。
+    // TWSE/TPEX的pe/divYield是用前一交易日收盤價算的，跟即時price不同時點，
+    // 反推EPS/股利時改用K線最後一筆收盤價(eodRefPrice)，不要用跳動的即時報價。
     const eodRefPrice = AP.length ? AP[AP.length-1] : price;
     let m = {
       '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
@@ -27336,9 +27313,7 @@ async function go(){
     const kdv=AH.length>=9?kdVal(AH,AL,AP):null;
     const bl=bollVal(AP,20);
     const tech = {
-      // 缺資料時保留null，不要假裝成中性值50——mkVerdict/calcCompositeScore
-      // 都要能分辨「真的是中性」跟「根本沒有這項資料」，不然會把資料不足
-      // 誤判成有訊號(詳見mkVerdict內的finite檢查)
+      // 缺資料時保留null，不要假裝成中性值50(會被誤判成有訊號)
       rsi: Number.isFinite(r14) ? r14 : null, ma20:ma20v, ma60:ma60v, ma240:ma240v,
       macdBull: mc?(mc.dif>0&&mc.hist>0):false,
       macdBear: mc?(mc.dif<0&&mc.hist<0):false,
@@ -27347,20 +27322,13 @@ async function go(){
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
 
-    // 若有真實財報EPS，覆蓋掉上面用eodRefPrice/pe反推的近似值——反推EPS
-    // 終究是用股價除以本益比湊出來的數字，真正的財報EPS是公司申報的實際
-    // 盈餘，不會因為股價變動而改變，拿去餵DCF等估值模型才不會把價格波動
-    // 誤當成獲利能力變化。
+    // 有真實財報EPS則覆蓋掉上面反推的近似值(不受股價波動影響)
     if (financialResult && financialResult.length > 0) {
       const sortedForEps = [...financialResult].sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
       const realEpsRow = sortedForEps.find(d => d.eps !== null && d.eps !== undefined && !isNaN(d.eps));
       if (realEpsRow) m.eps = parseFloat(realEpsRow.eps);
 
-      // 財報fcf欄位單位是「億元」(finmind-data-fetcher.py的OKU=1e8換算)，是
-      // 公司總FCF，不是每股數字——DCF模型要的是每股現金流，不能直接拿公司
-      // 總額去跟每股EPS相提並論(差了流通股數的量級，是另一種單位換算錯誤)。
-      // m.marketCap = price * shares(TWSE/TPEX區塊算的)，反推股數
-      // = marketCap / price，才能把總FCF換算成每股FCF，單位才一致。
+      // fcf欄位單位是億元(總公司FCF)，用marketCap/price反推股數換算成每股FCF
       const realFcfRow = sortedForEps.find(d => d.fcf !== null && d.fcf !== undefined && !isNaN(d.fcf));
       if (realFcfRow && m.marketCap && price > 0) {
         const sharesOutstanding = m.marketCap / price;
@@ -28006,11 +27974,7 @@ function escapeHtml(str) {
   }[c]));
 }
 
-// HTML字元轉義(escapeHtml)不等同URL協定驗證——上游資料裡的連結(新聞來源、
-// 風險儀表板/總經指標的sourceUrl等)若直接放進href，escapeHtml擋得住<script>
-// 之類的標籤注入，但擋不住javascript:alert(1)這種合法URL語法的惡意scheme，
-// 瀏覽器一樣會執行。任何從資料(非寫死字串)組出來的href都要先過這層檢查，
-// 不安全就不當連結輸出。
+// escapeHtml不等於URL協定驗證，擋不住javascript:alert(1)這類惡意scheme
 function isSafeUrl(u) {
   return /^https?:\/\//i.test(u || '');
 }
@@ -28299,9 +28263,7 @@ function renderMarketReport(data) {
             ${isSafeUrl(it.crossCheckUrl)?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
           </div>
         </div>`).join('');
-      // 未解析成結構化欄位的原始段落(m.notes)不在這裡渲染——那是私人工作底稿的
-      // 原始文字，不對外發布；fetch-market-data.py那端也已經不把notes寫進
-      // market-data.json/daily-report.json了，這裡只是對應不再讀取。
+      // m.notes(私人工作底稿原文)不對外發布，不在這裡渲染
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 4px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📎 總經指標參考</h3>
@@ -28364,13 +28326,7 @@ function renderMarketReport(data) {
       </div>
     </div>
 
-    <!-- 綜合研判：原本data.synthesis沒有任何自動化腳本在更新，是純人工撰寫
-         的靜態文字，數字會跟大盤總覽/風險儀表板對不起來(審查報告item 04)。
-         已改接generate-synthesis.py，排在fetch-risk-dashboard.py之後跑，
-         讀當輪已更新的daily-report.json本身生成，synthesisMethod標示是
-         gemini歸納還是規則式備援(Gemini失敗時)，synthesisGeneratedAt是
-         生成當下的時間戳，用來跟畫面上其他卡片的資料輪次對齊、讓使用者
-         知道這不是跟上面卡片脫鉤的舊文字。 -->
+    <!-- 綜合研判：由generate-synthesis.py自動生成，跟風險儀表板同一輪資料 -->
     <div style="background:linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);border:1px solid #fca5a5;border-radius:12px;padding:16px;margin-bottom:20px;">
       <h3 style="margin:0 0 4px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
       <div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">${data.synthesisGeneratedAt ? `🤖 ${data.synthesisMethod==='gemini'?'AI自動歸納':'規則式自動產生'}，與上方卡片同一輪資料（${escapeHtml(data.synthesisGeneratedAt)}）` : '⚠️ 尚未自動生成，可能是舊版靜態文字'}</div>

@@ -589,12 +589,8 @@ def fetch_macro_indicators():
 
     # 底稿目前還沒全面改成要求的格式，很多段落原本就含「｜」當一般標點，
     # 單靠「≥4段」判斷太寬鬆會把整段敘述文字誤判成結構化欄位(實測發生過)。
-    # 加嚴：段數限制在4~6段、第4段(公布日)要像日期(含數字)，缺一不可才當
-    # 結構化資料，否則保留原文。長度上限只套用在前4個真正的短欄位(名稱/
-    # 數值/期別/公布日)，不能套用到第5/6個來源URL欄位——官方來源連結(例如
-    # DOL的PDF連結)常常超過40字，原本的all()把URL欄位也一起檢查長度，
-    # 導致每一筆結構化資料都被判定「太長」打回notes，這是structured
-    # 一直是空陣列的真正原因。
+    # 加嚴：段數限制4~6段、第4段(公布日)要像日期才當結構化資料。長度上限
+    # 只套用在前4個短欄位，不能套用到第5/6個URL欄位(常超過40字)。
     structured = []
     notes = []
     for p in paragraphs:
@@ -616,11 +612,7 @@ def fetch_macro_indicators():
         else:
             notes.append(p)
 
-    # notes(未解析成結構化欄位的原始段落)不寫進回傳值——這些是私人工作底稿的
-    # 原始文字，使用者明確要求「網站只引用公開原始來源，不發布這份私人底稿」。
-    # structured欄位each筆都有自己的sourceUrl指向真正的公開一手來源(FRED/DOL等)，
-    # 才是允許公開顯示的內容；notes只印到log供排查，不寫進market-data.json，
-    # 不會流到daily-report.json或網站畫面上。
+    # notes(私人工作底稿原文)不寫進回傳值，只印到log供排查，不對外發布
     result = {
         'docTitle': title,
         'fetchedAt': datetime.utcnow().isoformat() + 'Z',

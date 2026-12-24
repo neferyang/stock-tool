@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成「綜合研判」(daily-report.json 的 synthesis 欄位)。
-
-原本synthesis是純人工撰寫的靜態文字，全repo沒有任何腳本在更新它，導致
-裡面引用的數字(巴菲特指標、新台幣匯率等)跟同一份JSON裡其他每輪排程都
-會更新的卡片(大盤總覽/風險儀表板)對不起來——這支腳本把synthesis也接上
-同一套自動化：排在fetch-risk-dashboard.py之後跑，讀的是這一輪已經更新
-過的daily-report.json本身（不是market-data.json），確保綜合研判引用的
-riskDashboard/markets數字跟畫面上其他卡片是同一個資料快照。
-
-跟generate-news-highlights.py的generate_observations()同一套防呆：
-嚴禁讓Gemini捏造輸入數據沒有的具體數字；Gemini不可用或解析失敗時，改用
-規則式備援(只組合已知的真實數字，不生成新的判斷性文字)。
+生成「綜合研判」(daily-report.json 的 synthesis 欄位)。排在
+fetch-risk-dashboard.py之後跑，讀這一輪已更新的daily-report.json本身，
+確保引用的riskDashboard/markets數字跟畫面上其他卡片同一個資料快照。
+跟generate-news-highlights.py同一套防呆：Gemini不可用或解析失敗時，
+改用規則式備援(只組合已知真實數字，不生成新的判斷性文字)。
 """
 import json
 import os

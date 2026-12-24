@@ -6,13 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-// dividend_yield欄位的單位是百分比(例如2代表2%)，backend.py自己的註解也寫
-// 「# 百分比」，是固定的欄位定義，不是會變動、需要用output結果去反推猜單位
-// 的東西。原本的寫法是「算出price*div_yield/100後，看這個結果是否>1來決定
-// 要不要採用這個除以100的版本」——用輸出結果去反推輸入單位，邏輯本身是
-// 倒果為因：殖利率2%、股價30元的正常案例，price*div_yield/100=0.6，
-// 0.6>1為false，反而會跳去用沒除以100的版本(得到60元，應該是0.6元)。
-// 改成固定公式，不再猜測。
+// dividend_yield固定是百分比單位(backend.py註解「# 百分比」)，不用猜測單位
 function calcDividend(price, divYieldPercent) {
   if (!price || !divYieldPercent) return null;
   return price * divYieldPercent / 100;

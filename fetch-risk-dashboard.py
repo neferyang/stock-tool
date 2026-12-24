@@ -610,10 +610,7 @@ def main():
         for ind in layer["indicators"]:
             if ind.get("status") in counts:
                 counts[ind["status"]] += 1
-    # 「正常觀察」原本只看紅/橙燈數量夠不夠，沒有檢查「有沒有足夠的可判讀
-    # 指標」——如果大部分或全部指標都是灰點(資料不足/口徑不符)，紅橙燈自然
-    # 會是0，就會落入else分支判成「正常觀察」，等於拿資料不足冒充低風險。
-    # 加一個最低判讀覆蓋率門檻(至少一半)，不足就不給正常/警戒這種實質評等。
+    # 加最低判讀覆蓋率門檻(至少一半)，避免全灰點(資料不足)被誤判成「正常觀察」
     min_readable = max(1, total_count // 2)
     if ok_count < min_readable:
         rating = "資料不足，無法研判"
@@ -632,11 +629,8 @@ def main():
     if stale_names:
         summary_note += f"本輪抓取失敗、沿用前值：{'、'.join(stale_names)}。"
 
-    # .astimezone()不帶參數會轉成「執行這支程式的機器」的本地時區，GitHub
-    # Actions runner的本地時區是UTC，不是台北——這個欄位叫asOfTaipei卻實際
-    # 顯示UTC時間，跟daily-report.json裡其他地方的ISO時間(UTC)對不起來，
-    # 使用者看畫面會以為是台北時間，實際差了8小時。台灣不實施日光節約，
-    # 直接用固定UTC+8，不需要pytz這種時區資料庫。
+    # .astimezone()不帶參數會轉成執行機器的本地時區(GH Actions runner是UTC非台北)
+    # 台灣不實施日光節約，直接用固定UTC+8
     tz_taipei_now = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8)))
     report["riskDashboard"] = {
         "title": "📡 市場風險指標儀表板",

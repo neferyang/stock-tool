@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-排程的最後一道整體驗收：daily-report.json 是由fetch-market-data.py→
-generate-market-analysis.py→generate-news-highlights.py→update-daily-report.js→
-fetch-risk-dashboard.py五個步驟接力寫出來的。任何一步如果吞掉例外、沒有
-exit非0，就會讓一份結構不完整或品質異常下滑的JSON被後面的push步驟原封
-不動地發布到正式站——各步驟之間沒有「這份檔案整體夠不夠格發布」的把關。
-
-這支腳本在push之前跑，只做結構/基本健全度檢查，不是驗證每個數字的
-正確性(那是各builder自己的職責)。檢查不過，exit非0讓workflow在push
-步驟前就停下來，保留repo裡原本已commit的版本，不會把半成品發布出去。
+發布前整體驗收：daily-report.json由多個步驟接力寫出來，任何一步沒exit
+非0就可能讓半成品流到正式站。這支腳本在push之前跑結構/健全度檢查，
+失敗就exit非0讓workflow在push前停下，保留repo原本已commit的版本。
 """
 import json
 import sys

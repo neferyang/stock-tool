@@ -26,9 +26,7 @@ export default async function handler(req, res) {
       'finnhub.io'
     ];
 
-    // 只允許http(s)，且驗證過的urlObj要實際拿去fetch，不能驗證一個字串
-    // 卻拿另一個去打——原本驗證urlObj.hostname後，fetch()卻用原始的url
-    // (未解碼)，驗證跟實際請求的字串可能不一致，是一種parse confusion。
+    // 驗證跟實際fetch要用同一個urlObj，不能驗證解碼後的字串卻拿原始字串去打
     let urlObj;
     try {
       urlObj = new URL(decodeURIComponent(url));
@@ -43,9 +41,7 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: '不允許的域名' });
     }
 
-    // 轉發請求到目標 API。redirect:'error'：上游若回3xx導到白名單外的網域，
-    // fetch預設會自動跟隨重導向、繞過上面的hostname檢查(SSRF的常見手法)，
-    // 改成遇到重導向直接視為錯誤，不自動跟隨。
+    // redirect:'error'：避免上游3xx重導向到白名單外網域繞過hostname檢查(SSRF)
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
 

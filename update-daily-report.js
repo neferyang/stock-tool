@@ -312,11 +312,8 @@ async function main() {
   const marketIndices = indices || {};
   const djiData = findIndexData(marketIndices, ['道瓊', 'DJI']);
   if (djiData && djiData.date) {
-    // 美股實際交易日：如 "06/20" → 構造完整日期。djiData.date只有月/日沒有
-    // 年份，原本固定用「現在的年份」組日期，跨年時會算錯：例如現在是
-    // 2027/01/01，抓到的美股交易日是去年末的"12/31"，用當年年份(2027)
-    // 組出來變成「2027/12/31」，變成未來一年的日期。美股交易日理論上
-    // 不會晚於現在，用這個當防呆：組出來的日期比現在晚就代表年份該減1。
+    // djiData.date只有月/日沒年份，跨年時(如1月查到去年12月)用當年年份會
+    // 組出未來日期；組出來比現在晚超過1天就代表年份該減1。
     const [month, day] = djiData.date.split('/');
     let candidate = new Date(twhTime.getFullYear(), parseInt(month) - 1, parseInt(day));
     if (candidate.getTime() > twhTime.getTime() + 24 * 60 * 60 * 1000) {
