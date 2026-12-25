@@ -14,6 +14,7 @@ import pytz
 import sys
 import time
 import re
+from public_macro import parse_public_rows
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -570,55 +571,23 @@ def fetch_macro_indicators():
         r.raise_for_status()
         doc = r.json()
     except Exception as e:
-        print(f'[WARN] 經濟指標底稿: 讀取失敗（{e}）')
+        print('[WARN] 經濟指標底稿: 讀取失敗（不輸出內部例外內容）')
         return None
 
-    title = doc.get('title', '')
-    body_content = doc.get('body', {}).get('content', [])
-    paragraphs = []
-    for el in body_content:
-        para = el.get('paragraph')
+    paragraphs=[]
+    for el in doc.get('body', {}).get('content', []):
+        para=el.get('paragraph')
         if not para:
             continue
-        text = ''.join(
-            run.get('textRun', {}).get('content', '')
-            for run in para.get('elements', [])
-        ).strip()
+        text=''.join(run.get('textRun', {}).get('content','') for run in para.get('elements', [])).strip()
         if text:
             paragraphs.append(text)
 
-    # 底稿目前還沒全面改成要求的格式，很多段落原本就含「｜」當一般標點，
-    # 單靠「≥4段」判斷太寬鬆會把整段敘述文字誤判成結構化欄位(實測發生過)。
-    # 加嚴：段數限制在4~6段、每段長度上限40字(真正的欄位值都很短)、
-    # 第4段(公布日)要像日期(含數字)，缺一不可才當結構化資料，否則保留原文。
-    structured = []
-    notes = []
-    for p in paragraphs:
-        parts = [x.strip() for x in re.split(r'[｜|]', p) if x.strip() != '']
-        looks_structured = (
-            4 <= len(parts) <= 6
-            and all(len(part) <= 40 for part in parts)
-            and re.search(r'\d', parts[3])
-        )
-        if looks_structured:
-            structured.append({
-                'name': parts[0],
-                'value': parts[1],
-                'period': parts[2],
-                'publishedDate': parts[3],
-                'sourceUrl': parts[4] if len(parts) > 4 else None,
-                'crossCheckUrl': parts[5] if len(parts) > 5 else None,
-            })
-        else:
-            notes.append(p)
-
-    result = {
-        'docTitle': title,
-        'fetchedAt': datetime.utcnow().isoformat() + 'Z',
-        'structured': structured,
-        'notes': notes,
-    }
-    print(f'[OK] 經濟指標底稿: 結構化{len(structured)}筆，備註{len(notes)}段')
+    # This is a private working document. Only explicit, allowlisted structured rows
+    # may enter the public report; never carry forward its title, prose, or unknown fields.
+    structured = parse_public_rows(paragraphs)
+    result = {'fetchedAt': datetime.utcnow().isoformat() + 'Z', 'structured': structured}
+    print(f'[OK] 經濟指標: 公開結構化{len(structured)}筆，其餘不輸出')
     return result
 
 

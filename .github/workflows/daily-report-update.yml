@@ -63,7 +63,11 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python fetch-risk-dashboard.py
 
+      - name: Validate public macro fields (never publish private notes)
+        run: python -c "import json; from public_macro import valid_public_macro; ok=valid_public_macro(json.load(open('daily-report.json', encoding='utf-8')).get('macroIndicators')); raise SystemExit(0 if ok else 'Public macro schema rejected; report not published')"
+
       - name: Push via GitHub API
+        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
