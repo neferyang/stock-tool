@@ -144,7 +144,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .jump-nav-wrap.at-end::after{display:none}
 .sec,.sec-collapse{scroll-margin-top:16px}
 .vd.buy{border-color:var(--red);background:#fff1f2}
-.vd.hold{border-color:var(--yel);background:#fffbeb}
+.vd.hold,.vd.insufficient{border-color:var(--yel);background:#fffbeb}
 .health-card{border-radius:8px;padding:16px}
 .cs-card{border-radius:8px;padding:16px}
 .cs-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -1993,6 +1993,14 @@ function calcPriceTargets(price, m, tech, indKey) {
 
 // ── 綜合建議 ─────────────────────────────────────────────────────────────────
 function mkVerdict(price, vals, tech, indKey, indObj, m) {
+  // Missing or invalid price/valuation must never be inferred as an actionable direction.
+  // Preserve existing thresholds for valid models and finite technical indicators.
+  if (typeof price === 'string' && /^\d+(?:\.\d+)?$/.test(price.trim())) price=Number(price);
+  vals = Array.isArray(vals) ? vals.filter(v => v && typeof v.b === 'string' &&
+    Number.isFinite(v.score) && /^\d+(?:\.\d+)?x?$/.test(String(v.t)) && parseFloat(v.t) > 0 &&
+    !v.b.includes('資料不足')) : [];
+  tech = tech || {};
+  m = m || {};
   let bull=0, bear=0;
   // 產業分類已經有信心度(ⓘ)揭露，但真正攸關決策的買賣verdict本身卻沒有對應的
   // 「幾個模型同意」量化資訊——分開記錄估值模型與技術面訊號各自的多空計數，
@@ -2001,9 +2009,15 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   const valBearModels = vals.filter(v=>v.b.includes('偏高'));
   vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高'))bear++; });
   let techBull=0, techBear=0;
-  if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
-  if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
-  if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  if (Number.isFinite(tech.rsi) && tech.rsi >= 0 && tech.rsi <= 100) {
+    if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
+  }
+  if (Number.isFinite(tech.macdHist)) {
+    if(tech.macdBull === true){bull++;techBull++;} if(tech.macdBear === true){bear++;techBear++;}
+  }
+  if (Number.isFinite(tech.kd) && tech.kd >= 0 && tech.kd <= 100) {
+    if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  }
   const agreementNote = vals.length
     ? `<strong>估值模型：${vals.length}個中${valBullModels.length}個偏低、${valBearModels.length}個偏高${techBull+techBear>0?`｜技術面：${techBull}個偏多訊號、${techBear}個偏空訊號`:''}</strong><br>`
     : '';
@@ -2028,11 +2042,18 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   // 決策邏輯考慮公告因素
   const newsAdjustment = (m.majorNewsCount > 0) ? ' (🔴有重大訊息，建議謹慎)' : '';
 
-  if(bull>=2&&bull>bear) {
-    const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值，技術面亦出現超賣或反彈訊號。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+  if (!Number.isFinite(price) || price <= 0 || vals.length === 0) {
+    return {t:'insufficient',ti:'⚪ 估值資料不足，暫不判定',
+      bo:'缺少有效現價或基本面估值資料；技術訊號僅供觀察，不構成買賣或持有建議。'+newsAdjustment+newsSummary+majorNewsWarning};
   }
-  if(bear>=2&&bear>bull) {
+
+  if(bull>=2&&bull>bear&&valBullModels.length>0) {
+    const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
+    const estimateText = valBullModels.length>=2 ? '多個估值模型顯示估值偏低' : '一項估值模型顯示估值偏低';
+    const techText = techBull>0 ? '，技術面亦出現超賣或反彈訊號' : '';
+    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}${estimateText}${techText}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+  }
+  if(bear>=2&&bear>bull&&valBearModels.length>0) {
     // 列出實際觸發「偏高」的估值模型及其目標價，取代籠統的「多個估值模型顯示」，
     // 讓判斷有具體依據可查（哪個模型、合理價多少），而不是空泛結論。
     const bearModels = vals.filter(v=>v.b.includes('偏高'));
@@ -2044,7 +2065,12 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
     const highGapNote = highGap !== null
       ? (highGap < 3 ? `現價已貼近52週高點（相差${f(highGap,1)}%），追高風險高。` : `現價距52週高點尚有${f(highGap,1)}%空間，留意追高風險。`)
       : '';
-    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}技術面亦有超買跡象，持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
+    const techText = techBear>0 ? '技術面亦有超買跡象，' : '';
+    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}${techText}持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
+  }
+  if ((bull>=2&&bull>bear&&valBullModels.length===0)||(bear>=2&&bear>bull&&valBearModels.length===0)) {
+    return {t:'insufficient',ti:'⚪ 技術訊號缺估值佐證，暫不判定',
+      bo:agreementNote+'技術面方向未獲同向估值資料佐證，不提供買賣或持有建議。'+newsAdjustment+newsSummary+majorNewsWarning};
   }
   return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
