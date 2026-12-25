@@ -8,6 +8,9 @@ from public_macro import parse_public_rows, valid_public_macro
 STAMP=datetime.now(timezone.utc).isoformat()
 SAFE='VIX｜19.2｜2026-12-24｜2026-12-24｜https://fred.stlouisfed.org/series/VIXCLS'
 class TestPublicMacro(unittest.TestCase):
+ def test_current_public_report_schema(self):
+    report=json.loads((ROOT/'daily-report.json').read_text(encoding='utf-8'))
+    self.assertTrue(valid_public_macro(report.get('macroIndicators')))
  def test_valid(self):
     self.assertTrue(valid_public_macro({'fetchedAt':STAMP,'structured':parse_public_rows([SAFE])}))
     self.assertEqual(len(parse_public_rows([SAFE])),1)
