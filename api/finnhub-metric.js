@@ -1,5 +1,6 @@
 // Server-side only. Best-effort bounded per-instance rate limit and cache:
 // no external cache service or new paid API; cross-instance limiting is NOT guaranteed.
+const PAGES_ORIGIN = 'https://neferyang.github.io';
 const TTL_MS = 5 * 60 * 1000;
 const LIMIT = 20; // deliberately conservative; shared across symbols per warm instance
 const WINDOW_MS = 60 * 1000;
@@ -17,8 +18,20 @@ function prune(now) {
 export default async function handler(req,res) {
   res.setHeader('Content-Type','application/json; charset=utf-8');
   res.setHeader('Cache-Control','no-store');
+  // Cross-origin browsers may read public metrics only from this project's Pages site.
+  // This is CORS, not authentication; non-browser traffic still needs provider quota limits.
+  res.setHeader('Vary','Origin');
+  const origin = req.headers?.origin;
+  const ownOrigin = req.headers?.host ? `https://${req.headers.host}` : null;
+  const allowedOrigin = origin === PAGES_ORIGIN || (origin && origin === ownOrigin);
+  if (origin && !allowedOrigin) return res.status(403).json({error:'不允許的來源'});
+  if (allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin',origin);
+    res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');
+  }
+  if (req.method === 'OPTIONS' && allowedOrigin) return res.status(204).end();
   if (req.method !== 'GET') {
-    res.setHeader('Allow','GET');
+    res.setHeader('Allow','GET, OPTIONS');
     return res.status(405).json({error:'僅支援 GET'});
   }
   const raw = req.query?.symbol;
@@ -57,6 +70,7 @@ export default async function handler(req,res) {
         for(const key of ['peTTM','pb','pbAnnual','roeTTM','epsTTM','currentDividendYieldTTM','dividendPerShareTTM']){
           if(Number.isFinite(data.metric[key])) metric[key]=data.metric[key];
         }
+        if (!Object.keys(metric).length) return {status:502};
         const result={metric};prune(Date.now());
         cache.set(symbol,{data:result,expires:Date.now()+TTL_MS});
         return {status:200,data:result};

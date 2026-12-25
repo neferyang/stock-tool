@@ -1145,16 +1145,31 @@ async function fugleCandlesFetch(code) {
 // ════════════════════════════════════════════════════════
 // Finnhub API：美股基本面數據（P/E、EPS、ROE 等）
 // ════════════════════════════════════════════════════════
+// The verified production Vercel origin must be configured before publishing to Pages.
+const FINNHUB_PAGES_PROXY_ORIGIN = null;
+function resolveFinnhubMetricUrl(symbol, currentOrigin, proxyOrigin=FINNHUB_PAGES_PROXY_ORIGIN) {
+  const path = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
+  if (currentOrigin !== 'https://neferyang.github.io') return path;
+  if (!proxyOrigin) return null; // no misleading relative /api 404 on GitHub Pages
+  try {
+    const target = new URL(proxyOrigin);
+    if (target.protocol !== 'https:' || !target.hostname.endsWith('.vercel.app') ||
+        target.origin !== proxyOrigin || target.username || target.password) return null;
+    return target.origin + path;
+  } catch { return null; }
+}
 async function finnhubFetch(symbol) {
   if (!symbol) return null;
 
   console.log('[finnhubFetch] Optimized: Only fetching Metric for', symbol);
 
   try {
-    // 優化：只取 Metric（Quote 和 Profile 由 yfSummary 提供）
-    // 金鑰留在Vercel環境變數，不進前端原始碼；github.io靜態站版本沒有
-    // 這支/api路由會404，跟其他/api/*一樣只有Vercel部署能用。
-    const metricUrl = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
+    // 金鑰只由 Vercel 服務端提供，不在前端；Pages 使用已核實的正式代理 origin。
+    const metricUrl = resolveFinnhubMetricUrl(symbol, window.location.origin);
+    if (!metricUrl) {
+      console.warn('[finnhubFetch] Pages proxy origin unavailable; use remaining valuation sources');
+      return null;
+    }
 
     const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000)}).catch(e => {
       console.warn('[finnhubFetch] Metric fetch timeout/error:', e.message);
@@ -1169,12 +1184,12 @@ async function finnhubFetch(symbol) {
     if (metric && metric.metric) {
       const m = metric.metric;
       valuation = {
-        pe: m.peTTM || null,           // P/E Ratio TTM
-        pb: m.pb || m.pbAnnual || null, // P/B Ratio
-        roe: m.roeTTM || null,         // ROE TTM（已是百分比，無需轉換）
-        eps: m.epsTTM || null,          // EPS TTM
-        dividend: m.currentDividendYieldTTM || null, // Dividend Yield TTM
-        divPerShare: m.dividendPerShareTTM || null  // DPS TTM
+        pe: m.peTTM ?? null,           // P/E Ratio TTM
+        pb: m.pb ?? m.pbAnnual ?? null, // P/B Ratio
+        roe: m.roeTTM ?? null,         // ROE TTM（已是百分比，無需轉換）
+        eps: m.epsTTM ?? null,          // EPS TTM
+        dividend: m.currentDividendYieldTTM ?? null, // Dividend Yield TTM
+        divPerShare: m.dividendPerShareTTM ?? null  // DPS TTM
       };
       console.log('[finnhubFetch] ✅ Got Finnhub Metric data for', symbol);
       return {valuation: valuation};
