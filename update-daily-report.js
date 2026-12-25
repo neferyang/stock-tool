@@ -348,11 +348,12 @@ async function main() {
   const prevOverview = reportData.marketOverview;
   reportData.marketOverview = buildMarketOverview(indices, overviewRaw, prevOverview);
 
-  // 經濟指標底稿：人工維護的Google Doc，讀取失敗(憑證/分享權限/API未啟用)
-  // 保留前一輪的有效值，不要整個消失。
-  const macroRaw = loadMacroIndicators();
-  reportData.macroIndicators = macroRaw || reportData.macroIndicators || null;
-  console.log(`✅ 經濟指標底稿: ${reportData.macroIndicators ? (reportData.macroIndicators.structured||[]).length + '筆結構化資料' : '無資料'}`);
+  // No private-document fallback. Only the strict parser's structured rows enter this public artifact.
+  const publicMacro = loadMacroIndicators();
+  reportData.macroIndicators = publicMacro && Array.isArray(publicMacro.structured) ? {
+    fetchedAt: publicMacro.fetchedAt,
+    structured: publicMacro.structured.map(r => ({name:r.name,value:r.value,period:r.period,publishedDate:r.publishedDate,sourceUrl:r.sourceUrl})),
+  } : null;
   console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 
   // 台股焦點個股（Fugle 即時報價，沒資料就保留原值不覆蓋）

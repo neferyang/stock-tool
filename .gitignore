@@ -149,3 +149,8 @@
 !manifest.json
 # 頁面 header 小圖示
 !header-icon.png
+
+# Public-only macro data schema and offline tests
+!public_macro.py
+!tests/
+!tests/test-macro-publication.py
