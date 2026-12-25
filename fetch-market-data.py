@@ -14,6 +14,7 @@ import pytz
 import sys
 import time
 import re
+from public_macro import parse_public_rows
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -58,6 +59,7 @@ INDICES = {
 # 若不過濾會把盤中報價誤植為「收盤數字」寫進早報，導致同一天內每次早報數字
 # 都不同、且跟使用者當下看到的即時報價對不上（美股/黃金收盤後才抓，天然不受影響）。
 MARKET_CLOSE = {
+    '^DJI': (16, 30), '^GSPC': (16, 30), '^IXIC': (16, 30), '^SOX': (16, 30),
     '^N225':  (15, 30),
     '^KS11':  (16, 0),
     '^BSESN': (16, 0),
@@ -105,6 +107,7 @@ def fetch_taiex_fugle():
         'changePct': round(change_pct, 2),
         'arrow': arrow,
         'date': date_str,
+        'tradeDate': date if len(date) == 10 else None,
         'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
     }
     print(f'[OK] 台灣加權指數: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
@@ -181,6 +184,7 @@ def fetch_taiex():
         # 民國年日期 1150714 -> 07/14
         roc = latest['Date']
         date_str = f'{roc[3:5]}/{roc[5:7]}'
+        trade_date = f'{int(roc[:3])+1911:04d}-{roc[3:5]}-{roc[5:7]}'
 
         result = {
             'name': '台灣加權指數',
@@ -190,6 +194,7 @@ def fetch_taiex():
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': trade_date,
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
         print(f'[OK] 台灣加權指數: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [TWSE官方]')
@@ -343,6 +348,7 @@ def fetch_tpex_index():
         'changePct': round(change_pct, 2),
         'arrow': arrow,
         'date': date_str,
+        'tradeDate': date if len(date) == 10 else None,
         'displayStr': f'{close:,.2f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
     }
     print(f'[OK] 櫃買指數: {close:,.2f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
@@ -570,55 +576,23 @@ def fetch_macro_indicators():
         r.raise_for_status()
         doc = r.json()
     except Exception as e:
-        print(f'[WARN] 經濟指標底稿: 讀取失敗（{e}）')
+        print('[WARN] 經濟指標底稿: 讀取失敗（不輸出內部例外內容）')
         return None
 
-    title = doc.get('title', '')
-    body_content = doc.get('body', {}).get('content', [])
-    paragraphs = []
-    for el in body_content:
-        para = el.get('paragraph')
+    paragraphs=[]
+    for el in doc.get('body', {}).get('content', []):
+        para=el.get('paragraph')
         if not para:
             continue
-        text = ''.join(
-            run.get('textRun', {}).get('content', '')
-            for run in para.get('elements', [])
-        ).strip()
+        text=''.join(run.get('textRun', {}).get('content','') for run in para.get('elements', [])).strip()
         if text:
             paragraphs.append(text)
 
-    # 底稿目前還沒全面改成要求的格式，很多段落原本就含「｜」當一般標點，
-    # 單靠「≥4段」判斷太寬鬆會把整段敘述文字誤判成結構化欄位(實測發生過)。
-    # 加嚴：段數限制在4~6段、每段長度上限40字(真正的欄位值都很短)、
-    # 第4段(公布日)要像日期(含數字)，缺一不可才當結構化資料，否則保留原文。
-    structured = []
-    notes = []
-    for p in paragraphs:
-        parts = [x.strip() for x in re.split(r'[｜|]', p) if x.strip() != '']
-        looks_structured = (
-            4 <= len(parts) <= 6
-            and all(len(part) <= 40 for part in parts)
-            and re.search(r'\d', parts[3])
-        )
-        if looks_structured:
-            structured.append({
-                'name': parts[0],
-                'value': parts[1],
-                'period': parts[2],
-                'publishedDate': parts[3],
-                'sourceUrl': parts[4] if len(parts) > 4 else None,
-                'crossCheckUrl': parts[5] if len(parts) > 5 else None,
-            })
-        else:
-            notes.append(p)
-
-    result = {
-        'docTitle': title,
-        'fetchedAt': datetime.utcnow().isoformat() + 'Z',
-        'structured': structured,
-        'notes': notes,
-    }
-    print(f'[OK] 經濟指標底稿: 結構化{len(structured)}筆，備註{len(notes)}段')
+    # This is a private working document. Only explicit, allowlisted structured rows
+    # may enter the public report; never carry forward its title, prose, or unknown fields.
+    structured = parse_public_rows(paragraphs)
+    result = {'fetchedAt': datetime.utcnow().isoformat() + 'Z', 'structured': structured}
+    print(f'[OK] 經濟指標: 公開結構化{len(structured)}筆，其餘不輸出')
     return result
 
 
@@ -856,7 +830,7 @@ def fetch_vnindex():
         arrow = '▲' if change >= 0 else '▼'
 
         local_tz = pytz.timezone('Asia/Ho_Chi_Minh')
-        date_str = datetime.now(pytz.UTC).astimezone(local_tz).strftime('%m/%d')
+        date_str = '快照日期未核'
 
         result = {
             'name': '越南 VN-Index',
@@ -866,6 +840,8 @@ def fetch_vnindex():
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': None,
+            'dateKind': 'unverified_snapshot',
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
         print(f'[OK] 越南 VN-Index: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [快照，非日線]')
@@ -957,6 +933,7 @@ def fetch_index(symbol, info):
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': to_local_date(hist.index[-1]).isoformat(),
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
 

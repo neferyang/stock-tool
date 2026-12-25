@@ -145,6 +145,7 @@ h1{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .sec,.sec-collapse{scroll-margin-top:16px}
 .vd.buy{border-color:var(--red);background:#fff1f2}
 .vd.hold{border-color:var(--yel);background:#fffbeb}
+.vd.insufficient{border-color:var(--muted);background:#f3f4f6}
 .health-card{border-radius:8px;padding:16px}
 .cs-card{border-radius:8px;padding:16px}
 .cs-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -1148,12 +1149,13 @@ async function fugleCandlesFetch(code) {
 async function finnhubFetch(symbol) {
   if (!symbol) return null;
 
-  const FINNHUB_KEY = 'd8f8m4hr01qub7kgc2j0d8f8m4hr01qub7kgc2jg';
   console.log('[finnhubFetch] Optimized: Only fetching Metric for', symbol);
 
   try {
     // 優化：只取 Metric（Quote 和 Profile 由 yfSummary 提供）
-    const metricUrl = `https://finnhub.io/api/v1/stock/metric?symbol=${symbol}&metric=all&token=${FINNHUB_KEY}`;
+    // 金鑰留在Vercel環境變數，不進前端原始碼；github.io靜態站版本沒有
+    // 這支/api路由會404，跟其他/api/*一樣只有Vercel部署能用。
+    const metricUrl = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
 
     const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000)}).catch(e => {
       console.warn('[finnhubFetch] Metric fetch timeout/error:', e.message);
@@ -1864,7 +1866,7 @@ function tgtScore(tgt, price){ if(!tgt||tgt<=0||!price) return 50; const r=price
 
 function calcVals(price, m, indKey, indObj) {
   const pe = m.pe, pb = m.pb, div = m.div, divYield = m.divYield;
-  const eps = m.eps, roe = m.roe, beta = m.beta;
+  const eps = m.eps, roe = m.roe, beta = m.beta, fcfPerShare = m.fcfPerShare;
   const res = [];
 
   // 從產業資料庫取得估值參數
@@ -1901,17 +1903,23 @@ function calcVals(price, m, indKey, indObj) {
     res.push({m:`殖利率合理價（防線${f(yFloor*100,1)}%）`, d:`現金股利 ${f(div)} ÷ ${f(yFloor*100,1)}%（機構被動買盤支撐價）`, t:f(tgt), b:bdg(f(tgt),price), score:tgtScore(tgt,price)});
   }
 
-  // ── 4. DCF 簡化 ───────────────────────────────────────────
-  if (eps && eps > 0) {
+  // ── 4. DCF ───────────────────────────────────────────────
+  // 有真實每股FCF(fcfPerShare)優先用，沒有才退回EPS概估(EPS≠真實現金流)。
+  const hasFcf = fcfPerShare && fcfPerShare > 0;
+  if (hasFcf || (eps && eps > 0)) {
     const wacc = beta ? Math.min(Math.max(0.05+beta*0.045,0.07),0.14) : 0.09;
     // 根據產業調整成長率
     const gHigh = indKey.includes('software') || indKey.includes('cloud') ? 0.15 :
                   indKey.includes('biotech') || indKey.includes('medical') ? 0.12 :
                   indKey.includes('cycle') || indKey.includes('steel') ? 0.05 : 0.08;
-    let dcf=0, cf=eps;
+    let dcf=0, cf=hasFcf?fcfPerShare:eps;
     for(let i=1;i<=5;i++){cf*=(1+gHigh);dcf+=cf/Math.pow(1+wacc,i);}
     const tv=(cf*1.03)/(wacc-0.03); dcf+=tv/Math.pow(1+wacc,5);
-    res.push({m:'DCF 簡化估值', d:`WACC=${f(wacc*100,1)}%，EPS=${f(eps)}，成長${f(gHigh*100,0)}%×5年後終值`, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
+    const label = hasFcf ? 'DCF估值（每股FCF）' : 'DCF簡化估值（以EPS概估現金流）';
+    const desc = hasFcf
+      ? `WACC=${f(wacc*100,1)}%，每股FCF=${f(fcfPerShare)}（財報FCF÷流通股數），成長${f(gHigh*100,0)}%×5年後終值`
+      : `WACC=${f(wacc*100,1)}%，EPS=${f(eps)}（無財報FCF資料，以EPS概估現金流，非真實FCF），成長${f(gHigh*100,0)}%×5年後終值`;
+    res.push({m:label, d:desc, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
   }
 
   // ── 5. RIM（金融業）─────────────────────────────────────
@@ -1993,17 +2001,37 @@ function calcPriceTargets(price, m, tech, indKey) {
 
 // ── 綜合建議 ─────────────────────────────────────────────────────────────────
 function mkVerdict(price, vals, tech, indKey, indObj, m) {
+  // A missing/invalid price or no usable valuation evidence cannot generate a directional trade verdict.
+  vals = Array.isArray(vals) ? vals.filter(v => v && typeof v.b === 'string' &&
+    Number.isFinite(v.score) && Number.isFinite(parseFloat(v.t)) && parseFloat(v.t) > 0 &&
+    !v.b.includes('資料不足')) : [];
+  if (!Number.isFinite(price) || price <= 0 || vals.length === 0) {
+    return {t:'insufficient',ti:'⚪ 估值資料不足，暫不判定',
+      bo:'缺少有效現價或基本面估值，技術訊號僅供觀察，不構成買進、賣出或持有建議。'};
+  }
   let bull=0, bear=0;
   // 產業分類已經有信心度(ⓘ)揭露，但真正攸關決策的買賣verdict本身卻沒有對應的
   // 「幾個模型同意」量化資訊——分開記錄估值模型與技術面訊號各自的多空計數，
   // 之後直接寫進verdict內文，不要只给一句籠統的「多個模型顯示」。
   const valBullModels = vals.filter(v=>v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'));
-  const valBearModels = vals.filter(v=>v.b.includes('偏高'));
-  vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高'))bear++; });
+  const valBearModels = vals.filter(v=>v.b.includes('偏高')||v.b.includes('偏貴'));
+  vals.forEach(v=>{ if(v.b.includes('低估')||v.b.includes('偏低')||v.b.includes('合理偏低')||v.b.includes('PEG<1'))bull++; if(v.b.includes('偏高')||v.b.includes('偏貴'))bear++; });
   let techBull=0, techBear=0;
-  if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
-  if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
-  if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  // techCoverage：實際拿到資料的技術指標數(非「是否觸發訊號」)。
+  // null<35等比較會把null當0處理，一律先用Number.isFinite檢查才判斷門檻。
+  let techCoverage = 0;
+  if (Number.isFinite(tech.rsi)) {
+    techCoverage++;
+    if(tech.rsi<35){bull++;techBull++;} if(tech.rsi>70){bear++;techBear++;}
+  }
+  if (Number.isFinite(tech.macdHist)) {
+    techCoverage++;
+    if(tech.macdBull){bull++;techBull++;} if(tech.macdBear){bear++;techBear++;}
+  }
+  if (Number.isFinite(tech.kd)) {
+    techCoverage++;
+    if(tech.kd<25){bull++;techBull++;} if(tech.kd>80){bear++;techBear++;}
+  }
   const agreementNote = vals.length
     ? `<strong>估值模型：${vals.length}個中${valBullModels.length}個偏低、${valBearModels.length}個偏高${techBull+techBear>0?`｜技術面：${techBull}個偏多訊號、${techBear}個偏空訊號`:''}</strong><br>`
     : '';
@@ -2028,25 +2056,46 @@ function mkVerdict(price, vals, tech, indKey, indObj, m) {
   // 決策邏輯考慮公告因素
   const newsAdjustment = (m.majorNewsCount > 0) ? ' (🔴有重大訊息，建議謹慎)' : '';
 
-  if(bull>=2&&bull>bear) {
-    const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
-    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}多個估值模型顯示股價低於合理價值，技術面亦出現超賣或反彈訊號。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+  // 估值與技術指標皆無資料時明確回傳「資料不足」，不要落入預設的「持有觀望」。
+  if (vals.length === 0 && techCoverage === 0) {
+    return {
+      t: 'insufficient',
+      ti: '⚪ 資料不足，暫不判定',
+      bo: `目前估值模型與技術指標皆缺乏足夠資料，無法產生買賣建議，請勿依此做決策。${newsSummary}${majorNewsWarning}`
+    };
   }
-  if(bear>=2&&bear>bull) {
+
+  if(bull>=2&&bull>bear&&valBullModels.length>0) {
+    const buyWarn = m.majorNewsCount > 0 ? ' 但請先確認重大訊息內容。' : '';
+    // 原本固定寫「多個估值模型顯示股價低於合理價值」，但bull門檻可以純靠技術
+    // 面湊到2(RSI+KD都觸發)、估值模型一個都沒有，或只有1個估值模型也講「多個」
+    // ——跟實際觸發的valBullModels數量脫鉤，是不實陳述。改成依實際數量組文字。
+    const buyReasons = [];
+    if (valBullModels.length > 0) buyReasons.push(`${valBullModels.length>=2?'多個':'部分'}估值模型顯示股價低於合理價值`);
+    if (techBull > 0) buyReasons.push('技術面出現超賣或反彈訊號');
+    const buyReasonText = buyReasons.join('，') || '多空訊號綜合判斷偏多';
+    return{t:'buy',ti:'🟢 估值偏低，可考慮買進或分批布局'+newsAdjustment,bo:`${agreementNote}${buyReasonText}。適合${indKey==='etf'?'定期定額或逢低加碼':'確認右側方向後分批建倉'}${buyWarn}52週低點 ${lo} 為重要支撐，請設好停損點。${newsSummary}${majorNewsWarning}`};
+  }
+  if(bear>=2&&bear>bull&&valBearModels.length>0) {
     // 列出實際觸發「偏高」的估值模型及其目標價，取代籠統的「多個估值模型顯示」，
     // 讓判斷有具體依據可查（哪個模型、合理價多少），而不是空泛結論。
-    const bearModels = vals.filter(v=>v.b.includes('偏高'));
+    const bearModels = vals.filter(v=>v.b.includes('偏高')||v.b.includes('偏貴'));
     const bearDetail = bearModels.length > 0
       ? `依 ${bearModels.length} 項模型判斷偏高：${bearModels.map(v=>`${v.m}（合理價約${v.t}）`).join('、')}。`
       : '';
+    const techNote = techBear > 0 ? '技術面亦有超買跡象，' : '';
     const hiRaw = m['52hi'];
     const highGap = (hiRaw && hiRaw > 0) ? Math.abs((hiRaw - price) / price * 100) : null;
     const highGapNote = highGap !== null
       ? (highGap < 3 ? `現價已貼近52週高點（相差${f(highGap,1)}%），追高風險高。` : `現價距52週高點尚有${f(highGap,1)}%空間，留意追高風險。`)
       : '';
-    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}技術面亦有超買跡象，持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
+    return{t:'sell',ti:'🔴 估值偏高，建議謹慎或考慮減碼',bo:`${agreementNote}${bearDetail}${techNote}持有者可考慮分批減碼或設停利。52週高點 ${hi} 為強阻力，${highGapNote}${newsSummary}${majorNewsWarning}`};
   }
-  return{t:'hold',ti:'🟡 估值合理，持有觀望'+newsAdjustment,bo:`${agreementNote}目前股價處於合理估值區間，多空訊號混合。建議持有並觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
+  // 原本固定寫「估值合理」/「目前股價處於合理估值區間」，但vals.length可能是0
+  // (沒有任何估值模型跑出結果)，這時候根本沒有估值依據可以稱「合理」，是不實陳述。
+  const holdTitle='🟡 多空訊號未獲估值佐證，觀望';
+  const holdReason='現有模型未提供足夠一致的方向，短線技術訊號不能取代基本面估值';
+  return{t:'hold',ti:holdTitle+newsAdjustment,bo:`${agreementNote}${holdReason}。暫不提供方向性買賣建議，觀察突破方向，關注下次財報及產業動向。參考區間：${lo} ~ ${hi}。${newsSummary}${majorNewsWarning}`};
 }
 
 const FINANCIAL_DB = {
@@ -27054,8 +27103,10 @@ async function go(){
     const closes=q.close||[],highs=q.high||[],lows=q.low||[],vols=q.volume||[];
 
     // 過濾有效數據：價格 > 0，且非重複數據
+    // high/low缺值時整天剔除，不拿收盤價冒充(會污染KD等依賴真實高低點的指標)。
     const idx=ts.map((_,i)=>i).filter(i=>{
       if(closes[i]==null || closes[i]<=0) return false;
+      if(highs[i]==null || lows[i]==null) return false;
       // 若與前一根相同且成交量為 0，視為無效（當日盤中未結束）
       if(i > 0 && closes[i] === closes[i-1] && (!vols[i] || vols[i]===0)) return false;
       return true;
@@ -27063,8 +27114,8 @@ async function go(){
 
     AD=idx.map(i=>{const d=new Date(ts[i]*1000);return`${d.getMonth()+1}/${d.getDate()}`;});
     AP=idx.map(i=>closes[i]);
-    AH=idx.map(i=>highs[i]||closes[i]);
-    AL=idx.map(i=>lows[i]||closes[i]);
+    AH=idx.map(i=>highs[i]);
+    AL=idx.map(i=>lows[i]);
     AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
     AT=idx.map(i=>ts[i]);
@@ -27105,6 +27156,9 @@ async function go(){
 
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
+    // TWSE/TPEX的pe/divYield是用前一交易日收盤價算的，跟即時price不同時點，
+    // 反推EPS/股利時改用K線最後一筆收盤價(eodRefPrice)，不要用跳動的即時報價。
+    const eodRefPrice = AP.length ? AP[AP.length-1] : price;
     let m = {
       '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
       '52lo': calc52lo ?? meta.fiftyTwoWeekLow,
@@ -27121,8 +27175,8 @@ async function go(){
         if (row.PEratio && row.PEratio!=='-') m.pe = parseFloat(row.PEratio);
         if (row.PBratio && row.PBratio!=='-') m.pb = parseFloat(row.PBratio);
         if (row.DividendYield && row.DividendYield!=='-') m.divYield = parseFloat(row.DividendYield);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (row.Name) m.name = row.Name;
         // TWSE 額外財務數據（如果提供）
         if (row.OutstandingShares && !isNaN(row.OutstandingShares)) {
@@ -27153,8 +27207,8 @@ async function go(){
         if (pe && pe!=='-' && pe!=='--') m.pe = parseFloat(pe);
         if (pb && pb!=='-' && pb!=='--') m.pb = parseFloat(pb);
         if (dy && dy!=='-' && dy!=='--') m.divYield = parseFloat(dy);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (nm) m.name = nm;
         // TPEX 額外財務數據
         const shares = row.OutstandingShares || row['流通股數'];
@@ -27277,13 +27331,30 @@ async function go(){
     const kdv=AH.length>=9?kdVal(AH,AL,AP):null;
     const bl=bollVal(AP,20);
     const tech = {
-      rsi: r14??50, ma20:ma20v, ma60:ma60v, ma240:ma240v,
+      // 缺資料時保留null，不要假裝成中性值50(會被誤判成有訊號)
+      rsi: Number.isFinite(r14) ? r14 : null, ma20:ma20v, ma60:ma60v, ma240:ma240v,
       macdBull: mc?(mc.dif>0&&mc.hist>0):false,
       macdBear: mc?(mc.dif<0&&mc.hist<0):false,
       macdHist: mc?mc.hist:null,
-      kd: kdv?kdv.k:50,
+      kd: (kdv && Number.isFinite(kdv.k)) ? kdv.k : null,
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
+
+    // 有真實財報EPS則覆蓋掉上面反推的近似值(不受股價波動影響)
+    if (financialResult && financialResult.length > 0) {
+      const sortedForEps = [...financialResult].sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
+      const realEpsRow = sortedForEps.find(d => d.eps !== null && d.eps !== undefined && !isNaN(d.eps));
+      if (realEpsRow) m.eps = parseFloat(realEpsRow.eps);
+
+      // fcf欄位單位是億元(總公司FCF)，用marketCap/price反推股數換算成每股FCF
+      const realFcfRow = sortedForEps.find(d => d.fcf !== null && d.fcf !== undefined && !isNaN(d.fcf));
+      if (realFcfRow && m.marketCap && price > 0) {
+        const sharesOutstanding = m.marketCap / price;
+        if (sharesOutstanding > 0) {
+          m.fcfPerShare = (parseFloat(realFcfRow.fcf) * 1e8) / sharesOutstanding;
+        }
+      }
+    }
 
     // 估值 & 建議
     const vals = calcVals(price, m, indKey, indObj);
@@ -27921,6 +27992,11 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// escapeHtml不等於URL協定驗證，擋不住javascript:alert(1)這類惡意scheme
+function isSafeUrl(u) {
+  return /^https?:\/\//i.test(u || '');
+}
+
 // 區塊標題強調色、連結色原本寫死hex(#4f46e5紫/#059669綠/#d97706橘/#3b82f6藍/
 // #1d4ed8連結藍)，其中好幾個其實跟:root既有token數值完全一樣或極接近，純粹是
 // 沒注意到就另外複製一份、沒有重用。已改用var(--accent)/var(--green)/var(--yel)。
@@ -28201,20 +28277,16 @@ function renderMarketReport(data) {
           </div>
           <div style="font-size:.78rem;color:var(--muted);margin-top:2px">
             ${escapeHtml(it.period||'')}${it.publishedDate?`・公布 ${escapeHtml(it.publishedDate)}`:''}
-            ${it.sourceUrl?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
-            ${it.crossCheckUrl?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
+            ${isSafeUrl(it.sourceUrl)?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
+            ${isSafeUrl(it.crossCheckUrl)?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
           </div>
         </div>`).join('');
-      const notesHtml = (m.notes||[]).length ? `
-        <div style="margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.6">
-          ${m.notes.map(n => escapeHtml(n)).join('<br>')}
-        </div>` : '';
+      // m.notes(私人工作底稿原文)不對外發布，不在這裡渲染
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 4px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📎 總經指標參考</h3>
       <div style="font-size:.75rem;color:var(--muted);margin:8px 0 4px">人工彙整底稿，非官方即時數據，僅供撰寫評論時交叉核對</div>
       ${rows}
-      ${notesHtml}
     </div>`;
     })() : ''}
 
@@ -28260,7 +28332,7 @@ function renderMarketReport(data) {
               <div hidden style="padding:0 12px 12px 36px;font-size:.78rem;color:#666;line-height:1.6">
                 <div style="margin-bottom:4px"><b style="color:#333">判準：</b>${escapeHtml(ind.note || ind.statusText || '')}</div>
                 ${ind.thresholdText ? `<div style="margin-bottom:4px"><b style="color:#333">門檻說明：</b>${escapeHtml(ind.thresholdText)}</div>` : ''}
-                <div><b style="color:#333">來源：</b>${ind.sourceUrl ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
+                <div><b style="color:#333">來源：</b>${isSafeUrl(ind.sourceUrl) ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
                 ${confLabel ? `<span style="display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:99px;border:1px solid #e5e7eb;color:#888;margin-top:4px">${confLabel}</span>` : ''}
               </div>
             </div>`;
@@ -28272,9 +28344,10 @@ function renderMarketReport(data) {
       </div>
     </div>
 
-    <!-- 綜合研判 -->
+    <!-- 綜合研判：由generate-synthesis.py自動生成，跟風險儀表板同一輪資料 -->
     <div style="background:linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);border:1px solid #fca5a5;border-radius:12px;padding:16px;margin-bottom:20px;">
-      <h3 style="margin:0 0 12px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      <h3 style="margin:0 0 4px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      ${data.synthesisGeneratedAt ? `<div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">${escapeHtml(data.synthesisGeneratedAt)}</div>` : ''}
       <p style="margin:0;font-size:0.9rem;color:#5f2121;line-height:1.8;">${escapeHtml(data.synthesis)}</p>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fca5a5;font-size:0.85rem;color:#7f1d1d;font-weight:600;">
         📌 最關鍵觀察指標：${(data.keyObservations || []).map(o => `（${escapeHtml(o.number)}）${escapeHtml(o.title)}`).join('；')}

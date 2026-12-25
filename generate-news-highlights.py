@@ -350,6 +350,7 @@ def main():
     import time
     time.sleep(13)  # 與 market-analysis 同款節流，避免緊接著的下一次 Gemini 呼叫撞上限流
 
+    market_data_raw = {}
     # 讀取市場數據以生成觀察
     try:
         with open('market-data.json', 'r', encoding='utf-8') as f:
@@ -371,14 +372,14 @@ def main():
 
     # 生成重點
     key_observations = [
-        {'number': 1, 'title': '市場波動性增加'},
-        {'number': 2, 'title': '美元指數堅挺'},
-        {'number': 3, 'title': '科技股領漲'}
+        {'number': n+1, 'title': item.get('title', '')}
+        for n,item in enumerate(observations[:3]) if isinstance(item,dict) and item.get('title')
     ]
 
     # 保存到文件
     output = {
         'updatedAt': datetime.utcnow().isoformat() + 'Z',
+        'marketDataUpdatedAt': market_data_raw.get('updatedAt'),
         'news': all_news,
         'observations': observations,
         'keyObservations': key_observations
