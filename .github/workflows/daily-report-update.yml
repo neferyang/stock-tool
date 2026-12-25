@@ -77,6 +77,9 @@ jobs:
       - name: Validate report before publish（整體原子驗收，失敗就不往下跑push）
         run: python validate-daily-report.py daily-report.json /tmp/daily-report.prev.json
 
+      - name: Validate public macro fields (never publish private notes)
+        run: python -c "import json; from public_macro import valid_public_macro; ok=valid_public_macro(json.load(open('daily-report.json', encoding='utf-8')).get('macroIndicators')); raise SystemExit(0 if ok else 'Public macro schema rejected; report not published')"
+
       - name: Push via GitHub API
         if: github.ref == 'refs/heads/main'
         env:

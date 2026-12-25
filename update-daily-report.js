@@ -210,6 +210,14 @@ function buildMarketOverview(indices, overviewRaw, previous) {
   };
 }
 
+// The public projection never receives previous-report metadata or copies private fields.
+function projectPublicMacro(raw) {
+  return raw && Array.isArray(raw.structured) ? {
+    fetchedAt: raw.fetchedAt,
+    structured: raw.structured.map(r => ({name:r.name,value:r.value,period:r.period,publishedDate:r.publishedDate,sourceUrl:r.sourceUrl})),
+  } : null;
+}
+
 async function main() {
   const reportPath = path.join(__dirname, 'daily-report.json');
   console.log('🚀 財金報告自動更新開始\n');
@@ -282,12 +290,7 @@ async function main() {
   const prevOverview = reportData.marketOverview;
   reportData.marketOverview = buildMarketOverview(indices, overviewRaw, prevOverview);
 
-  // No private-document fallback. Only the strict parser's structured rows enter this public artifact.
-  const publicMacro = marketRaw.macroIndicators;
-  reportData.macroIndicators = publicMacro && Array.isArray(publicMacro.structured) ? {
-    fetchedAt: publicMacro.fetchedAt,
-    structured: publicMacro.structured.map(r => ({name:r.name,value:r.value,period:r.period,publishedDate:r.publishedDate,sourceUrl:r.sourceUrl})),
-  } : null;
+  reportData.macroIndicators = projectPublicMacro(marketRaw.macroIndicators);
   console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 
   // 台股焦點個股（Fugle 即時報價，沒資料就保留原值不覆蓋）
@@ -348,7 +351,8 @@ async function main() {
   console.log(`\n✅ 完成：v${reportData.version} 已儲存`);
 }
 
-main().catch(e => {
+module.exports = {projectPublicMacro};
+if (require.main === module) main().catch(e => {
   console.error('❌ 更新失敗:', e.message);
   process.exit(1);
 });
