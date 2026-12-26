@@ -1146,14 +1146,14 @@ async function fugleCandlesFetch(code) {
 // Finnhub API：美股基本面數據（P/E、EPS、ROE 等）
 // ════════════════════════════════════════════════════════
 // The verified production Vercel origin must be configured before publishing to Pages.
-const FINNHUB_PAGES_PROXY_ORIGIN = null;
+const FINNHUB_PAGES_PROXY_ORIGIN = 'https://neferyang-stock.vercel.app';
 function resolveFinnhubMetricUrl(symbol, currentOrigin, proxyOrigin=FINNHUB_PAGES_PROXY_ORIGIN) {
   const path = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
   if (currentOrigin !== 'https://neferyang.github.io') return path;
   if (!proxyOrigin) return null; // no misleading relative /api 404 on GitHub Pages
   try {
     const target = new URL(proxyOrigin);
-    if (target.protocol !== 'https:' || !target.hostname.endsWith('.vercel.app') ||
+    if (target.protocol !== 'https:' || target.hostname !== 'neferyang-stock.vercel.app' ||
         target.origin !== proxyOrigin || target.username || target.password) return null;
     return target.origin + path;
   } catch { return null; }
@@ -1171,7 +1171,7 @@ async function finnhubFetch(symbol) {
       return null;
     }
 
-    const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000)}).catch(e => {
+    const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000), credentials:'omit', referrerPolicy:'no-referrer'}).catch(e => {
       console.warn('[finnhubFetch] Metric fetch timeout/error:', e.message);
       return {ok: false, status: 0};
     });

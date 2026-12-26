@@ -21,11 +21,13 @@ assert(routeStart>=0&&routeEnd>routeStart);
 const routeCtx={URL};vm.createContext(routeCtx);vm.runInContext(html.slice(routeStart,routeEnd),routeCtx);
 const route=routeCtx.resolveFinnhubMetricUrl;
 assert.equal(route('AAPL','https://neferyang.github.io',null),null);
-assert.equal(route('AAPL','https://neferyang.github.io','https://fixture.vercel.app'),'https://fixture.vercel.app/api/finnhub-metric?symbol=AAPL');
+assert.equal(route('AAPL','https://neferyang.github.io'),'https://neferyang-stock.vercel.app/api/finnhub-metric?symbol=AAPL');
+assert.equal(route('AAPL','https://neferyang.github.io','https://neferyang-stock.vercel.app'),'https://neferyang-stock.vercel.app/api/finnhub-metric?symbol=AAPL');
+assert.equal(route('AAPL','https://neferyang.github.io','https://fixture.vercel.app'),null);
 assert.equal(route('AAPL','https://fixture.vercel.app'),'/api/finnhub-metric?symbol=AAPL');
 assert.equal(route('AAPL','https://neferyang.github.io','https://evil.example'),null);
 assert.equal(route('AAPL','https://neferyang.github.io','https://fixture.vercel.app/path'),null);
-console.log('PASS 5 frontend routing cases');
+console.log('PASS 7 frontend routing cases');
 (async()=>{
  // Use synthetic token in local isolated process. Never call actual provider.
  let calls=0;
