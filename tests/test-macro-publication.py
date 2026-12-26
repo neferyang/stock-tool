@@ -26,22 +26,16 @@ class TestPublicMacro(unittest.TestCase):
     rows=parse_public_rows([SAFE]); rows[0]['note']='SYNTHETIC_PRIVATE'
     self.assertFalse(valid_public_macro({'fetchedAt':STAMP,'structured':rows}))
  def test_fallback_not_republished(self):
-    with tempfile.TemporaryDirectory() as t:
-      p=Path(t); shutil.copy(ROOT/'update-daily-report.js',p)
-      (p/'daily-report.json').write_text(json.dumps({'version':'test','markets':[], 'macroIndicators':{'notes':['SYNTHETIC_PRIVATE']}}))
-      (p/'market-data.json').write_text(json.dumps({'updatedAt':STAMP,'indices':{},'macroIndicators':None}))
-      x=subprocess.run(['node','update-daily-report.js'],cwd=p,capture_output=True,text=True)
-      self.assertEqual(x.returncode,0,x.stderr)
-      self.assertIsNone(json.loads((p/'daily-report.json').read_text())['macroIndicators'])
+    # Full pipeline regression also covers old report fallback; projection receives only this run.
+    x=subprocess.run(['node','-e',"const {projectPublicMacro}=require('./update-daily-report.js'); console.log(JSON.stringify(projectPublicMacro(null)))"],cwd=ROOT,capture_output=True,text=True)
+    self.assertEqual(x.returncode,0,x.stderr)
+    self.assertIsNone(json.loads(x.stdout))
  def test_new_notes_stripped(self):
-    with tempfile.TemporaryDirectory() as t:
-      p=Path(t); shutil.copy(ROOT/'update-daily-report.js',p)
-      (p/'daily-report.json').write_text(json.dumps({'version':'test','markets':[]}))
-      rows=parse_public_rows([SAFE]); rows[0]['note']='SYNTHETIC_PRIVATE'
-      (p/'market-data.json').write_text(json.dumps({'updatedAt':STAMP,'indices':{},'macroIndicators':{'fetchedAt':STAMP,'structured':rows,'notes':['SYNTHETIC_PRIVATE']}}))
-      x=subprocess.run(['node','update-daily-report.js'],cwd=p,capture_output=True,text=True)
-      self.assertEqual(x.returncode,0,x.stderr)
-      result=json.loads((p/'daily-report.json').read_text())['macroIndicators']
-      self.assertTrue(valid_public_macro(result))
-      self.assertNotIn('SYNTHETIC_PRIVATE',json.dumps(result))
+    rows=parse_public_rows([SAFE]); rows[0]['note']='SYNTHETIC_PRIVATE'
+    source={'fetchedAt':STAMP,'structured':rows,'notes':['SYNTHETIC_PRIVATE']}
+    x=subprocess.run(['node','-e',"const {projectPublicMacro}=require('./update-daily-report.js'); console.log(JSON.stringify(projectPublicMacro(JSON.parse(process.argv[1]))))",json.dumps(source)],cwd=ROOT,capture_output=True,text=True)
+    self.assertEqual(x.returncode,0,x.stderr)
+    result=json.loads(x.stdout)
+    self.assertTrue(valid_public_macro(result))
+    self.assertNotIn('SYNTHETIC_PRIVATE',json.dumps(result))
 if __name__=='__main__': unittest.main(verbosity=2)

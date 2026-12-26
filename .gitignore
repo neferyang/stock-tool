@@ -57,6 +57,8 @@
 !api/fugle-candles.js
 # 台股ETF淨值/折溢價 API 代理（TWSE MIS公開資料）
 !api/etf-nav.js
+# Finnhub 美股估值指標 API 代理
+!api/finnhub-metric.js
 
 # ════════════════════════════════════════════
 # 自動化和數據
@@ -101,6 +103,10 @@
 !market-analysis.json
 # 市場風險指標儀表板自動更新腳本
 !fetch-risk-dashboard.py
+# 每日報告發布前整體驗收腳本
+!validate-daily-report.py
+# 綜合研判自動生成腳本
+!generate-synthesis.py
 # 台股簡稱對照表更新腳本
 !update-tw-stocks.py
 # 美股搜尋清單抓取腳本
@@ -150,9 +156,11 @@
 # 頁面 header 小圖示
 !header-icon.png
 
-# Public-only macro data schema and offline tests
+# Public-only report schema and regression tests
 !public_macro.py
+!report_provenance.py
 !tests/
+!tests/test-report-safety.py
+!tests/test-verdict-proxy.cjs
 !tests/test-macro-publication.py
-
 !tests/test-verdict-safety.cjs

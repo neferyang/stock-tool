@@ -538,7 +538,7 @@ def stale_fallback_card(prev_card, error, now_label):
     card["staleRuns"] = runs
     base_note = card.get("baseNote") or card.get("note", "")
     card["baseNote"] = base_note
-    card["lastError"] = str(error)[:200]
+    card["lastError"] = type(error).__name__
     last_success = card.get("fetchedAt") or "未知"
     card["note"] = (f"⚠️ 本輪抓取失敗，沿用前值（最後成功 {last_success}，已連續{runs}輪）"
                      f"｜{base_note}")
@@ -565,7 +565,7 @@ def main():
         report = json.load(f)
 
     prev_dashboard = report.get("riskDashboard") or {}
-    now_label = datetime.now(timezone.utc).astimezone().strftime("%m/%d %H:%M")
+    now_label = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8))).strftime("%m/%d %H:%M")
     stale_names = []
 
     new_layers = []
@@ -586,7 +586,7 @@ def main():
                     ok_count += 1
             except Exception as e:
                 prev_card = find_prev_card(prev_dashboard, expected_name)
-                print(f"❌ {expected_name} 失敗，保留前一輪資料（若有）: {e}")
+                print(f"❌ {expected_name} 失敗，保留前一輪資料（若有）: {type(e).__name__}")
                 if prev_card:
                     card = stale_fallback_card(prev_card, e, now_label)
                     indicators.append(card)
@@ -594,7 +594,7 @@ def main():
                     if card["status"] != "⚪":
                         ok_count += 1
                 else:
-                    indicators.append(make_card(expected_name, "錯誤", "—", "⚪", str(e), None, "—", "",
+                    indicators.append(make_card(expected_name, "錯誤", "—", "⚪", type(e).__name__, None, "—", "",
                                                  "insufficient"))
         new_layers.append({"number": number, "name": name, "question": question, "indicators": indicators})
 
@@ -610,7 +610,13 @@ def main():
         for ind in layer["indicators"]:
             if ind.get("status") in counts:
                 counts[ind["status"]] += 1
-    if counts["🔴"] >= 4:
+    # 加最低判讀覆蓋率門檻(至少一半)，避免全灰點(資料不足)被誤判成「正常觀察」。
+    # 原本用total_count//2(floor)：total=15時floor(15/2)=7，但7/15=46.7%還不到
+    # 一半，卻會通過(7<7為False)。改用2*ok_count>=total_count直接比較，不經過
+    # floor/ceil取整誤差。
+    if ok_count == 0 or 2 * ok_count < total_count:
+        rating = "資料不足，無法研判"
+    elif counts["🔴"] >= 4:
         rating = "高度警戒"
     elif counts["🔴"] + counts["🟠"] >= 4:
         rating = "中度警戒"
@@ -625,8 +631,12 @@ def main():
     if stale_names:
         summary_note += f"本輪抓取失敗、沿用前值：{'、'.join(stale_names)}。"
 
-    tz_taipei_now = datetime.now(timezone.utc).astimezone()
+    # .astimezone()不帶參數會轉成執行機器的本地時區(GH Actions runner是UTC非台北)
+    # 台灣不實施日光節約，直接用固定UTC+8
+    tz_taipei_now = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=8)))
     report["riskDashboard"] = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "basedOnLastUpdated": report.get("lastUpdated"),
         "title": "📡 市場風險指標儀表板",
         "asOfTaipei": tz_taipei_now.strftime("%Y/%m/%d %H:%M"),
         "readableCount": ok_count,

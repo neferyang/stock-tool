@@ -1145,17 +1145,33 @@ async function fugleCandlesFetch(code) {
 // ════════════════════════════════════════════════════════
 // Finnhub API：美股基本面數據（P/E、EPS、ROE 等）
 // ════════════════════════════════════════════════════════
+// The verified production Vercel origin must be configured before publishing to Pages.
+const FINNHUB_PAGES_PROXY_ORIGIN = 'https://neferyang-stock.vercel.app';
+function resolveFinnhubMetricUrl(symbol, currentOrigin, proxyOrigin=FINNHUB_PAGES_PROXY_ORIGIN) {
+  const path = `/api/finnhub-metric?symbol=${encodeURIComponent(symbol)}`;
+  if (currentOrigin !== 'https://neferyang.github.io') return path;
+  if (!proxyOrigin) return null; // no misleading relative /api 404 on GitHub Pages
+  try {
+    const target = new URL(proxyOrigin);
+    if (target.protocol !== 'https:' || target.hostname !== 'neferyang-stock.vercel.app' ||
+        target.origin !== proxyOrigin || target.username || target.password) return null;
+    return target.origin + path;
+  } catch { return null; }
+}
 async function finnhubFetch(symbol) {
   if (!symbol) return null;
 
-  const FINNHUB_KEY = 'd8f8m4hr01qub7kgc2j0d8f8m4hr01qub7kgc2jg';
   console.log('[finnhubFetch] Optimized: Only fetching Metric for', symbol);
 
   try {
-    // 優化：只取 Metric（Quote 和 Profile 由 yfSummary 提供）
-    const metricUrl = `https://finnhub.io/api/v1/stock/metric?symbol=${symbol}&metric=all&token=${FINNHUB_KEY}`;
+    // 金鑰只由 Vercel 服務端提供，不在前端；Pages 使用已核實的正式代理 origin。
+    const metricUrl = resolveFinnhubMetricUrl(symbol, window.location.origin);
+    if (!metricUrl) {
+      console.warn('[finnhubFetch] Pages proxy origin unavailable; use remaining valuation sources');
+      return null;
+    }
 
-    const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000)}).catch(e => {
+    const metricResp = await fetch(metricUrl, {signal: AbortSignal.timeout(6000), credentials:'omit', referrerPolicy:'no-referrer'}).catch(e => {
       console.warn('[finnhubFetch] Metric fetch timeout/error:', e.message);
       return {ok: false, status: 0};
     });
@@ -1168,12 +1184,12 @@ async function finnhubFetch(symbol) {
     if (metric && metric.metric) {
       const m = metric.metric;
       valuation = {
-        pe: m.peTTM || null,           // P/E Ratio TTM
-        pb: m.pb || m.pbAnnual || null, // P/B Ratio
-        roe: m.roeTTM || null,         // ROE TTM（已是百分比，無需轉換）
-        eps: m.epsTTM || null,          // EPS TTM
-        dividend: m.currentDividendYieldTTM || null, // Dividend Yield TTM
-        divPerShare: m.dividendPerShareTTM || null  // DPS TTM
+        pe: m.peTTM ?? null,           // P/E Ratio TTM
+        pb: m.pb ?? m.pbAnnual ?? null, // P/B Ratio
+        roe: m.roeTTM ?? null,         // ROE TTM（已是百分比，無需轉換）
+        eps: m.epsTTM ?? null,          // EPS TTM
+        dividend: m.currentDividendYieldTTM ?? null, // Dividend Yield TTM
+        divPerShare: m.dividendPerShareTTM ?? null  // DPS TTM
       };
       console.log('[finnhubFetch] ✅ Got Finnhub Metric data for', symbol);
       return {valuation: valuation};
@@ -1864,7 +1880,7 @@ function tgtScore(tgt, price){ if(!tgt||tgt<=0||!price) return 50; const r=price
 
 function calcVals(price, m, indKey, indObj) {
   const pe = m.pe, pb = m.pb, div = m.div, divYield = m.divYield;
-  const eps = m.eps, roe = m.roe, beta = m.beta;
+  const eps = m.eps, roe = m.roe, beta = m.beta, fcfPerShare = m.fcfPerShare;
   const res = [];
 
   // 從產業資料庫取得估值參數
@@ -1901,17 +1917,23 @@ function calcVals(price, m, indKey, indObj) {
     res.push({m:`殖利率合理價（防線${f(yFloor*100,1)}%）`, d:`現金股利 ${f(div)} ÷ ${f(yFloor*100,1)}%（機構被動買盤支撐價）`, t:f(tgt), b:bdg(f(tgt),price), score:tgtScore(tgt,price)});
   }
 
-  // ── 4. DCF 簡化 ───────────────────────────────────────────
-  if (eps && eps > 0) {
+  // ── 4. DCF ───────────────────────────────────────────────
+  // 有真實每股FCF(fcfPerShare)優先用，沒有才退回EPS概估(EPS≠真實現金流)。
+  const hasFcf = fcfPerShare && fcfPerShare > 0;
+  if (hasFcf || (eps && eps > 0)) {
     const wacc = beta ? Math.min(Math.max(0.05+beta*0.045,0.07),0.14) : 0.09;
     // 根據產業調整成長率
     const gHigh = indKey.includes('software') || indKey.includes('cloud') ? 0.15 :
                   indKey.includes('biotech') || indKey.includes('medical') ? 0.12 :
                   indKey.includes('cycle') || indKey.includes('steel') ? 0.05 : 0.08;
-    let dcf=0, cf=eps;
+    let dcf=0, cf=hasFcf?fcfPerShare:eps;
     for(let i=1;i<=5;i++){cf*=(1+gHigh);dcf+=cf/Math.pow(1+wacc,i);}
     const tv=(cf*1.03)/(wacc-0.03); dcf+=tv/Math.pow(1+wacc,5);
-    res.push({m:'DCF 簡化估值', d:`WACC=${f(wacc*100,1)}%，EPS=${f(eps)}，成長${f(gHigh*100,0)}%×5年後終值`, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
+    const label = hasFcf ? 'DCF估值（每股FCF）' : 'DCF簡化估值（以EPS概估現金流）';
+    const desc = hasFcf
+      ? `WACC=${f(wacc*100,1)}%，每股FCF=${f(fcfPerShare)}（財報FCF÷流通股數），成長${f(gHigh*100,0)}%×5年後終值`
+      : `WACC=${f(wacc*100,1)}%，EPS=${f(eps)}（無財報FCF資料，以EPS概估現金流，非真實FCF），成長${f(gHigh*100,0)}%×5年後終值`;
+    res.push({m:label, d:desc, t:f(dcf), b:bdg(f(dcf),price), score:tgtScore(dcf,price)});
   }
 
   // ── 5. RIM（金融業）─────────────────────────────────────
@@ -27080,8 +27102,10 @@ async function go(){
     const closes=q.close||[],highs=q.high||[],lows=q.low||[],vols=q.volume||[];
 
     // 過濾有效數據：價格 > 0，且非重複數據
+    // high/low缺值時整天剔除，不拿收盤價冒充(會污染KD等依賴真實高低點的指標)。
     const idx=ts.map((_,i)=>i).filter(i=>{
       if(closes[i]==null || closes[i]<=0) return false;
+      if(highs[i]==null || lows[i]==null) return false;
       // 若與前一根相同且成交量為 0，視為無效（當日盤中未結束）
       if(i > 0 && closes[i] === closes[i-1] && (!vols[i] || vols[i]===0)) return false;
       return true;
@@ -27089,8 +27113,8 @@ async function go(){
 
     AD=idx.map(i=>{const d=new Date(ts[i]*1000);return`${d.getMonth()+1}/${d.getDate()}`;});
     AP=idx.map(i=>closes[i]);
-    AH=idx.map(i=>highs[i]||closes[i]);
-    AL=idx.map(i=>lows[i]||closes[i]);
+    AH=idx.map(i=>highs[i]);
+    AL=idx.map(i=>lows[i]);
     AO=idx.map(i=>(q.open&&q.open[i])||closes[i]);
     AV=idx.map(i=>vols[i]||0);
     AT=idx.map(i=>ts[i]);
@@ -27131,6 +27155,9 @@ async function go(){
 
     // 基本面資料整合
     function raw2(o){return(o&&typeof o==='object'&&'raw'in o)?o.raw:o;}
+    // TWSE/TPEX的pe/divYield是用前一交易日收盤價算的，跟即時price不同時點，
+    // 反推EPS/股利時改用K線最後一筆收盤價(eodRefPrice)，不要用跳動的即時報價。
+    const eodRefPrice = AP.length ? AP[AP.length-1] : price;
     let m = {
       '52hi': calc52hi ?? meta.fiftyTwoWeekHigh,
       '52lo': calc52lo ?? meta.fiftyTwoWeekLow,
@@ -27147,8 +27174,8 @@ async function go(){
         if (row.PEratio && row.PEratio!=='-') m.pe = parseFloat(row.PEratio);
         if (row.PBratio && row.PBratio!=='-') m.pb = parseFloat(row.PBratio);
         if (row.DividendYield && row.DividendYield!=='-') m.divYield = parseFloat(row.DividendYield);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (row.Name) m.name = row.Name;
         // TWSE 額外財務數據（如果提供）
         if (row.OutstandingShares && !isNaN(row.OutstandingShares)) {
@@ -27179,8 +27206,8 @@ async function go(){
         if (pe && pe!=='-' && pe!=='--') m.pe = parseFloat(pe);
         if (pb && pb!=='-' && pb!=='--') m.pb = parseFloat(pb);
         if (dy && dy!=='-' && dy!=='--') m.divYield = parseFloat(dy);
-        if (m.pe && m.pe>0) m.eps = price / m.pe;
-        if (m.divYield) m.div = price * m.divYield / 100;
+        if (m.pe && m.pe>0) m.eps = eodRefPrice / m.pe;
+        if (m.divYield) m.div = eodRefPrice * m.divYield / 100;
         if (nm) m.name = nm;
         // TPEX 額外財務數據
         const shares = row.OutstandingShares || row['流通股數'];
@@ -27303,13 +27330,30 @@ async function go(){
     const kdv=AH.length>=9?kdVal(AH,AL,AP):null;
     const bl=bollVal(AP,20);
     const tech = {
-      rsi: r14??50, ma20:ma20v, ma60:ma60v, ma240:ma240v,
+      // 缺資料時保留null，不要假裝成中性值50(會被誤判成有訊號)
+      rsi: Number.isFinite(r14) ? r14 : null, ma20:ma20v, ma60:ma60v, ma240:ma240v,
       macdBull: mc?(mc.dif>0&&mc.hist>0):false,
       macdBear: mc?(mc.dif<0&&mc.hist<0):false,
       macdHist: mc?mc.hist:null,
-      kd: kdv?kdv.k:50,
+      kd: (kdv && Number.isFinite(kdv.k)) ? kdv.k : null,
       bollU: bl?bl.upper:null, bollL: bl?bl.lower:null
     };
+
+    // 有真實財報EPS則覆蓋掉上面反推的近似值(不受股價波動影響)
+    if (financialResult && financialResult.length > 0) {
+      const sortedForEps = [...financialResult].sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
+      const realEpsRow = sortedForEps.find(d => d.eps !== null && d.eps !== undefined && !isNaN(d.eps));
+      if (realEpsRow) m.eps = parseFloat(realEpsRow.eps);
+
+      // fcf欄位單位是億元(總公司FCF)，用marketCap/price反推股數換算成每股FCF
+      const realFcfRow = sortedForEps.find(d => d.fcf !== null && d.fcf !== undefined && !isNaN(d.fcf));
+      if (realFcfRow && m.marketCap && price > 0) {
+        const sharesOutstanding = m.marketCap / price;
+        if (sharesOutstanding > 0) {
+          m.fcfPerShare = (parseFloat(realFcfRow.fcf) * 1e8) / sharesOutstanding;
+        }
+      }
+    }
 
     // 估值 & 建議
     const vals = calcVals(price, m, indKey, indObj);
@@ -27947,6 +27991,11 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// escapeHtml不等於URL協定驗證，擋不住javascript:alert(1)這類惡意scheme
+function isSafeUrl(u) {
+  return /^https?:\/\//i.test(u || '');
+}
+
 // 區塊標題強調色、連結色原本寫死hex(#4f46e5紫/#059669綠/#d97706橘/#3b82f6藍/
 // #1d4ed8連結藍)，其中好幾個其實跟:root既有token數值完全一樣或極接近，純粹是
 // 沒注意到就另外複製一份、沒有重用。已改用var(--accent)/var(--green)/var(--yel)。
@@ -28227,20 +28276,16 @@ function renderMarketReport(data) {
           </div>
           <div style="font-size:.78rem;color:var(--muted);margin-top:2px">
             ${escapeHtml(it.period||'')}${it.publishedDate?`・公布 ${escapeHtml(it.publishedDate)}`:''}
-            ${it.sourceUrl?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
-            ${it.crossCheckUrl?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
+            ${isSafeUrl(it.sourceUrl)?` ・<a href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">官方來源</a>`:''}
+            ${isSafeUrl(it.crossCheckUrl)?` ・<a href="${escapeHtml(it.crossCheckUrl)}" target="_blank" rel="noopener">新聞核對</a>`:''}
           </div>
         </div>`).join('');
-      const notesHtml = (m.notes||[]).length ? `
-        <div style="margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.6">
-          ${m.notes.map(n => escapeHtml(n)).join('<br>')}
-        </div>` : '';
+      // m.notes(私人工作底稿原文)不對外發布，不在這裡渲染
       return `
     <div class="report-card" style="padding:20px;">
       <h3 style="margin:0 0 4px;font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;">📎 總經指標參考</h3>
       <div style="font-size:.75rem;color:var(--muted);margin:8px 0 4px">人工彙整底稿，非官方即時數據，僅供撰寫評論時交叉核對</div>
       ${rows}
-      ${notesHtml}
     </div>`;
     })() : ''}
 
@@ -28286,7 +28331,7 @@ function renderMarketReport(data) {
               <div hidden style="padding:0 12px 12px 36px;font-size:.78rem;color:#666;line-height:1.6">
                 <div style="margin-bottom:4px"><b style="color:#333">判準：</b>${escapeHtml(ind.note || ind.statusText || '')}</div>
                 ${ind.thresholdText ? `<div style="margin-bottom:4px"><b style="color:#333">門檻說明：</b>${escapeHtml(ind.thresholdText)}</div>` : ''}
-                <div><b style="color:#333">來源：</b>${ind.sourceUrl ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
+                <div><b style="color:#333">來源：</b>${isSafeUrl(ind.sourceUrl) ? `<a href="${escapeHtml(ind.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent)">${escapeHtml(ind.sourceLabel||'')}</a>` : escapeHtml(ind.sourceLabel||'')}</div>
                 ${confLabel ? `<span style="display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:99px;border:1px solid #e5e7eb;color:#888;margin-top:4px">${confLabel}</span>` : ''}
               </div>
             </div>`;
@@ -28298,9 +28343,10 @@ function renderMarketReport(data) {
       </div>
     </div>
 
-    <!-- 綜合研判 -->
+    <!-- 綜合研判：由generate-synthesis.py自動生成，跟風險儀表板同一輪資料 -->
     <div style="background:linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);border:1px solid #fca5a5;border-radius:12px;padding:16px;margin-bottom:20px;">
-      <h3 style="margin:0 0 12px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      <h3 style="margin:0 0 4px;font-size:1rem;font-weight:700;color:#7f1d1d;">【綜合研判】</h3>
+      ${data.synthesisGeneratedAt ? `<div style="font-size:.72rem;color:#9b4343;margin-bottom:8px">${escapeHtml(data.synthesisGeneratedAt)}</div>` : ''}
       <p style="margin:0;font-size:0.9rem;color:#5f2121;line-height:1.8;">${escapeHtml(data.synthesis)}</p>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fca5a5;font-size:0.85rem;color:#7f1d1d;font-weight:600;">
         📌 最關鍵觀察指標：${(data.keyObservations || []).map(o => `（${escapeHtml(o.number)}）${escapeHtml(o.title)}`).join('；')}

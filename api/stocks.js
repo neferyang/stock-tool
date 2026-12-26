@@ -6,6 +6,14 @@
 const fs = require('fs');
 const path = require('path');
 
+// dividend_yield固定是百分比單位(backend.py註解「# 百分比」)，不用猜測單位
+function calcDividend(price, divYieldPercent) {
+  // !divYieldPercent會把合法的0(真的沒有配息)跟undefined/null(沒有資料)
+  // 混為一談，兩者意義不同——0%殖利率應該回傳0元，不是null(代表缺資料)。
+  if (!price || divYieldPercent == null || isNaN(divYieldPercent)) return null;
+  return price * divYieldPercent / 100;
+}
+
 // 讀取本地股票數據
 function loadStockData() {
   try {
@@ -93,10 +101,7 @@ function handleTwStocks(res) {
         eps = price / pe;
       }
 
-      let dividend = null;
-      if (price && div_yield) {
-        dividend = price * div_yield / 100 > 1 ? price * div_yield / 100 : price * div_yield;
-      }
+      const dividend = calcDividend(price, div_yield);
 
       data[code] = {
         code: code,
@@ -163,10 +168,7 @@ function handleSingleStock(res, code) {
       eps = price / pe;
     }
 
-    let dividend = null;
-    if (price && div_yield) {
-      dividend = price * div_yield / 100 > 1 ? price * div_yield / 100 : price * div_yield;
-    }
+    const dividend = calcDividend(price, div_yield);
 
     const result = {
       code: code,
