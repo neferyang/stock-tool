@@ -1,7 +1,7 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-27T13:54:04.874Z",
-  "date": "2026年12月27日（星期日）",
+  "lastUpdated": "2026-12-27T17:26:31.345Z",
+  "date": "2026年12月28日（星期一）",
   "basedOn": "2026年12月24日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
   "autoUpdateSchedule": "每日 06:00 (台北時間)",
@@ -123,7 +123,7 @@
       "items": [
         "黃金：3,652（12/24，▲0.91%）",
         "美元指數：106.06（12/24，▼0.29%）",
-        "美元兌新台幣：32.98（12/25，▼0.21%）",
+        "美元兌新台幣：32.98（12/26，▼0.21%）",
         "布蘭特原油：87.94（12/24，▼2.99%）",
         "WTI原油：80.63（12/24，▼0.81%）"
       ],
@@ -148,7 +148,7 @@
           "price": 32.98,
           "changePct": -0.21,
           "arrow": "▼",
-          "date": "12/25"
+          "date": "12/26"
         },
         {
           "name": "布蘭特原油",
@@ -169,7 +169,7 @@
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,573（12/27，▲0.13%）"
+        "VN-Index：1,573（12/28，▲0.13%）"
       ],
       "analysis": "越南 VN-Index 上漲，外資買超及經濟成長前景吸引資金流入。",
       "rows": [
@@ -178,14 +178,14 @@
           "price": 1573.14,
           "changePct": 0.13,
           "arrow": "▲",
-          "date": "12/27"
+          "date": "12/28"
         }
       ]
     }
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/27 13:54",
+    "asOfTaipei": "2026/12/27 17:26",
     "readableCount": 14,
     "totalCount": 16,
     "rating": "高度警戒",
@@ -208,7 +208,7 @@
             "sourceUrl": "https://shillerdata.com",
             "confidence": "editorial_threshold",
             "thresholdText": "20/30/38三段式門檻是早報研判，不是Shiller本人或任何機構公告的警戒線",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -222,7 +222,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/NCBEILQ027S",
             "confidence": "custom_percentile",
             "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -236,7 +236,7 @@
             "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
             "confidence": "editorial_threshold",
             "thresholdText": "15/30/45三段式門檻是早報研判，不是證交所公告的警戒線",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -269,7 +269,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -283,7 +283,7 @@
             "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
             "confidence": "insufficient",
             "thresholdText": "待找到可行資料源後才重新設計門檻",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -297,7 +297,7 @@
             "sourceUrl": "https://www.ice.com/market-data/indices/ice-u-s-dollar-index",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -311,7 +311,7 @@
             "sourceUrl": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           }
         ]
@@ -332,7 +332,7 @@
             "sourceUrl": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -346,7 +346,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -360,7 +360,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           }
         ]
@@ -381,7 +381,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/SAHMREALTIME",
             "confidence": "official_threshold",
             "thresholdText": "≥0.50個百分點是Sahm法則原作者(Claudia Sahm)定義的觸發門檻，不是早報自訂；未觸發不代表沒有衰退風險",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -395,7 +395,7 @@
             "sourceUrl": "https://www.conference-board.org/topics/us-leading-indicators/",
             "confidence": "editorial_threshold",
             "thresholdText": "依月變動幅度分段，是早報研判；官方3Ds規則(六個月擴散指數≤50且六個月年化成長率<-4.3%)需要擴散指數數字，只在PDF技術附註裡沒有在HTML正文，目前抓不到，不宣稱符合3Ds規則",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -409,7 +409,7 @@
             "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -423,7 +423,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           },
           {
@@ -437,7 +437,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/ICSA",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/27 13:54",
+            "fetchedAt": "12/27 17:26",
             "staleRuns": 0
           }
         ]
@@ -481,9 +481,9 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWEw4YXd0WFNYd29lekFBUjlUMzdRRXhMcE9vaFJ2cEhqMUZrRlBfNTRvejdPY0plUzNOOTJsaTFOMTdhRjdYdWMtdl9rNk13QmcwUHdRcDRYaHNVcjdqNG83SFZxNk1SNGEtMzFINmEwN2NOeXEzQm4wbVZTRkdOazdPcnhIUDNlZWsyZ0JmZ1Q0Qy1TX0l4OHFR?oc=5"
     },
     {
-      "title": "英國央行警告：AI估值面臨劇烈修正風險 恐衝擊全球經濟與主權債市場 - Yahoo 財經",
+      "title": "潘功勝：全球AI融資發展 挑戰央行貨幣政策 - 余紀忠文教基金會",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMivwNBVV95cUxOcjdOMjRsZUJiVHJEN1VtYkJBczRGNVpza0MtUVJDRlRmbXF3RHN5LUkyYTNPVXV1OW1mQ2x1T18ySnhJZ21VUGVCQnhCSFpYczRJanpFVHNfNVBvZnhjd19JU1E4QVhXSlloZVFHcWVGQzJDaEJQVEJTYnNscUdFd2pwQ2tZZHZ4aGpzN055NERoaFRDdnpoWkRqSmJsdGE5SWE0eHhJd0tVQk1NQTNFVGtLOVNkS1ZIdWt4cUF0WkRNZTNlMjVacDlMSnNPUE8tSmlScnd1TjB2RTAweDJFNE41LWE2WWZNejU3Z3RTaEk0dGRMTUx3QldmRlJkTmlHVndCYVU4NDBHM1hqMG02dlliVGJtNUlQSkpOM1Ayb3FMZ0wwdFNZaklZRjdfLTRLRkNzMURKREhnZXlDeFU0d3d3aklZSHdqVzhOd2lPYVdjbmpPWWpjOEt5Zmd2MTBvWXBRNzZIV3ZVMUdpYW9wUDN5OVBueWZfSEpzbl9Bb0s4a05IZVR3dUpOZkdDU3Z2OVIxV19wamUxYUxYX3p4bTVuNnM2Sl9pZ1A4aGViT0pBNmhiTjN6SmxZT2NlNkU?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9aWnJtTG9BczFhajV3QUtMTmhHQlBHWXdVaEk2SXBTbHpqSjczQjZMQ0l1ZTNYTnVjWXdyR0VfODdqbnBLYTJqdw?oc=5"
     },
     {
       "title": "〈台幣〉美中貿易休兵點火！台股狂飆768點重返3萬8 新台幣強升5.3分 - TradingView",
@@ -511,6 +511,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/28 上午1:26:31",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/27 下午9:54:04",
@@ -4946,7 +4951,7 @@
     }
   },
   "macroIndicators": {
-    "fetchedAt": "2026-12-27T13:49:16.930906Z",
+    "fetchedAt": "2026-12-27T17:19:00.610953Z",
     "structured": []
   }
 }
