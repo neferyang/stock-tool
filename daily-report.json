@@ -1,48 +1,48 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2026-12-29T08:33:06.892Z",
+  "lastUpdated": "2026-12-29T15:22:36.448Z",
   "date": "2026年12月29日（星期二）",
-  "basedOn": "2026年12月28日（前一交易日）",
+  "basedOn": "2026年12月29日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
   "autoUpdateSchedule": "每日 06:00 (台北時間)",
   "markets": [
     {
       "name": "🇺🇸 美國股市",
       "items": [
-        "道瓊：50,482（12/28，▼0.11%）",
-        "S&P 500：7,419（12/28，▼0.16%）",
-        "那斯達克：25,091（12/28，▼0.38%）",
-        "費城半導體指數：9,825（12/28，▲0.84%）"
+        "道瓊：50,456（12/29，▼0.05%）",
+        "S&P 500：7,407（12/29，▼0.17%）",
+        "那斯達克：25,076（12/29，▼0.06%）",
+        "費城半導體指數：9,747（12/29，▼0.79%）"
       ],
-      "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。",
+      "analysis": "美股小幅震盪，多空力道相當，市場靜待重要經濟數據或 Fed 官員發言指引。",
       "rows": [
         {
           "name": "道瓊",
-          "price": 50481.92,
-          "changePct": -0.11,
+          "price": 50456.4,
+          "changePct": -0.05,
           "arrow": "▼",
-          "date": "12/28"
+          "date": "12/29"
         },
         {
           "name": "標普500",
-          "price": 7418.97,
-          "changePct": -0.16,
+          "price": 7406.7,
+          "changePct": -0.17,
           "arrow": "▼",
-          "date": "12/28"
+          "date": "12/29"
         },
         {
           "name": "那斯達克",
-          "price": 25090.63,
-          "changePct": -0.38,
+          "price": 25076.1,
+          "changePct": -0.06,
           "arrow": "▼",
-          "date": "12/28"
+          "date": "12/29"
         },
         {
           "name": "費半",
-          "price": 9825.07,
-          "changePct": 0.84,
-          "arrow": "▲",
-          "date": "12/28"
+          "price": 9747.4,
+          "changePct": -0.79,
+          "arrow": "▼",
+          "date": "12/29"
         }
       ]
     },
@@ -51,7 +51,7 @@
       "items": [
         "日經225：60,756（12/29，▲1.35%）"
       ],
-      "analysis": "日股收漲，日圓走弱提振出口類股，避險資金回流，整體市場氣氛偏正向。",
+      "analysis": "日股收跌，日圓走強壓抑出口股獲利，全球風險情緒降溫拖累日本市場。",
       "rows": [
         {
           "name": "日經225",
@@ -67,7 +67,7 @@
       "items": [
         "KOSPI：5,238（12/29，▲1.93%）"
       ],
-      "analysis": "南韓KOSPI收漲，半導體及科技權值股領漲，外資買盤支撐市場氣氛偏正向。",
+      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。",
       "rows": [
         {
           "name": "KOSPI",
@@ -81,24 +81,24 @@
     {
       "name": "🇮🇳 印度",
       "items": [
-        "SENSEX：82,519（12/28，▲0.41%）",
-        "NIFTY 50：25,391（12/28，▲0.44%）"
+        "SENSEX：81,906（12/29，▼0.74%）",
+        "NIFTY 50：25,275（12/29，▼0.46%）"
       ],
-      "analysis": "印度股市上漲，經濟成長動能強勁，外資持續流入新興市場。",
+      "analysis": "印度股市回落，全球資金緊縮預期壓抑新興市場表現。",
       "rows": [
         {
           "name": "SENSEX",
-          "price": 82519.08,
-          "changePct": 0.41,
-          "arrow": "▲",
-          "date": "12/28"
+          "price": 81906.22,
+          "changePct": -0.74,
+          "arrow": "▼",
+          "date": "12/29"
         },
         {
           "name": "NIFTY 50",
-          "price": 25390.65,
-          "changePct": 0.44,
-          "arrow": "▲",
-          "date": "12/28"
+          "price": 25274.85,
+          "changePct": -0.46,
+          "arrow": "▼",
+          "date": "12/29"
         }
       ]
     },
@@ -121,46 +121,46 @@
     {
       "name": "💱 匯率商品",
       "items": [
-        "黃金：3,634（12/29，▲0.85%）",
-        "美元指數：106.36（12/29，▼0.04%）",
-        "美元兌新台幣：33.01（12/28，▲0.08%）",
-        "布蘭特原油：88.41（12/29，▼1.93%）",
-        "WTI原油：80.54（12/29，▲0.81%）"
+        "黃金：3,588（12/29，▼0.41%）",
+        "美元指數：106.45（12/29，▲0.05%）",
+        "美元兌新台幣：33.00（12/28，▲0.04%）",
+        "布蘭特原油：88.61（12/29，▼1.71%）",
+        "WTI原油：80.35（12/29，▲0.58%）"
       ],
-      "analysis": "金價上漲，地緣政治風險或美元走弱提供支撐，避險需求推升買盤。",
+      "analysis": "金價下跌，美元走強或風險偏好回升壓抑金價，市場需求降溫。",
       "rows": [
         {
           "name": "黃金",
-          "price": 3633.7,
-          "changePct": 0.85,
-          "arrow": "▲",
-          "date": "12/29"
-        },
-        {
-          "name": "美元指數",
-          "price": 106.36,
-          "changePct": -0.04,
+          "price": 3588.2,
+          "changePct": -0.41,
           "arrow": "▼",
           "date": "12/29"
         },
         {
+          "name": "美元指數",
+          "price": 106.45,
+          "changePct": 0.05,
+          "arrow": "▲",
+          "date": "12/29"
+        },
+        {
           "name": "美元兌新台幣",
-          "price": 33.01,
-          "changePct": 0.08,
+          "price": 33,
+          "changePct": 0.04,
           "arrow": "▲",
           "date": "12/28"
         },
         {
           "name": "布蘭特原油",
-          "price": 88.41,
-          "changePct": -1.93,
+          "price": 88.61,
+          "changePct": -1.71,
           "arrow": "▼",
           "date": "12/29"
         },
         {
           "name": "WTI原油",
-          "price": 80.54,
-          "changePct": 0.81,
+          "price": 80.35,
+          "changePct": 0.58,
           "arrow": "▲",
           "date": "12/29"
         }
@@ -185,7 +185,7 @@
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2026/12/29 08:33",
+    "asOfTaipei": "2026/12/29 15:22",
     "readableCount": 14,
     "totalCount": 16,
     "rating": "高度警戒",
@@ -208,7 +208,7 @@
             "sourceUrl": "https://shillerdata.com",
             "confidence": "editorial_threshold",
             "thresholdText": "20/30/38三段式門檻是早報研判，不是Shiller本人或任何機構公告的警戒線",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -222,7 +222,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/NCBEILQ027S",
             "confidence": "custom_percentile",
             "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -236,7 +236,7 @@
             "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
             "confidence": "editorial_threshold",
             "thresholdText": "15/30/45三段式門檻是早報研判，不是證交所公告的警戒線",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -269,7 +269,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -283,12 +283,12 @@
             "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
             "confidence": "insufficient",
             "thresholdText": "待找到可行資料源後才重新設計門檻",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
             "name": "DXY 美元指數",
-            "value": "106.35",
+            "value": "106.40",
             "period": "12/29（交易日）",
             "status": "🔴",
             "direction": null,
@@ -297,7 +297,7 @@
             "sourceUrl": "https://www.ice.com/market-data/indices/ice-u-s-dollar-index",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -311,7 +311,7 @@
             "sourceUrl": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           }
         ]
@@ -332,7 +332,7 @@
             "sourceUrl": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -346,7 +346,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -360,7 +360,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           }
         ]
@@ -381,7 +381,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/SAHMREALTIME",
             "confidence": "official_threshold",
             "thresholdText": "≥0.50個百分點是Sahm法則原作者(Claudia Sahm)定義的觸發門檻，不是早報自訂；未觸發不代表沒有衰退風險",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -395,12 +395,12 @@
             "sourceUrl": "https://www.conference-board.org/topics/us-leading-indicators/",
             "confidence": "editorial_threshold",
             "thresholdText": "依月變動幅度分段，是早報研判；官方3Ds規則(六個月擴散指數≤50且六個月年化成長率<-4.3%)需要擴散指數數字，只在PDF技術附註裡沒有在HTML正文，目前抓不到，不宣稱符合3Ds規則",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
             "name": "CME WTI原油期貨結算（近月合約）",
-            "value": "$80.68",
+            "value": "$80.19",
             "period": "12/29（交易日）",
             "status": "🟡",
             "direction": null,
@@ -409,7 +409,7 @@
             "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -423,7 +423,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           },
           {
@@ -437,7 +437,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/ICSA",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "12/29 08:33",
+            "fetchedAt": "12/29 15:22",
             "staleRuns": 0
           }
         ]
@@ -486,9 +486,9 @@
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9aWnJtTG9BczFhajV3QUtMTmhHQlBHWXdVaEk2SXBTbHpqSjczQjZMQ0l1ZTNYTnVjWXdyR0VfODdqbnBLYTJqdw?oc=5"
     },
     {
-      "title": "國內匯市：台股收黑、外資逆勢買超，台幣匯率週一量縮小升1.2分，收33.031元 - 富聯網",
+      "title": "〈台幣〉美中貿易休兵點火！台股狂飆768點重返3萬8 新台幣強升5.3分 - TradingView",
       "description": "",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWFZrMHRrby1Uci12Q1VlMzE5MU10VXpWUmdza3ItX2tkel9YTFVScXRxSThUQkRMalJFWEVjajJucmpzcC12U2VGY1U2ZDVyNlZWcUxGS2d6RmlveXRVSy1yeExkNDJBWWRtMVhnNG9xaWN4WlBRWF91VHBWT21KSjdDd3V6dURK?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE44TXZ4Mm1ycnZybWQzMTFmazlFMWFITURPazh2WUFRbW1yaWROMFFNUklxV0xJT1hhT2M0VmVOei1UNVJQcEhWSXJyZk50dmRQMHVvb2pxMXd3LVllZ2ZEQkRFUjQ?oc=5"
     }
   ],
   "observations": [
@@ -511,6 +511,11 @@
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2026/12/29 下午11:22:36",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2026/12/29 下午4:33:06",
@@ -4395,7 +4400,7 @@
     },
     "institutional": {
       "foreign": 224.44,
-      "trust": 80.55,
+      "trust": 83.23,
       "dealer": 73.43,
       "unit": "億元"
     },
@@ -4405,9 +4410,9 @@
       "flat": 156
     },
     "turnover": {
-      "value": 5415.77,
-      "avg20": 7364.02,
-      "vsAvgPct": -26.5,
+      "value": 5451.98,
+      "avg20": 7365.83,
+      "vsAvgPct": -26,
       "unit": "億元",
       "history": [
         {
@@ -4528,7 +4533,7 @@
         },
         {
           "date": "12/29",
-          "value": 5415.77
+          "value": 5451.98
         }
       ]
     },
@@ -4655,14 +4660,10 @@
       }
     ],
     "marginBalance": {
-      "balance": 4177.34,
+      "balance": 4185.23,
       "unit": "億元",
-      "date": "20261228",
+      "date": "20261229",
       "history": [
-        {
-          "date": "20261130",
-          "value": 4310.65
-        },
         {
           "date": "20261201",
           "value": 4340.52
@@ -4738,6 +4739,10 @@
         {
           "date": "20261228",
           "value": 4177.34
+        },
+        {
+          "date": "20261229",
+          "value": 4185.23
         }
       ]
     },
@@ -4749,86 +4754,6 @@
     },
     "otcMarket": {
       "history": [
-        {
-          "date": "20261016",
-          "value": 400.26
-        },
-        {
-          "date": "20261019",
-          "value": 394.05
-        },
-        {
-          "date": "20261020",
-          "value": 387.88
-        },
-        {
-          "date": "20261021",
-          "value": 395.42
-        },
-        {
-          "date": "20261022",
-          "value": 381.69
-        },
-        {
-          "date": "20261027",
-          "value": 379.2
-        },
-        {
-          "date": "20261028",
-          "value": 394.61
-        },
-        {
-          "date": "20261029",
-          "value": 387.37
-        },
-        {
-          "date": "20261030",
-          "value": 370.26
-        },
-        {
-          "date": "20261102",
-          "value": 369.24
-        },
-        {
-          "date": "20261103",
-          "value": 345.52
-        },
-        {
-          "date": "20261104",
-          "value": 343.5
-        },
-        {
-          "date": "20261105",
-          "value": 321.47
-        },
-        {
-          "date": "20261106",
-          "value": 304.02
-        },
-        {
-          "date": "20261109",
-          "value": 321.97
-        },
-        {
-          "date": "20261110",
-          "value": 332.97
-        },
-        {
-          "date": "20261111",
-          "value": 344.11
-        },
-        {
-          "date": "20261112",
-          "value": 335.73
-        },
-        {
-          "date": "20261113",
-          "value": 342.41
-        },
-        {
-          "date": "20261116",
-          "value": 319.12
-        },
         {
           "date": "20261117",
           "value": 306.61
@@ -4868,94 +4793,94 @@
         {
           "date": "20261130",
           "value": 303.09
+        },
+        {
+          "date": "20261201",
+          "value": 317.46
+        },
+        {
+          "date": "20261202",
+          "value": 310.92
+        },
+        {
+          "date": "20261203",
+          "value": 324.92
+        },
+        {
+          "date": "20261204",
+          "value": 317.9
+        },
+        {
+          "date": "20261207",
+          "value": 300.13
+        },
+        {
+          "date": "20261208",
+          "value": 304.39
+        },
+        {
+          "date": "20261209",
+          "value": 302.13
+        },
+        {
+          "date": "20261210",
+          "value": 310.27
+        },
+        {
+          "date": "20261211",
+          "value": 290.7
+        },
+        {
+          "date": "20261214",
+          "value": 286.98
+        },
+        {
+          "date": "20261215",
+          "value": 280.77
+        },
+        {
+          "date": "20261216",
+          "value": 290.92
+        },
+        {
+          "date": "20261217",
+          "value": 303.62
+        },
+        {
+          "date": "20261218",
+          "value": 300.16
+        },
+        {
+          "date": "20261221",
+          "value": 304.8
+        },
+        {
+          "date": "20261222",
+          "value": 304.01
+        },
+        {
+          "date": "20261223",
+          "value": 289.94
+        },
+        {
+          "date": "20261224",
+          "value": 290.22
+        },
+        {
+          "date": "20261228",
+          "value": 288.87
+        },
+        {
+          "date": "20261229",
+          "value": 300.75
         }
       ],
       "turnover": {
-        "value": 1766.64,
-        "avg20": 1761.63,
-        "vsAvgPct": 0.3,
+        "value": 1433.64,
+        "avg20": 1582.29,
+        "vsAvgPct": -9.4,
         "unit": "億元",
         "history": [
-          {
-            "date": "20261016",
-            "value": 2405
-          },
-          {
-            "date": "20261019",
-            "value": 2236.35
-          },
-          {
-            "date": "20261020",
-            "value": 2135.58
-          },
-          {
-            "date": "20261021",
-            "value": 2232.79
-          },
-          {
-            "date": "20261022",
-            "value": 2344.88
-          },
-          {
-            "date": "20261027",
-            "value": 1856.9
-          },
-          {
-            "date": "20261028",
-            "value": 1719.67
-          },
-          {
-            "date": "20261029",
-            "value": 2141.64
-          },
-          {
-            "date": "20261030",
-            "value": 2073.84
-          },
-          {
-            "date": "20261102",
-            "value": 1614.99
-          },
-          {
-            "date": "20261103",
-            "value": 2062.73
-          },
-          {
-            "date": "20261104",
-            "value": 2508.64
-          },
-          {
-            "date": "20261105",
-            "value": 1911.43
-          },
-          {
-            "date": "20261106",
-            "value": 1808.83
-          },
-          {
-            "date": "20261109",
-            "value": 1397.2
-          },
-          {
-            "date": "20261110",
-            "value": 2152.18
-          },
-          {
-            "date": "20261111",
-            "value": 2072.33
-          },
-          {
-            "date": "20261112",
-            "value": 2828.04
-          },
-          {
-            "date": "20261113",
-            "value": 2242.95
-          },
-          {
-            "date": "20261116",
-            "value": 1754.62
-          },
           {
             "date": "20261117",
             "value": 1815.77
@@ -4995,13 +4920,93 @@
           {
             "date": "20261130",
             "value": 1766.64
+          },
+          {
+            "date": "20261201",
+            "value": 1912.06
+          },
+          {
+            "date": "20261202",
+            "value": 2278.33
+          },
+          {
+            "date": "20261203",
+            "value": 1893.7
+          },
+          {
+            "date": "20261204",
+            "value": 2012.2
+          },
+          {
+            "date": "20261207",
+            "value": 1169.59
+          },
+          {
+            "date": "20261208",
+            "value": 1568.33
+          },
+          {
+            "date": "20261209",
+            "value": 1504.06
+          },
+          {
+            "date": "20261210",
+            "value": 1505.48
+          },
+          {
+            "date": "20261211",
+            "value": 918.8
+          },
+          {
+            "date": "20261214",
+            "value": 1357.09
+          },
+          {
+            "date": "20261215",
+            "value": 1295.79
+          },
+          {
+            "date": "20261216",
+            "value": 1735.44
+          },
+          {
+            "date": "20261217",
+            "value": 1401.68
+          },
+          {
+            "date": "20261218",
+            "value": 1951.82
+          },
+          {
+            "date": "20261221",
+            "value": 1454.88
+          },
+          {
+            "date": "20261222",
+            "value": 1999.84
+          },
+          {
+            "date": "20261223",
+            "value": 1588.83
+          },
+          {
+            "date": "20261224",
+            "value": 1440.51
+          },
+          {
+            "date": "20261228",
+            "value": 1223.71
+          },
+          {
+            "date": "20261229",
+            "value": 1433.64
           }
         ]
       }
     }
   },
   "macroIndicators": {
-    "fetchedAt": "2026-12-29T08:28:06.101847Z",
+    "fetchedAt": "2026-12-29T15:19:06.890634Z",
     "structured": []
   }
 }
