@@ -1,7 +1,7 @@
 {
   "version": "2.0.28",
-  "lastUpdated": "2027-01-02T14:03:29.158Z",
-  "date": "2027年01月02日（星期六）",
+  "lastUpdated": "2027-01-02T17:26:52.208Z",
+  "date": "2027年01月03日（星期日）",
   "basedOn": "2027年12月31日（前一交易日）",
   "updateSource": "GitHub Actions (yfinance + Claude + News)",
   "autoUpdateSchedule": "每日 06:00 (台北時間)",
@@ -14,7 +14,7 @@
         "那斯達克：24,493（12/31，▼0.96%）",
         "費城半導體指數：9,340（12/31，▼1.60%）"
       ],
-      "analysis": "受美軍打擊古巴的地緣政治風險升溫，疊加聯準會鷹派立場引發的升息擔憂，美股今日承壓收跌0.88%。",
+      "analysis": "美股三大指數收跌，升息預期升溫或獲利了結賣壓拖累，投資人觀望情緒濃厚。",
       "rows": [
         {
           "name": "道瓊",
@@ -67,7 +67,7 @@
       "items": [
         "KOSPI：5,178（12/30，▼1.16%）"
       ],
-      "analysis": "受三星電子與SK海力士等半導體權值股自高點重挫拖累，加上市場波動加劇引發避險情緒，南韓KOSPI指數今日收跌1.16%。",
+      "analysis": "南韓KOSPI收跌，科技股獲利了結賣壓拖累，外資賣超壓抑指數表現。",
       "rows": [
         {
           "name": "KOSPI",
@@ -169,7 +169,7 @@
     {
       "name": "🇻🇳 越南 VN-Index",
       "items": [
-        "VN-Index：1,580（01/02，▲0.35%）"
+        "VN-Index：1,580（01/03，▲0.35%）"
       ],
       "analysis": "越南 VN-Index 上漲，外資買超及經濟成長前景吸引資金流入。",
       "rows": [
@@ -178,14 +178,14 @@
           "price": 1579.95,
           "changePct": 0.35,
           "arrow": "▲",
-          "date": "01/02"
+          "date": "01/03"
         }
       ]
     }
   ],
   "riskDashboard": {
     "title": "📡 市場風險指標儀表板",
-    "asOfTaipei": "2027/01/02 14:03",
+    "asOfTaipei": "2027/01/02 17:27",
     "readableCount": 13,
     "totalCount": 16,
     "rating": "高度警戒",
@@ -210,7 +210,7 @@
             "sourceUrl": "https://shillerdata.com",
             "confidence": "editorial_threshold",
             "thresholdText": "20/30/38三段式門檻是早報研判，不是Shiller本人或任何機構公告的警戒線",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -224,7 +224,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/NCBEILQ027S",
             "confidence": "custom_percentile",
             "thresholdText": "沿用FRED官方數列，門檻改用該序列自身歷史最高區間(約210~220%)推估，非沃倫巴菲特原始Wilshire5000/GNP口徑，亦非任何機構公認的200%門檻",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -238,7 +238,7 @@
             "sourceUrl": "https://www.twse.com.tw/zh/trading/historical/fmtqik.html",
             "confidence": "editorial_threshold",
             "thresholdText": "15/30/45三段式門檻是早報研判，不是證交所公告的警戒線",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -271,7 +271,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -285,7 +285,7 @@
             "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
             "confidence": "insufficient",
             "thresholdText": "待找到可行資料源後才重新設計門檻",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -299,7 +299,7 @@
             "sourceUrl": "https://www.ice.com/market-data/indices/ice-u-s-dollar-index",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -313,7 +313,7 @@
             "sourceUrl": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           }
         ]
@@ -334,7 +334,7 @@
             "sourceUrl": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -348,7 +348,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -362,7 +362,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           }
         ]
@@ -383,7 +383,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/SAHMREALTIME",
             "confidence": "official_threshold",
             "thresholdText": "≥0.50個百分點是Sahm法則原作者(Claudia Sahm)定義的觸發門檻，不是早報自訂；未觸發不代表沒有衰退風險",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -397,7 +397,7 @@
             "sourceUrl": "https://www.conference-board.org/topics/us-leading-indicators/",
             "confidence": "editorial_threshold",
             "thresholdText": "依月變動幅度分段，是早報研判；官方3Ds規則(六個月擴散指數≤50且六個月年化成長率<-4.3%)需要擴散指數數字，只在PDF技術附註裡沒有在HTML正文，目前抓不到，不宣稱符合3Ds規則",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -406,13 +406,13 @@
             "period": "12/30（交易日）",
             "status": "⚪",
             "direction": null,
-            "note": "⚠️ 本輪抓取失敗，沿用前值（最後成功 12/30 14:42，已連續18輪）｜距警戒有距離",
+            "note": "⚠️ 本輪抓取失敗，沿用前值（最後成功 12/30 14:42，已連續19輪）｜距警戒有距離",
             "sourceLabel": "CME WTI期貨（yfinance CL=F，近月合約連續）",
             "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements.html",
             "confidence": "editorial_threshold",
             "thresholdText": "",
             "fetchedAt": "12/30 14:42",
-            "staleRuns": 18,
+            "staleRuns": 19,
             "baseNote": "距警戒有距離",
             "lastError": "single positional indexer is out-of-bounds",
             "statusBeforeStale": "🟡"
@@ -428,7 +428,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           },
           {
@@ -442,7 +442,7 @@
             "sourceUrl": "https://fred.stlouisfed.org/series/ICSA",
             "confidence": "editorial_threshold",
             "thresholdText": "",
-            "fetchedAt": "01/02 14:03",
+            "fetchedAt": "01/02 17:26",
             "staleRuns": 0
           }
         ]
@@ -466,56 +466,61 @@
   ],
   "news": [
     {
+      "title": "美債殖利率料創25年封關新高！衰退警訊浮現 債券族明年翻身？ - UDN",
+      "description": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1mc3FJN2tUekNxd254aTRIYVNCd1RnZlZDT2dkUnQzM1ZrZFRJbnR3OVYzTFFaRVdjeEtPT2VrUDNNX2Z2dHlxWVlUbGpmUE15?oc=5"
+    },
+    {
       "title": "高盛估Fed明年升息兩次 11月轉為降息 - 頭條新聞 - 新聞 - MoneyDJ理財網",
-      "description": "預示利率將先緊後鬆，投資人宜做好上半年股債承壓、年底迎接寬鬆行情的準備。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVnFwZl94aFpUd2w1djgwOERxYWtNTGhFbVF6ajdPRHQ3dTBvSWZOb05YNTQxU05OU05jQkl1eVVkcUpCZHVmZm9NTTdoNXRxeWlCenBRby1FMmE2QUFQRVljQUFfVlBRTlhyYzlLTVhrWnVBR2VYVkppc0JYby1WZENHYzRPckpMZmhFU0o4cWNydw?oc=5"
     },
     {
-      "title": "川普要求降息遭Fed沃勒無視！警告：過早降息恐推高美債殖利率、反增借貸成本 - 鉅亨網",
-      "description": "凸顯聯準會堅持獨立性抗通膨，借貸成本恐居高不下，直接打壓市場降息預期。",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYbURUMUdXNFBhNElWNHhhellOLXhvb1JUQ2FWeDRUc0E1TTNPcEI3MnIyaVpvZWRxTk9HY1A5T19kcGV4NzR2amM1N0lNQWM?oc=5"
-    },
-    {
       "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
-      "description": "機構對景氣與利率看法嚴重分歧，市場缺乏共識將放大股市震盪與衰退焦慮。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uVG9iR0VJUTFMUGlJY3BKbnk3aENNd1RUbmtZdVJFV3VNWkFkMlRGMFptU3dRTEhfQzdheDNDMWZJMS00Ym01SFVnVzhKbHM?oc=5"
     },
     {
       "title": "美國 7 月就業數據意外轉弱：股市為何不跌反漲？淺析 Goldilocks 情境與 CPI 關鍵｜Kai 的韭菜投資學 - 市場透鏡 - 方格子 - vocus.cc",
-      "description": "勞動市場降溫反強化軟著陸期待，市場押注溫和通膨與降息利多推升風險資產。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ZSkRmVktZSmpra2p0cmFRZTdXRGktOXljOG50ZzRpUnQxanFEa1FmeGc4U3ZrS0JqQklEVDRkREVKMkNvV28zX2F6Rk41eDlZVHZuWHc1Y1NIN1BVV3fSAWNBVV95cUxPdmRtLThjSUlhQWF6V0ZXM3pUc18zOXRHZzlvZ3NiTzA2V3N4aFdsZTYyQ3FmVjFNUVZSWmk0ZFh2UVN2cFFSRGJLMlRaTjBlZmpBLXpyUnpiV1J6ZDZYaGRqX1k?oc=5"
     },
     {
       "title": "央行首提AI風險！金融穩定報告示警全球5大變數- 日報 - 工商時報",
-      "description": "官方示警科技狂潮下的潛在灰犀牛，提醒投資人需提防高估值修正與金融動盪。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5PTXp0bjNGTmpuNmdLTlgySFFOTjBsMEJTRFNKdVdnSDFPZTRmU2FKRDRZcElCdnZfZFdsYU5mZ052WnFpNURvU2hKYzlhcEMzMTlzODhmQkNfNVNYYjlj?oc=5"
     },
     {
       "title": "看好台積電營收續揚！ 陳重銘揭「3大利多」：有望年增38% - Yahoo股市",
-      "description": "半導體龍頭基本面強勁，可望成為台股攻堅與支撐科技族群信心的關鍵定海神針。",
+      "description": "",
       "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOeXVIMk9UWjJ3cjJVQkhtMl9uQVhQWjNScC04UTNCUjdqOFZoOXg2cUp2SmZkMk5QQ3NnVVI0MDFMd0d6VUpBMWFlajVaTGF1SG5Qbk5mb1BHYXZaUWh4X3lhcFZHWFJnQ1ZnLUhuWm8zYy14MHBlZGF4TXF1cTJCaVA3SVdlR1hCV1NpdXNGa0VfSTZvWkJDODdxV0xwMDZVcWF1dmJFN1N3REc4RU8xSUJlbzRpR0RFRjZzMkhFN05INk55Y3pYUGJhRjNpZ2tNc2hVMGVPWDFudU5qdExxbUYxZjdMMGZ4aXhRWUN1VmVrV0RkWXJCRUtMMGJGaGdnZVVDVHNpQzA1Umxpak9NN2ZmZUsyZzQ2ekhzaHd3TzJRNDlLWHM1bTN4T2ZwQVpPN2lxRFNpbnY0SlZQT3JuX0tINXMzVXBQSXl4MHBzLXROUlU?oc=5"
     }
   ],
   "observations": [
     {
       "emoji": "1️⃣",
-      "title": "股債匯市背離",
-      "content": "美股全數收黑之際，美元與油金同步強彈，資金避險情緒急遽升高。"
+      "title": "美股回檔調整",
+      "content": "美股出現調整，投資人謹慎情緒升溫，避險資金流入。"
     },
     {
       "emoji": "2️⃣",
-      "title": "央行示警變數",
-      "content": "原油大漲伴隨央行首提AI風險，全球面臨科技高估值修正危機。"
+      "title": "亞股跟風美股",
+      "content": "亞股走勢跟隨美股，日股和台股表現受美股指引。"
     },
     {
       "emoji": "3️⃣",
-      "title": "降息預期破滅",
-      "content": "沃勒無視川普要求、高盛估續升息，華爾街甚至喊出升息四次。"
+      "title": "貴金屬波動",
+      "content": "黃金價格波動，受美元走勢和風險情緒影響。"
     }
   ],
   "disclaimer": "⚠️ 本資訊僅供參考，不構成投資建議",
   "lastForcedUpdate": "2026-06-18T02:45:46.619Z",
   "versionHistory": [
+    {
+      "version": "2.0.28",
+      "date": "2027/1/3 上午1:26:52",
+      "status": "自動更新 - yfinance 市場數據"
+    },
     {
       "version": "2.0.28",
       "date": "2027/1/2 下午10:03:29",
@@ -5131,7 +5136,7 @@
     }
   },
   "macroIndicators": {
-    "fetchedAt": "2027-01-02T13:58:29.879472Z",
+    "fetchedAt": "2027-01-02T17:19:42.423286Z",
     "structured": []
   }
 }
