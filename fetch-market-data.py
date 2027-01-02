@@ -59,6 +59,7 @@ INDICES = {
 # 若不過濾會把盤中報價誤植為「收盤數字」寫進早報，導致同一天內每次早報數字
 # 都不同、且跟使用者當下看到的即時報價對不上（美股/黃金收盤後才抓，天然不受影響）。
 MARKET_CLOSE = {
+    '^DJI': (16, 30), '^GSPC': (16, 30), '^IXIC': (16, 30), '^SOX': (16, 30),
     '^N225':  (15, 30),
     '^KS11':  (16, 0),
     '^BSESN': (16, 0),
@@ -106,6 +107,7 @@ def fetch_taiex_fugle():
         'changePct': round(change_pct, 2),
         'arrow': arrow,
         'date': date_str,
+        'tradeDate': date if len(date) == 10 else None,
         'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
     }
     print(f'[OK] 台灣加權指數: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
@@ -182,6 +184,7 @@ def fetch_taiex():
         # 民國年日期 1150714 -> 07/14
         roc = latest['Date']
         date_str = f'{roc[3:5]}/{roc[5:7]}'
+        trade_date = f'{int(roc[:3])+1911:04d}-{roc[3:5]}-{roc[5:7]}'
 
         result = {
             'name': '台灣加權指數',
@@ -191,6 +194,7 @@ def fetch_taiex():
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': trade_date,
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
         print(f'[OK] 台灣加權指數: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [TWSE官方]')
@@ -344,6 +348,7 @@ def fetch_tpex_index():
         'changePct': round(change_pct, 2),
         'arrow': arrow,
         'date': date_str,
+        'tradeDate': date if len(date) == 10 else None,
         'displayStr': f'{close:,.2f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
     }
     print(f'[OK] 櫃買指數: {close:,.2f} ({arrow}{abs(change_pct):.2f}%) [Fugle即時]')
@@ -825,7 +830,7 @@ def fetch_vnindex():
         arrow = '▲' if change >= 0 else '▼'
 
         local_tz = pytz.timezone('Asia/Ho_Chi_Minh')
-        date_str = datetime.now(pytz.UTC).astimezone(local_tz).strftime('%m/%d')
+        date_str = '快照日期未核'
 
         result = {
             'name': '越南 VN-Index',
@@ -835,6 +840,8 @@ def fetch_vnindex():
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': None,
+            'dateKind': 'unverified_snapshot',
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
         print(f'[OK] 越南 VN-Index: {close:,.0f} ({arrow}{abs(change_pct):.2f}%) [快照，非日線]')
@@ -926,6 +933,7 @@ def fetch_index(symbol, info):
             'changePct': round(change_pct, 2),
             'arrow': arrow,
             'date': date_str,
+            'tradeDate': to_local_date(hist.index[-1]).isoformat(),
             'displayStr': f'{close:,.0f}（{date_str}，{arrow}{abs(change_pct):.2f}%）'
         }
 

@@ -23,6 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Snapshot previous report (給最後整體驗收做退化比對用)
+        run: |
+          cp daily-report.json /tmp/daily-report.prev.json
+          echo "REPORT_RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+          rm -f market-data.json market-analysis.json news-highlights.json
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -62,6 +68,14 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python fetch-risk-dashboard.py
+
+      - name: Generate synthesis（綜合研判，排在風險儀表板之後才能引用同一輪數字）
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate-synthesis.py
+
+      - name: Validate report before publish（整體原子驗收，失敗就不往下跑push）
+        run: python validate-daily-report.py daily-report.json /tmp/daily-report.prev.json
 
       - name: Validate public macro fields (never publish private notes)
         run: python -c "import json; from public_macro import valid_public_macro; ok=valid_public_macro(json.load(open('daily-report.json', encoding='utf-8')).get('macroIndicators')); raise SystemExit(0 if ok else 'Public macro schema rejected; report not published')"
@@ -105,7 +119,7 @@ jobs:
           }, sys.stdout)
           PY
           ) || {
-            printf '%s\n' "$RESPONSE" >&2
+            echo 'GitHub API 更新失敗（不輸出原始回應）' >&2
             exit 1
           }
 

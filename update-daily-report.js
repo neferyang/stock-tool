@@ -27,85 +27,14 @@ function getPreviousTradingDay(date) {
   return new Date(date.getTime() - offset * 24 * 60 * 60 * 1000);
 }
 
-function loadMarketData() {
-  const p = path.join(__dirname, 'market-data.json');
-  if (!fs.existsSync(p)) {
-    console.warn('⚠️ market-data.json 不存在，跳過市場數據更新');
-    return null;
-  }
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    console.log(`✅ 讀取 market-data.json (${raw.count} 個指數，更新於 ${raw.updatedAt})`);
-    return raw.indices || {};
-  } catch (e) {
-    console.warn(`⚠️ 讀取 market-data.json 失敗: ${e.message}`);
-    return null;
-  }
-}
-
-function loadHotStocks() {
-  const p = path.join(__dirname, 'market-data.json');
-  if (!fs.existsSync(p)) return null;
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return raw.hotStocks || null;
-  } catch (e) {
-    return null;
-  }
-}
-
-function loadMarketOverviewRaw() {
-  const p = path.join(__dirname, 'market-data.json');
-  if (!fs.existsSync(p)) return null;
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return raw.marketOverview || null;
-  } catch (e) {
-    return null;
-  }
-}
-
-function loadMacroIndicators() {
-  const p = path.join(__dirname, 'market-data.json');
-  if (!fs.existsSync(p)) return null;
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return raw.macroIndicators || null;
-  } catch (e) {
-    return null;
-  }
-}
-
-function loadAnalysisData() {
-  const p = path.join(__dirname, 'market-analysis.json');
-  if (!fs.existsSync(p)) {
-    console.warn('⚠️ market-analysis.json 不存在，跳過分析文字更新');
-    return null;
-  }
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    console.log(`✅ 讀取 market-analysis.json (${Object.keys(raw.markets || {}).length} 個市場)`);
-    return raw.markets || {};
-  } catch (e) {
-    console.warn(`⚠️ 讀取 market-analysis.json 失敗: ${e.message}`);
-    return null;
-  }
-}
-
-function loadNewsHighlights() {
-  const p = path.join(__dirname, 'news-highlights.json');
-  if (!fs.existsSync(p)) {
-    console.warn('⚠️ news-highlights.json 不存在，跳過新聞更新');
-    return null;
-  }
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    console.log(`✅ 讀取 news-highlights.json (${raw.news?.length || 0} 則新聞，${raw.observations?.length || 0} 個觀察)`);
-    return raw;
-  } catch (e) {
-    console.warn(`⚠️ 讀取 news-highlights.json 失敗: ${e.message}`);
-    return null;
-  }
+function loadStage(fileName) {
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname,fileName),'utf8'));
+  const stamp = Date.parse(raw.updatedAt);
+  const now = Date.now();
+  const started = process.env.REPORT_RUN_STARTED_AT ? Date.parse(process.env.REPORT_RUN_STARTED_AT) : now-12*3600000;
+  if (!Number.isFinite(stamp) || !Number.isFinite(started) || !/Z$|[+-]\d{2}:\d{2}$/.test(raw.updatedAt) ||
+      stamp < started || stamp > now + 60000) throw new Error(fileName+' 不是這輪有效輸出');
+  return raw;
 }
 
 // 根據市場 name，從 market-data.json 的 indices 中找到對應資料
@@ -159,7 +88,7 @@ function shouldUpdate(market, newItems) {
 
 // 排行長條圖用的結構化數字列(跟items文字並存，不取代)：{name, price, changePct, arrow, date}
 function toRow(label, d) {
-  return d ? { name: label, price: d.price, changePct: d.changePct, arrow: d.arrow, date: d.date } : null;
+  return d ? { name: label, price: d.price, changePct: d.changePct, arrow: d.arrow, date: d.date, tradeDate: d.tradeDate||null, ...(d.dateKind?{dateKind:d.dateKind}:{}) } : null;
 }
 
 function updateMarkets(markets, indices) {
@@ -251,9 +180,11 @@ function updateMarkets(markets, indices) {
     // 越南（正確 ticker 為 ^VNINDEX.VN，先前漏了開頭的 ^ 才誤判無資料）
     if (name.includes('越南') || name.includes('VN')) {
       const vnindex = findIndexData(indices, ['VN-Index', 'VN']);
-      if (vnindex) {
+      if (vnindex && Number.isFinite(vnindex.price) && Number.isFinite(vnindex.changePct)) {
         const items = [`VN-Index：${buildDisplayStr(vnindex)}`];
         if (shouldUpdate(market, items)) { market.items = items; market.rows = [toRow('VN-Index', vnindex)]; console.log('✅ 越南市場更新'); }
+      } else {
+        market.items=['VN-Index：資料暫缺，未核交易日期']; market.rows=[];
       }
     }
   }
@@ -277,6 +208,14 @@ function buildMarketOverview(indices, overviewRaw, previous) {
     futuresOi: (overviewRaw && overviewRaw.futuresOi) || prevOverview.futuresOi || null,
     otcMarket: (overviewRaw && overviewRaw.otcMarket) || null,
   };
+}
+
+// The public projection never receives previous-report metadata or copies private fields.
+function projectPublicMacro(raw) {
+  return raw && Array.isArray(raw.structured) ? {
+    fetchedAt: raw.fetchedAt,
+    structured: raw.structured.map(r => ({name:r.name,value:r.value,period:r.period,publishedDate:r.publishedDate,sourceUrl:r.sourceUrl})),
+  } : null;
 }
 
 async function main() {
@@ -304,25 +243,26 @@ async function main() {
   // 日期更新
   reportData.date = formatDate(twhTime);
 
-  // 先載入市場數據
-  const indices = loadMarketData();
-
-  // basedOn：優先從美股實際交易日提取，否則用前一交易日估算
-  let basedOnDate = null;
-  const marketIndices = indices || {};
-  const djiData = findIndexData(marketIndices, ['道瓊', 'DJI']);
-  if (djiData && djiData.date) {
-    // 美股實際交易日：如 "06/20" → 構造完整日期
-    const [month, day] = djiData.date.split('/');
-    basedOnDate = new Date(twhTime.getFullYear(), parseInt(month) - 1, parseInt(day));
-    console.log(`✅ 使用美股實際交易日: ${djiData.date}`);
-  } else {
-    // 無美股數據時，用估算
-    basedOnDate = getPreviousTradingDay(twhTime);
-    console.log(`⚠️ 使用估算交易日`);
+  // All inputs must originate from this run; a valid timestamp alone cannot bless an old market snapshot.
+  const marketRaw = loadStage('market-data.json');
+  const analysisRaw = loadStage('market-analysis.json');
+  const newsData = loadStage('news-highlights.json');
+  if (analysisRaw.marketDataUpdatedAt !== marketRaw.updatedAt ||
+      newsData.marketDataUpdatedAt !== marketRaw.updatedAt) {
+    throw new Error('市場分析/新聞不是同一輪行情快照');
   }
-  const basedOnStr = formatDate(basedOnDate);
-  reportData.basedOn = basedOnStr.substring(0, basedOnStr.indexOf('（')) + '（前一交易日）';
+  const indices = marketRaw.indices;
+  const requiredSymbols = ['^DJI','^GSPC','^IXIC','^SOX','^N225','^KS11','^TWII','^BSESN','^NSEI','GC=F','DX-Y.NYB','TWD=X','BZ=F','CL=F'];
+  if (!indices || requiredSymbols.some(sym => !indices[sym] || !Number.isFinite(indices[sym].price) ||
+      !Number.isFinite(indices[sym].changePct) || indices[sym].price<=0 || !/^\d{4}-\d{2}-\d{2}$/.test(indices[sym].tradeDate||''))) {
+    throw new Error('必要市場行情缺值或交易日未核，不發布半成品');
+  }
+  reportData.publicationProvenance = {
+    marketDataUpdatedAt: marketRaw.updatedAt, analysisUpdatedAt: analysisRaw.updatedAt,
+    newsUpdatedAt: newsData.updatedAt,
+    analysisBasedOnMarketData: analysisRaw.marketDataUpdatedAt, newsBasedOnMarketData: newsData.marketDataUpdatedAt,
+  };
+  reportData.basedOn = indices['^DJI'].tradeDate.replace(/-/g,'/') + '（美股實際交易日）';
 
   // 版本歷史
   if (!reportData.versionHistory) reportData.versionHistory = [];
@@ -336,6 +276,8 @@ async function main() {
   console.log(`📅 日期: ${reportData.date}`);
   console.log(`📅 basedOn: ${reportData.basedOn}\n`);
 
+  // Clear previous-run rows and text; validation rejects absent required-market data.
+  for (const m of reportData.markets || []) { m.items=[]; m.rows=[]; m.analysis=''; }
   // 更新市場數據（indices 已在前面加載）
   if (indices && Object.keys(indices).length > 0) {
     updateMarkets(reportData.markets, indices);
@@ -344,27 +286,23 @@ async function main() {
   }
 
   // 大盤總覽（加權/櫃買/三大法人/漲跌家數）
-  const overviewRaw = loadMarketOverviewRaw();
+  const overviewRaw = marketRaw.marketOverview;
   const prevOverview = reportData.marketOverview;
   reportData.marketOverview = buildMarketOverview(indices, overviewRaw, prevOverview);
 
-  // No private-document fallback. Only the strict parser's structured rows enter this public artifact.
-  const publicMacro = loadMacroIndicators();
-  reportData.macroIndicators = publicMacro && Array.isArray(publicMacro.structured) ? {
-    fetchedAt: publicMacro.fetchedAt,
-    structured: publicMacro.structured.map(r => ({name:r.name,value:r.value,period:r.period,publishedDate:r.publishedDate,sourceUrl:r.sourceUrl})),
-  } : null;
+  reportData.macroIndicators = projectPublicMacro(marketRaw.macroIndicators);
   console.log(`✅ 大盤總覽已更新：加權${reportData.marketOverview.weighted?'✓':'✗'} 櫃買${reportData.marketOverview.otc?'✓':'✗'} 三大法人${reportData.marketOverview.institutional?'✓':'✗'} 漲跌家數${reportData.marketOverview.advanceDecline?'✓':'✗'}`);
 
   // 台股焦點個股（Fugle 即時報價，沒資料就保留原值不覆蓋）
-  const hotStocks = loadHotStocks();
+  const hotStocks = marketRaw.hotStocks;
+  reportData.hotStocks = [];
   if (hotStocks && hotStocks.length > 0) {
     reportData.hotStocks = hotStocks;
     console.log(`✅ 台股焦點個股已更新 (${hotStocks.length} 檔)`);
   }
 
   // 載入分析文字並更新 analysis 欄位
-  const analysisMap = loadAnalysisData();
+  const analysisMap = analysisRaw.markets;
   if (analysisMap && reportData.markets) {
     const groupKeyMap = {
       '美國': 'US', '美股': 'US',
@@ -382,14 +320,15 @@ async function main() {
         if (name.includes(keyword)) { groupKey = key; break; }
       }
       if (groupKey && analysisMap[groupKey]?.analysis) {
-        market.analysis = analysisMap[groupKey].analysis;
+        market.analysis = groupKey==='VN' && !indices['^VNINDEX.VN']?.tradeDate
+          ? '越南快照缺少可核對的交易日期，暫不判斷當日行情。' : analysisMap[groupKey].analysis;
         console.log(`✅ ${name} 分析文字已更新`);
       }
     }
   }
 
   // 載入新聞和重點並更新
-  const newsData = loadNewsHighlights();
+  reportData.news=[]; reportData.observations=[]; reportData.keyObservations=[];
   if (newsData) {
     if (newsData.news && newsData.news.length > 0) {
       reportData.news = newsData.news;
@@ -412,7 +351,8 @@ async function main() {
   console.log(`\n✅ 完成：v${reportData.version} 已儲存`);
 }
 
-main().catch(e => {
+module.exports = {projectPublicMacro};
+if (require.main === module) main().catch(e => {
   console.error('❌ 更新失敗:', e.message);
   process.exit(1);
 });

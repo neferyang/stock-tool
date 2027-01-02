@@ -234,7 +234,7 @@ def load_market_data():
     try:
         with open('market-data.json', 'r', encoding='utf-8') as f:
             data = json.load(f)
-        return data.get('indices', {})
+        return data
     except Exception as e:
         print(f'[WARN] 無法讀取 market-data.json: {e}')
         return {}
@@ -252,7 +252,8 @@ def main():
     if not GEMINI_API_KEY:
         print('⚠️  GEMINI_API_KEY 未設定，將使用規則式備援文字')
 
-    indices = load_market_data()
+    market_raw = load_market_data()
+    indices = market_raw.get('indices', {})
     results = {}
 
     for market_key, config in MARKET_QUERIES.items():
@@ -286,6 +287,7 @@ def main():
 
     output = {
         'updatedAt': datetime.utcnow().isoformat() + 'Z',
+        'marketDataUpdatedAt': market_raw.get('updatedAt'),
         'markets': results,
     }
 
